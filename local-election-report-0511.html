@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>팀스미스의 6.3 지방선거 온라인 리포트 | 2026.05.11</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ══ SHELL ══ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100vh; font-family: 'Noto Sans KR', sans-serif; }
+body { padding-top: 58px; }
+
+.tab-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+  background: #111827;
+  display: flex; align-items: stretch;
+  box-shadow: 0 2px 16px rgba(0,0,0,.4);
+  height: 58px;
+}
+.tab-logo {
+  padding: 0 20px; display: flex; align-items: center;
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  color: rgba(255,255,255,.38); text-transform: uppercase;
+  border-right: 1px solid rgba(255,255,255,.08); white-space: nowrap; flex-shrink: 0;
+}
+.tab-nav { display: flex; flex: 1; overflow-x: auto; scrollbar-width: none; }
+.tab-nav::-webkit-scrollbar { display: none; }
+.tab-btn {
+  display: flex; align-items: center; gap: 9px;
+  padding: 0 24px; min-height: 58px;
+  background: transparent; border: none;
+  border-bottom: 3px solid transparent;
+  color: rgba(255,255,255,.45);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 13px; font-weight: 600;
+  cursor: pointer; white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .18s, border-color .18s, background .18s;
+}
+.tab-btn:hover { color: rgba(255,255,255,.8); background: rgba(255,255,255,.05); }
+.tab-btn.active { color: #fff; border-bottom-color: #4a8fe8; background: rgba(74,143,232,.1); }
+.tab-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border-radius: 50%;
+  font-size: 10px; font-weight: 900;
+  background: rgba(255,255,255,.1); color: rgba(255,255,255,.5);
+  transition: background .18s, color .18s;
+}
+.tab-btn.active .tab-num { background: #4a8fe8; color: #fff; }
+
+.page-shell { display: none; }
+.page-shell.active { display: block; animation: fadeUp .22s ease; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-report { background: #f5f7fb; min-height: calc(100vh - 58px); }
+.page-poll   { background: #f7f8fc; min-height: calc(100vh - 58px); }
+
+/* ══ PAGE 1 — 온라인 리포트 CSS ══ */
+.page-report *, .page-report *::before, .page-report *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.page-report {
+  --bg:#f5f7fb; --white:#fff; --border:#e2e8f0; --text:#0f172a; --text-sub:#475569; --text-muted:#94a3b8;
+  --blue:#1d4ed8; --blue-light:#eff6ff; --blue-mid:#3b82f6;
+  --red:#dc2626; --red-light:#fef2f2; --red-mid:#f87171;
+  --green:#15803d; --green-light:#f0fdf4; --green-mid:#4ade80;
+  --amber:#b45309; --amber-light:#fffbeb; --amber-mid:#fbbf24;
+  --indigo:#4338ca; --indigo-light:#eef2ff;
+  --purple:#7c3aed; --purple-light:#f5f3ff;
+  --teal:#0f766e; --teal-light:#f0fdfa;
+  --gray-light:#f1f5f9; --shadow:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04);
+
+  /* 후보 색상 */
+  --kim: #1d4ed8;    /* 김용남 = 민주당 */
+  --cho: #f59e0b;    /* 조국 = 조국혁신당 */
+  --yoo: #dc2626;    /* 유의동 = 국힘 */
+}
+.page-report /* HEADER */
+.site-header { background:var(--white); border-bottom:1px solid var(--border); padding:0 40px; }
+.page-report .header-inner { max-width:1100px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; height:66px; }
+.page-report .logo { font-family:'Noto Serif KR',serif; font-size:17px; font-weight:700; color:var(--blue); }
+.page-report .logo em { color:var(--text); font-style:normal; }
+.page-report .header-meta { font-size:11px; color:var(--text-muted); text-align:right; line-height:1.6; }
+.page-report .header-meta strong { color:var(--text-sub); }
+.page-report .header-meta a { color:var(--blue); text-decoration:none; }
+.page-report /* HERO */
+.hero { background:linear-gradient(135deg,#0c1445 0%,#1e3a8a 55%,#1d4ed8 100%); padding:48px 40px 40px; color:#fff; position:relative; overflow:hidden; }
+.page-report .hero::before { content:''; position:absolute; right:-80px; top:-80px; width:380px; height:380px; border-radius:50%; background:rgba(255,255,255,.03); }
+.page-report .hero-inner { max-width:1100px; margin:0 auto; position:relative; z-index:1; }
+.page-report .hero-eyebrow { display:inline-flex; align-items:center; gap:8px; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,.5); margin-bottom:14px; }
+.page-report .hero-eyebrow::before { content:''; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--amber-mid); }
+.page-report .hero h1 { font-family:'Noto Serif KR',serif; font-size:26px; font-weight:700; line-height:1.4; margin-bottom:10px; }
+.page-report .hero-sub { font-size:13px; color:rgba(255,255,255,.5); display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.page-report .hero-tag { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.18); padding:2px 10px; border-radius:20px; font-size:11px; font-weight:600; }
+.page-report /* CONTAINER */
+.container { max-width:1100px; margin:0 auto; padding:40px 40px 80px; }
+.page-report .section-head { margin-bottom:22px; padding-bottom:12px; border-bottom:2px solid var(--border); display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+.page-report .section-num { font-size:11px; font-weight:900; color:var(--blue); background:var(--blue-light); padding:2px 9px; border-radius:20px; letter-spacing:1px; flex-shrink:0; }
+.page-report .section-head h2 { font-family:'Noto Serif KR',serif; font-size:19px; font-weight:700; }
+.page-report .section-head .note { font-size:11px; color:var(--text-muted); margin-left:auto; }
+.page-report .mb-32 { margin-bottom:32px; }
+.page-report .mb-24 { margin-bottom:24px; }
+.page-report hr.divider { border:none; border-top:1px dashed var(--border); margin:40px 0; }
+.page-report /* STAT CARDS */
+.stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:24px; }
+.page-report .stat-card { background:var(--white); border:1px solid var(--border); border-radius:12px; padding:18px; box-shadow:var(--shadow); }
+.page-report .stat-label { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-muted); margin-bottom:7px; }
+.page-report .stat-value { font-size:24px; font-weight:900; line-height:1; margin-bottom:4px; }
+.page-report .stat-sub { font-size:11px; color:var(--text-muted); }
+.page-report .c-blue {color:var(--blue);}
+.page-report .c-red {color:var(--red);}
+.page-report .c-amber {color:var(--amber);}
+.page-report .c-indigo {color:var(--indigo);}
+.page-report .c-purple {color:var(--purple);}
+.page-report .c-teal {color:var(--teal);}
+.page-report /* TREND CHART */
+.trend-card { background:var(--white); border:1px solid var(--border); border-radius:14px; padding:24px; box-shadow:var(--shadow); margin-bottom:24px; }
+.page-report .trend-legend { display:flex; gap:16px; font-size:12px; font-weight:600; margin-bottom:16px; }
+.page-report .tl-dot-leg { width:10px; height:10px; border-radius:2px; display:inline-block; margin-right:4px; }
+.page-report .chart-cols-trend { display:grid; gap:3px; min-width:600px; }
+.page-report .trend-row { display:flex; align-items:center; gap:10px; height:22px; }
+.page-report .tr-label { font-size:10px; color:var(--text-muted); width:38px; flex-shrink:0; text-align:right; }
+.page-report .tr-bars { flex:1; display:flex; align-items:center; gap:4px; }
+.page-report .tr-bar { height:14px; border-radius:3px; min-width:2px; display:flex; align-items:center; padding-left:4px; font-size:9px; font-weight:700; color:#fff; }
+.page-report .tr-bar-cho { background:var(--cho); }
+.page-report .tr-bar-kim { background:var(--kim); }
+.page-report .tr-bar-both { background:var(--teal); }
+.page-report .trend-note { font-size:12px; color:var(--text-sub); background:var(--indigo-light); border-radius:8px; padding:10px 14px; margin-top:16px; line-height:1.65; }
+.page-report /* GOOGLE TREND CHART */
+.gtrd-card { background:var(--white); border:1px solid var(--border); border-radius:14px; padding:20px 24px; box-shadow:var(--shadow); margin-bottom:24px; }
+.page-report .gtrd-title { font-size:13px; font-weight:700; color:var(--text-sub); margin-bottom:14px; }
+.page-report .gtrd-2col { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.page-report .gtrd-col { }
+.page-report .gtrd-col-title { font-size:12px; font-weight:800; margin-bottom:10px; padding-bottom:6px; border-bottom:2px solid; }
+.page-report .gtrd-col-title.kim { color:var(--kim); border-color:var(--kim); }
+.page-report .gtrd-col-title.cho { color:var(--cho); border-color:var(--cho); }
+.page-report .gtrd-section-label { font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--text-muted); margin-top:10px; margin-bottom:6px; }
+.page-report .gtrd-item { display:flex; justify-content:space-between; align-items:center; font-size:12px; padding:3px 0; border-bottom:1px solid var(--border); }
+.page-report .gtrd-item:last-child { border-bottom:none; }
+.page-report .gtrd-kw { color:var(--text-sub); }
+.page-report .gtrd-val { font-weight:700; font-size:11px; }
+.page-report .val-rise { color:var(--red); }
+.page-report .val-rel { color:var(--green); }
+.page-report /* POLL SECTION */
+.poll-card { background:var(--white); border:1px solid var(--border); border-radius:14px; padding:20px 24px; box-shadow:var(--shadow); margin-bottom:24px; }
+.page-report .poll-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.page-report .poll-item { }
+.page-report .poll-item-title { font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:12px; }
+.page-report .cand-bar { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.page-report .cb-name { font-size:12px; font-weight:700; width:52px; flex-shrink:0; }
+.page-report .cb-track { flex:1; background:var(--gray-light); border-radius:20px; height:10px; overflow:hidden; }
+.page-report .cb-fill { height:100%; border-radius:20px; }
+.page-report .cb-fill-kim { background:var(--kim); }
+.page-report .cb-fill-cho { background:var(--cho); }
+.page-report .cb-fill-yoo { background:var(--yoo); }
+.page-report .cb-fill-etc { background:#94a3b8; }
+.page-report .cb-pct { font-size:12px; font-weight:800; width:38px; text-align:right; }
+.page-report .poll-note { font-size:11px; color:var(--text-muted); margin-top:8px; line-height:1.5; }
+.page-report .poll-insight { background:var(--amber-light); border:1px solid #fde68a; border-radius:10px; padding:12px 16px; font-size:12.5px; color:#78350f; line-height:1.65; margin-top:12px; }
+.page-report /* FRAMING */
+.framing-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:24px; }
+.page-report .frame-card { background:var(--white); border:1px solid var(--border); border-radius:12px; overflow:hidden; box-shadow:var(--shadow); }
+.page-report .frame-head { padding:12px 16px 10px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:8px; }
+.page-report .frame-icon { font-size:16px; }
+.page-report .frame-title { font-size:13px; font-weight:800; flex:1; }
+.page-report .frame-cnt { font-size:11px; color:var(--text-muted); background:var(--gray-light); padding:2px 8px; border-radius:20px; }
+.page-report .frame-body { padding:12px 16px; font-size:12.5px; color:var(--text-sub); line-height:1.7; }
+.page-report .frame-body p { margin-bottom:6px; }
+.page-report .frame-body p:last-child { margin-bottom:0; }
+.page-report .frame-ex { border-top:1px solid var(--border); background:var(--gray-light); padding:10px 16px; font-size:11.5px; color:var(--text-muted); line-height:1.6; }
+.page-report .frame-tag { font-size:10px; font-weight:700; padding:1px 6px; border-radius:8px; margin-right:4px; }
+.page-report .ft-cho { background:rgba(245,158,11,.15); color:#b45309; }
+.page-report .ft-kim { background:var(--blue-light); color:var(--blue); }
+.page-report .ft-neu { background:var(--gray-light); color:var(--text-sub); }
+.page-report /* SENTIMENT BOX */
+.sent-box { background:var(--white); border:1px solid var(--border); border-radius:14px; overflow:hidden; box-shadow:var(--shadow); margin-bottom:24px; }
+.page-report .sent-head { padding:14px 22px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.page-report .sent-title { font-size:14px; font-weight:800; }
+.page-report .sent-chips { display:flex; gap:8px; margin-left:auto; flex-wrap:wrap; }
+.page-report .sent-chip { font-size:11px; font-weight:700; padding:2px 10px; border-radius:20px; }
+.page-report .chip-a { background:var(--blue-light); color:var(--blue); }
+.page-report .chip-b { background:var(--indigo-light); color:var(--indigo); }
+.page-report .chip-c { background:var(--green-light); color:var(--green); }
+.page-report .sent-body { padding:18px 22px; }
+.page-report .sent-label-row { display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; margin-bottom:6px; }
+.page-report .senti-stack { height:12px; border-radius:20px; overflow:hidden; display:flex; margin-bottom:5px; }
+.page-report .ss-neg { background:var(--red-mid); }
+.page-report .ss-pos { background:var(--green-mid); }
+.page-report .ss-neu { background:#cbd5e1; }
+.page-report .sent-sub { font-size:11px; color:var(--text-muted); line-height:1.5; }
+.page-report .sent-note { background:var(--gray-light); border-top:1px solid var(--border); padding:12px 22px; font-size:12.5px; color:var(--text-sub); line-height:1.65; }
+.page-report /* COMMENT BUBBLES */
+.comments-2col { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px; }
+.page-report .comment-group-title { font-size:11px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-muted); margin-bottom:12px; display:flex; align-items:center; gap:6px; }
+.page-report .comment-group-title::before { content:''; width:8px; height:8px; border-radius:2px; display:inline-block; }
+.page-report .cgt-red::before { background:var(--red-mid); }
+.page-report .cgt-blue::before { background:var(--blue-mid); }
+.page-report .cgt-neu::before { background:#94a3b8; }
+.page-report .comment-bubble { background:var(--white); border:1px solid var(--border); border-radius:10px; padding:12px 14px; margin-bottom:8px; box-shadow:var(--shadow); font-size:13px; line-height:1.65; color:var(--text-sub); }
+.page-report .comment-bubble:last-child { margin-bottom:0; }
+.page-report .comment-meta { display:flex; align-items:center; gap:6px; margin-top:7px; font-size:11px; color:var(--text-muted); }
+.page-report .cs { border-radius:20px; padding:1px 8px; font-weight:700; font-size:10px; }
+.page-report .cs-red { color:var(--red); background:var(--red-light); }
+.page-report .cs-blue { color:var(--blue); background:var(--blue-light); }
+.page-report .cs-neu { color:var(--amber); background:var(--amber-light); }
+.page-report .st { font-size:10px; font-weight:700; padding:1px 7px; border-radius:10px; }
+.page-report .st-neg { background:var(--red-light); color:var(--red); }
+.page-report .st-pos { background:var(--green-light); color:var(--green); }
+.page-report .st-neu { background:var(--amber-light); color:var(--amber); }
+.page-report /* COMMUNITY SECTION */
+.comm-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px; }
+.page-report .comm-card { background:var(--white); border:1px solid var(--border); border-radius:14px; overflow:hidden; box-shadow:var(--shadow); }
+.page-report .comm-head { padding:14px 18px 12px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:8px; }
+.page-report .comm-badge { font-size:11px; font-weight:700; padding:2px 9px; border-radius:20px; }
+.page-report .badge-ddanji { background:#dbeafe; color:#1e40af; }
+.page-report .badge-bobae { background:#fef9c3; color:#b45309; }
+.page-report .badge-clien { background:#dcfce7; color:#15803d; }
+.page-report .badge-fm { background:#fde8e8; color:#b91c1c; }
+.page-report .comm-title { font-size:13px; font-weight:800; }
+.page-report .comm-meta { margin-left:auto; font-size:11px; color:var(--text-muted); }
+.page-report .comm-stat-row { display:flex; align-items:center; gap:8px; padding:6px 18px 4px; background:var(--gray-light); border-bottom:1px solid var(--border); }
+.page-report .comm-stat-item { font-size:11px; color:var(--text-muted); }
+.page-report .comm-stat-item strong { color:var(--text-sub); }
+.page-report .comm-senti-bar { padding:10px 18px; border-bottom:1px solid var(--border); }
+.page-report .csb-row { display:flex; align-items:center; gap:8px; margin-bottom:4px; font-size:12px; font-weight:700; }
+.page-report .csb-track { flex:1; background:var(--gray-light); border-radius:20px; height:8px; overflow:hidden; display:flex; }
+.page-report .oi-list { padding:0; }
+.page-report .oi { display:flex; gap:8px; padding:7px 18px; border-bottom:1px solid var(--border); align-items:flex-start; font-size:12.5px; color:var(--text-sub); }
+.page-report .oi:last-child { border-bottom:none; }
+.page-report .oi-tag { font-size:10px; font-weight:700; padding:1px 7px; border-radius:8px; flex-shrink:0; margin-top:2px; }
+.page-report .oi-cho { background:rgba(245,158,11,.15); color:#92400e; }
+.page-report .oi-kim { background:var(--blue-light); color:var(--blue); }
+.page-report .oi-neg { background:var(--red-light); color:var(--red); }
+.page-report .oi-neu { background:var(--amber-light); color:var(--amber); }
+.page-report /* FINDINGS */
+.findings-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.page-report .finding-card { background:var(--white); border:1px solid var(--border); border-radius:12px; padding:18px 20px; box-shadow:var(--shadow); }
+.page-report .finding-icon { font-size:20px; margin-bottom:8px; }
+.page-report .finding-card h4 { font-size:13px; font-weight:800; color:var(--text); margin-bottom:6px; line-height:1.4; }
+.page-report .finding-card p { font-size:12.5px; line-height:1.65; color:var(--text-sub); }
+.page-report .page-footer { background:var(--white); border-top:1px solid var(--border); padding:20px 40px; font-size:11px; color:var(--text-muted); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+.page-report .page-footer a { color:var(--blue); text-decoration:none; }
+@media(max-width:640px) {
+  .site-header,.page-footer{padding-left:16px;padding-right:16px;}
+  .hero{padding:28px 16px;}.hero h1{font-size:20px;}
+  .container{padding:24px 16px 60px;}
+  .stats-row{grid-template-columns:1fr 1fr;}
+  .poll-grid,.framing-grid,.comments-2col,.comm-grid,.findings-grid{grid-template-columns:1fr;}
+  .gtrd-2col{grid-template-columns:1fr;}
+}
+
+/* ══ PAGE 2 — 여론조사 비교 CSS ══ */
+.page-poll {
+    --blue: #1a56c4;
+    --blue-light: #e8eefa;
+    --teal: #0a8a6e;
+    --teal-light: #e0f4ef;
+    --red: #c93333;
+    --red-light: #fdeaea;
+    --orange: #d97706;
+    --orange-light: #fef3c7;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --gray-900: #111827;
+    --gray-700: #374151;
+    --gray-500: #6B7280;
+    --gray-300: #D1D5DB;
+    --gray-100: #f3f4f6;
+    --bg: #f7f8fc;
+    --white: #ffffff;
+    --shadow: 0 2px 16px rgba(0,0,0,0.07);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
+
+    /* 조사기관 색상 */
+    --flower: #1a56c4;   /* 여론조사꽃 = 파랑 */
+    --jtbc: #e03d3d;     /* JTBC = 빨강 */
+    --cho: #0a8a6e;      /* 조국 = 청록 */
+    --kim: #1a56c4;      /* 김용남 = 파랑 */
+  }
+.page-poll /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0f1f4a 0%, #1e3a7a 50%, #2a5298 100%);
+    padding: 52px 40px 44px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+.page-poll header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(-45deg, rgba(255,255,255,0.02) 0, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 14px);
+  }
+.page-poll .header-inner { position: relative; z-index: 1; }
+.page-poll .header-badge {
+    display: inline-flex; gap: 12px; align-items: center;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 18px; border-radius: 30px; margin-bottom: 20px;
+    font-size: 12px; color: rgba(255,255,255,0.85); letter-spacing: 1px;
+  }
+.page-poll .header-badge span { padding: 2px 8px; border-radius: 12px; font-weight: 700; font-size: 11px; }
+.page-poll .badge-flower { background: var(--flower); color: #fff; }
+.page-poll .badge-jtbc { background: var(--jtbc); color: #fff; }
+.page-poll header h1 {
+    font-family: 'Noto Serif KR', serif; font-size: clamp(20px, 3vw, 32px);
+    color: #fff; font-weight: 700; line-height: 1.4; margin-bottom: 10px;
+  }
+.page-poll header p { color: rgba(255,255,255,0.65); font-size: 13px; }
+.page-poll .meta-strip {
+    display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin-top: 28px;
+  }
+.page-poll .meta-item { text-align: center; }
+.page-poll .meta-item .label { font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 1px; text-transform: uppercase; }
+.page-poll .meta-item .val { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.9); margin-top: 2px; }
+.page-poll /* ── LAYOUT ── */
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.page-poll .section-title {
+    font-family: 'Noto Serif KR', serif; font-size: 20px; font-weight: 700;
+    color: var(--gray-900); padding-top: 44px; margin-bottom: 6px;
+  }
+.page-poll .section-sub { font-size: 13px; color: var(--gray-500); margin-bottom: 20px; }
+.page-poll .divider { height: 1px; background: var(--gray-300); margin: 6px 0 24px; }
+.page-poll /* ── REVERSAL HERO ── */
+  .reversal-banner {
+    background: var(--white); border-radius: 16px; box-shadow: var(--shadow-lg);
+    margin: 32px auto; overflow: hidden;
+  }
+.page-poll .reversal-top {
+    background: linear-gradient(135deg, #1e3a7a, #0a8a6e);
+    padding: 24px 32px; color: #fff;
+  }
+.page-poll .reversal-top h2 { font-size: 15px; opacity: 0.8; letter-spacing: 1px; margin-bottom: 4px; }
+.page-poll .reversal-top p { font-size: 22px; font-weight: 700; }
+.page-poll .reversal-grid {
+    display: grid; grid-template-columns: 1fr 60px 1fr;
+    gap: 0; padding: 24px 32px; align-items: center;
+  }
+.page-poll .r-col { text-align: center; }
+.page-poll .r-col .survey-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray-500); margin-bottom: 12px; }
+.page-poll .r-col .score-row { display: flex; justify-content: center; gap: 24px; }
+.page-poll .r-score { text-align: center; }
+.page-poll .r-score .name { font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+.page-poll .r-score .pct { font-size: 28px; font-weight: 900; line-height: 1; }
+.page-poll .r-score .pct.kim { color: var(--kim); }
+.page-poll .r-score .pct.cho { color: var(--cho); }
+.page-poll .r-score .gap { font-size: 12px; color: var(--gray-500); margin-top: 4px; }
+.page-poll .r-arrow { text-align: center; font-size: 28px; color: var(--gray-300); }
+.page-poll .winner-tag {
+    display: inline-block; padding: 3px 12px; border-radius: 20px;
+    font-size: 12px; font-weight: 700; margin-top: 8px;
+  }
+.page-poll .winner-kim { background: var(--blue-light); color: var(--kim); }
+.page-poll .winner-cho { background: var(--teal-light); color: var(--cho); }
+.page-poll .reversal-note { padding: 0 32px 20px; font-size: 13px; color: var(--gray-500); border-top: 1px solid var(--gray-100); padding-top: 16px; }
+.page-poll /* ── COMPARISON TABLE ── */
+  .cmp-table-wrap {
+    background: var(--white); border-radius: 14px; box-shadow: var(--shadow);
+    overflow: hidden; margin-bottom: 28px;
+  }
+.page-poll .cmp-table-wrap table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.page-poll .cmp-table-wrap thead { background: #f0f4fd; }
+.page-poll .cmp-table-wrap th {
+    padding: 13px 16px; font-weight: 700; color: var(--gray-700);
+    text-align: center; border-bottom: 2px solid var(--gray-300);
+    font-size: 13px;
+  }
+.page-poll .cmp-table-wrap th:first-child { text-align: left; }
+.page-poll .cmp-table-wrap td {
+    padding: 12px 16px; border-bottom: 1px solid var(--gray-100);
+    text-align: center; color: var(--gray-700);
+  }
+.page-poll .cmp-table-wrap td:first-child { text-align: left; font-weight: 600; font-size: 13px; }
+.page-poll .cmp-table-wrap tr:last-child td { border-bottom: none; }
+.page-poll .cmp-table-wrap tr:hover td { background: #fafbff; }
+.page-poll .cmp-table-wrap .sub-row td { background: #fafbff; font-size: 13px; }
+.page-poll .cmp-table-wrap .sub-row td:first-child { padding-left: 28px; color: var(--gray-500); font-weight: 400; }
+.page-poll /* 수치 색상 */
+  .v-kim { color: var(--kim); font-weight: 700; }
+.page-poll .v-cho { color: var(--cho); font-weight: 700; }
+.page-poll .v-up { color: var(--teal); font-weight: 700; }
+.page-poll /* 조국 증가 */
+  .v-down { color: var(--red);  font-weight: 700; }
+.page-poll /* 조국 감소 / 김용남 증가 */
+  .v-neu { color: var(--gray-500); font-weight: 600; }
+.page-poll .arrow-up { color: var(--teal); }
+.page-poll .arrow-down { color: var(--red); }
+.page-poll .arrow-neu { color: var(--gray-400); }
+.page-poll /* 헤더 배지 */
+  .th-flower { border-bottom: 3px solid var(--flower) !important; }
+.page-poll .th-jtbc { border-bottom: 3px solid var(--jtbc)   !important; }
+.page-poll .th-change { border-bottom: 3px solid var(--orange)  !important; }
+.page-poll /* ── HIGHLIGHT CARDS ── */
+  .hl-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px; margin-bottom: 32px;
+  }
+.page-poll .hl-card {
+    background: var(--white); border-radius: 14px; padding: 22px;
+    box-shadow: var(--shadow); border-left: 5px solid var(--teal);
+  }
+.page-poll .hl-card.warn { border-left-color: var(--orange); }
+.page-poll .hl-card.info { border-left-color: var(--blue); }
+.page-poll .hl-card .hl-title { font-size: 13px; font-weight: 700; color: var(--gray-500); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.page-poll .hl-card .hl-content { font-size: 14px; line-height: 1.8; color: var(--gray-700); }
+.page-poll .hl-card .hl-content strong { color: var(--gray-900); }
+.page-poll /* ── ANALYSIS BOX ── */
+  .analysis-box {
+    background: var(--white); border-radius: 14px; padding: 28px;
+    box-shadow: var(--shadow); margin-bottom: 28px;
+  }
+.page-poll .analysis-box h3 {
+    font-size: 16px; font-weight: 700; margin-bottom: 16px; color: var(--gray-900);
+    padding-bottom: 10px; border-bottom: 2px solid var(--gray-100);
+  }
+.page-poll .point-list { list-style: none; }
+.page-poll .point-list li {
+    padding: 12px 0; border-bottom: 1px solid var(--gray-100);
+    font-size: 14px; line-height: 1.8; color: var(--gray-700);
+    display: flex; gap: 12px;
+  }
+.page-poll .point-list li:last-child { border-bottom: none; }
+.page-poll .point-list .icon {
+    min-width: 22px; width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; margin-top: 2px;
+  }
+.page-poll .icon-teal { background: var(--teal-light); color: var(--teal); }
+.page-poll .icon-orange { background: var(--orange-light); color: var(--orange); }
+.page-poll .icon-blue { background: var(--blue-light); color: var(--blue); }
+.page-poll .icon-red { background: var(--red-light); color: var(--red); }
+.page-poll /* ── SURVEY INFO ── */
+  .survey-meta-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px;
+  }
+.page-poll .survey-meta-card {
+    background: var(--white); border-radius: 14px; padding: 20px 24px;
+    box-shadow: var(--shadow);
+  }
+.page-poll .survey-meta-card .sm-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 12px; padding: 3px 10px; border-radius: 4px; display: inline-block;
+  }
+.page-poll .sm-flower { background: var(--blue-light); color: var(--flower); }
+.page-poll .sm-jtbc { background: var(--red-light);  color: var(--jtbc); }
+.page-poll .survey-meta-card table { width: 100%; font-size: 13px; border-collapse: collapse; }
+.page-poll .survey-meta-card td { padding: 5px 0; color: var(--gray-700); }
+.page-poll .survey-meta-card td:first-child { color: var(--gray-500); width: 90px; }
+.page-poll /* ── CHANGE BADGE ── */
+  .chg { display: inline-flex; align-items: center; gap: 3px; font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 12px; }
+.page-poll .chg-up { background: #e0f4ef; color: var(--teal); }
+.page-poll .chg-down { background: var(--red-light); color: var(--red); }
+.page-poll .chg-neu { background: var(--gray-100); color: var(--gray-500); }
+.page-poll footer {
+    background: var(--gray-900); color: var(--gray-500);
+    padding: 28px 40px; text-align: center; font-size: 12px; line-height: 1.8; margin-top: 60px;
+  }
+.page-poll footer strong { color: #D1D5DB; }
+@media (max-width: 640px) {
+    header { padding: 36px 16px 30px; }
+    .container { padding: 0 14px; }
+    .reversal-grid { grid-template-columns: 1fr; }
+    .r-arrow { transform: rotate(90deg); }
+    .survey-meta-grid { grid-template-columns: 1fr; }
+    .hl-grid { grid-template-columns: 1fr; }
+  }
+
+@media(max-width:640px){
+  .tab-logo { display: none; }
+  .tab-btn { padding: 0 14px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="tab-bar">
+  <div class="tab-logo">평택을 분석</div>
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="switchTab(0)">
+      <span class="tab-num">1</span>온라인 여론 종합 분석
+    </button>
+    <button class="tab-btn" onclick="switchTab(1)">
+      <span class="tab-num">2</span>여론조사 비교 분석
+    </button>
+  </div>
+</div>
+
+<div class="page-shell active" id="page-0">
+  <div class="page-report">
+
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">팀스미스의 <em>6.3 지방선거 온라인 리포트</em></div>
+    <div class="header-meta">
+      <strong>발행: 팀스미스</strong><br>
+      <a href="mailto:teamsmith0603@gmail.com">teamsmith0603@gmail.com</a> &nbsp;|&nbsp; 2026년 5월 11일 (월)
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">평택을 재선거 분석 · 2026.05.08~11</div>
+    <h1>조국 vs 김용남 — 평택을 재선거<br>온라인 여론 종합 분석</h1>
+    <div class="hero-sub">
+      <span class="hero-tag">정보량 추이</span>
+      <span class="hero-tag">뉴스 프레이밍</span>
+      <span class="hero-tag">네이버 댓글 긍부정</span>
+      <span class="hero-tag">커뮤니티 반응</span>
+      <span>공방·원균발언·여론조사 3개 이슈 구간별 분석</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 01 정보량 추이 -->
+  <div class="section-head mb-24">
+    <span class="section-num">01</span>
+    <h2>정보량 추이 — 후보별 관심도 분석</h2>
+    <span class="note">검색어: 조국 / 김용남 / 조국+김용남 | 4/13~5/11</span>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">조국 최고 언급일</div>
+      <div class="stat-value c-amber">6,086</div>
+      <div class="stat-sub">4/14 — 공천·사면 이슈</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">김용남 최고 언급일</div>
+      <div class="stat-value c-blue">2,041</div>
+      <div class="stat-sub">4/27 — 평택을 공천 확정</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">조국+김용남 동시 최다</div>
+      <div class="stat-value c-teal">1,172</div>
+      <div class="stat-sub">4/29 — 공방 본격화</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">5/7 공방 급등일</div>
+      <div class="stat-value c-red">1,927 / 4,544</div>
+      <div class="stat-sub">김용남/조국 동반 급등</div>
+    </div>
+  </div>
+
+  <div class="trend-card mb-32">
+    <div class="trend-legend">
+      <span><span class="tl-dot-leg" style="background:var(--cho)"></span>조국</span>
+      <span><span class="tl-dot-leg" style="background:var(--kim)"></span>김용남</span>
+      <span><span class="tl-dot-leg" style="background:var(--teal)"></span>조국+김용남 동시</span>
+    </div>
+    <div style="overflow-x:auto">
+      <div class="chart-cols-trend" style="grid-template-rows:repeat(14,22px)">
+        <!-- 주요 날짜만 표시 -->
+        <div class="trend-row"><span class="tr-label">4/14</span><div class="tr-bars"><div class="tr-bar tr-bar-cho" style="width:100%">조국 6,086</div></div></div>
+        <div class="trend-row"><span class="tr-label">4/22</span><div class="tr-bars"><div class="tr-bar tr-bar-kim" style="width:17%">351</div></div></div>
+        <div class="trend-row"><span class="tr-label">4/23</span><div class="tr-bars"><div class="tr-bar tr-bar-kim" style="width:35%">719</div></div></div>
+        <div class="trend-row"><span class="tr-label">4/27</span><div class="tr-bars"><div class="tr-bar tr-bar-kim" style="width:100%">2,041</div></div></div>
+        <div class="trend-row"><span class="tr-label">4/28</span><div class="tr-bars"><div class="tr-bar tr-bar-kim" style="width:80%">1,638</div><div class="tr-bar tr-bar-both" style="width:51%">1,044</div></div></div>
+        <div class="trend-row"><span class="tr-label">4/29</span><div class="tr-bars"><div class="tr-bar tr-bar-kim" style="width:82%">1,666</div><div class="tr-bar tr-bar-both" style="width:57%">1,172</div></div></div>
+        <div class="trend-row"><span class="tr-label">5/4</span><div class="tr-bars"><div class="tr-bar tr-bar-kim" style="width:62%">1,271</div><div class="tr-bar tr-bar-both" style="width:43%">885</div></div></div>
+        <div class="trend-row"><span class="tr-label">5/6</span><div class="tr-bars"><div class="tr-bar tr-bar-kim" style="width:66%">1,337</div><div class="tr-bar tr-bar-both" style="width:40%">817</div></div></div>
+        <div class="trend-row"><span class="tr-label">5/7</span><div class="tr-bars"><div class="tr-bar tr-bar-kim" style="width:94%">1,927</div><div class="tr-bar tr-bar-cho" style="width:74%">4,544↑</div><div class="tr-bar tr-bar-both" style="width:57%">1,153</div></div></div>
+        <div class="trend-row"><span class="tr-label">5/8</span><div class="tr-bars"><div class="tr-bar tr-bar-kim" style="width:76%">1,544</div><div class="tr-bar tr-bar-cho" style="width:66%">4,060</div><div class="tr-bar tr-bar-both" style="width:44%">897</div></div></div>
+        <div class="trend-row"><span class="tr-label">5/9</span><div class="tr-bars"><div class="tr-bar tr-bar-kim" style="width:59%">1,195</div><div class="tr-bar tr-bar-cho" style="width:42%">2,553</div><div class="tr-bar tr-bar-both" style="width:32%">645</div></div></div>
+        <div class="trend-row"><span class="tr-label">5/10</span><div class="tr-bars"><div class="tr-bar tr-bar-kim" style="width:55%">1,116</div><div class="tr-bar tr-bar-cho" style="width:47%">2,843</div><div class="tr-bar tr-bar-both" style="width:31%">636</div></div></div>
+        <div class="trend-row"><span class="tr-label">5/11</span><div class="tr-bars"><div class="tr-bar tr-bar-kim" style="width:27%">558</div><div class="tr-bar tr-bar-cho" style="width:30%">1,844</div><div class="tr-bar tr-bar-both" style="width:16%">335</div></div></div>
+      </div>
+    </div>
+    <div class="trend-note">
+      📊 <strong>분석:</strong> 조국은 4/14(6,086건) 이후 안정세를 보이다 5/7 공방 격화와 JTBC 여론조사 발표로 4,544건 재급등. 김용남은 4/22 공천 확정 전후 본격 등장(18건→719건), 4/27 최대 2,041건. 5월 들어 두 후보 동시 언급이 안정적으로 증가하며 <strong>본격 대립 구도가 형성</strong>됐다. 구글 트렌드에서도 4/13~4/16 조국 트렌드(73) 압도, 4/22 이후 김용남 급등하며 현재 양측 균형 상태.
+    </div>
+  </div>
+
+  <!-- 구글 트렌드 연관검색어 -->
+  <div class="gtrd-card mb-32">
+    <div class="gtrd-title">🔍 구글 트렌드 연관검색어 — 이슈 관심 방향 파악</div>
+    <div class="gtrd-2col">
+      <div class="gtrd-col">
+        <div class="gtrd-col-title kim">김용남 연관 검색어</div>
+        <div class="gtrd-section-label">급상승</div>
+        <div class="gtrd-item"><span class="gtrd-kw">공천</span><span class="gtrd-val val-rise">+225,250%</span></div>
+        <div class="gtrd-item"><span class="gtrd-kw">김용남 공천</span><span class="gtrd-val val-rise">+194,050%</span></div>
+        <div class="gtrd-item"><span class="gtrd-kw">김용남 평택</span><span class="gtrd-val val-rise">+171,500%</span></div>
+        <div class="gtrd-item"><span class="gtrd-kw">김승원</span><span class="gtrd-val val-rise">+159,850%</span></div>
+        <div class="gtrd-section-label">관련 검색어</div>
+        <div class="gtrd-item"><span class="gtrd-kw">김용남 의원</span><span class="gtrd-val val-rel">100</span></div>
+        <div class="gtrd-item"><span class="gtrd-kw">허은아</span><span class="gtrd-val val-rel">49</span></div>
+        <div class="gtrd-item"><span class="gtrd-kw">민주당</span><span class="gtrd-val val-rel">40</span></div>
+        <div class="gtrd-item"><span class="gtrd-kw">조국 김용남</span><span class="gtrd-val val-rel">36</span></div>
+        <div class="gtrd-item"><span class="gtrd-kw">조국</span><span class="gtrd-val val-rel">33</span></div>
+        <div style="margin-top:10px;font-size:11.5px;color:var(--text-sub);line-height:1.6">💡 김용남 연관어는 <strong>공천·선거 맥락</strong> 중심. 허은아가 연관된 점이 특이 — 기존 국힘 연결고리 잔존.</div>
+      </div>
+      <div class="gtrd-col">
+        <div class="gtrd-col-title cho">조국 연관 검색어</div>
+        <div class="gtrd-section-label">급상승 (⚠️ 성비위 이슈 집중)</div>
+        <div class="gtrd-item"><span class="gtrd-kw">조국혁신당 성비위 사건</span><span class="gtrd-val val-rise">+205,650%</span></div>
+        <div class="gtrd-item"><span class="gtrd-kw">조국당 가해자</span><span class="gtrd-val val-rise">+158,050%</span></div>
+        <div class="gtrd-item"><span class="gtrd-kw">조국혁신당 성추행 가해자</span><span class="gtrd-val val-rise">+86,700%</span></div>
+        <div class="gtrd-item"><span class="gtrd-kw">조국 윤미향</span><span class="gtrd-val val-rise">+84,850%</span></div>
+        <div class="gtrd-section-label">관련 검색어</div>
+        <div class="gtrd-item"><span class="gtrd-kw">조국혁신당</span><span class="gtrd-val val-rel">100</span></div>
+        <div class="gtrd-item"><span class="gtrd-kw">조국 사면</span><span class="gtrd-val val-rel">20</span></div>
+        <div class="gtrd-item"><span class="gtrd-kw">사면</span><span class="gtrd-val val-rel">20</span></div>
+        <div class="gtrd-item"><span class="gtrd-kw">이재명</span><span class="gtrd-val val-rel">15</span></div>
+        <div class="gtrd-item"><span class="gtrd-kw">이재명 조국</span><span class="gtrd-val val-rel">15</span></div>
+        <div style="margin-top:10px;font-size:11.5px;color:var(--text-sub);line-height:1.6">⚠️ 조국 급상승 검색어 <strong>상위 4개 모두 성비위 사건</strong>. 지지층 결집보다 부정 이슈 검색이 트래픽 견인.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 02 여론조사 -->
+  <div class="section-head mb-24">
+    <span class="section-num">02</span>
+    <h2>여론조사 흐름 — 지지율 추이 및 단일화 변수</h2>
+    <span class="note">미디어토마토(5/1~2) · JTBC 메타보이스(5/4~5)</span>
+  </div>
+
+  <div class="poll-card mb-32">
+    <div class="poll-grid">
+      <div class="poll-item">
+        <div class="poll-item-title">📊 미디어토마토 (5/1~2 · n=804) — 김용남 선두</div>
+        <div class="cand-bar"><span class="cb-name" style="color:var(--kim)">김용남</span><div class="cb-track"><div class="cb-fill cb-fill-kim" style="width:72%"></div></div><span class="cb-pct" style="color:var(--kim)">28.8%</span></div>
+        <div class="cand-bar"><span class="cb-name" style="color:#64748b">유의동</span><div class="cb-track"><div class="cb-fill cb-fill-yoo" style="width:56%"></div></div><span class="cb-pct" style="color:var(--red)">22.5%</span></div>
+        <div class="cand-bar"><span class="cb-name" style="color:var(--cho)">조국</span><div class="cb-track"><div class="cb-fill cb-fill-cho" style="width:55%"></div></div><span class="cb-pct" style="color:var(--cho)">22.2%</span></div>
+        <div class="cand-bar"><span class="cb-name" style="color:#94a3b8">황교안</span><div class="cb-track"><div class="cb-fill cb-fill-etc" style="width:22%"></div></div><span class="cb-pct" style="color:var(--text-muted)">8.9%</span></div>
+        <div class="cand-bar"><span class="cb-name" style="color:#94a3b8">김재연</span><div class="cb-track"><div class="cb-fill cb-fill-etc" style="width:22%"></div></div><span class="cb-pct" style="color:var(--text-muted)">8.8%</span></div>
+        <div class="poll-note">중도층: 김용남 33.2% · 유의동 22.2% · 조국 20.0%</div>
+      </div>
+      <div class="poll-item">
+        <div class="poll-item-title">📊 JTBC·메타보이스 (5/4~5 · n=502) — 조국 역전</div>
+        <div class="cand-bar"><span class="cb-name" style="color:var(--cho)">조국</span><div class="cb-track"><div class="cb-fill cb-fill-cho" style="width:100%"></div></div><span class="cb-pct" style="color:var(--cho)">26%</span></div>
+        <div class="cand-bar"><span class="cb-name" style="color:var(--kim)">김용남</span><div class="cb-track"><div class="cb-fill cb-fill-kim" style="width:88%"></div></div><span class="cb-pct" style="color:var(--kim)">23%</span></div>
+        <div class="cand-bar"><span class="cb-name" style="color:#64748b">유의동</span><div class="cb-track"><div class="cb-fill cb-fill-yoo" style="width:69%"></div></div><span class="cb-pct" style="color:var(--red)">18%</span></div>
+        <div class="poll-note">모두 오차범위 내 접전 · 무선 100% 전화면접(CATI) 방식</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:6px">민주당 지지층 내 김용남·조국 분열 → 유의동 어부지리 우려</div>
+      </div>
+    </div>
+    <div class="poll-insight">
+      📌 <strong>핵심 변수 — 범여권 단일화:</strong> 두 조사 모두 오차범위 내 박빙. 조국+김용남 합산(4월 조사 51%, 5월 조사 49%)이 유의동을 크게 앞서지만 분열 시 국힘 어부지리 가능. 조국이 JTBC 조사에서 1위를 기록하며 단일화 주도권 논쟁이 격화됐다. 특히 <strong>기사 수 불균형</strong> — 4월에는 김용남 선두 기사가 다수였으나 5월 JTBC 조사에서 조국이 앞선 기사는 상대적으로 적게 보도되는 경향이 나타남.
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 03 공방 기사 프레이밍 + 댓글 -->
+  <div class="section-head mb-24">
+    <span class="section-num">03</span>
+    <h2>두 후보 공방 기사 — 프레이밍 분석 + 댓글 반응</h2>
+    <span class="note">분석 5개 언론사 · 유효 댓글 767건</span>
+  </div>
+
+  <!-- 프레이밍 분석 -->
+  <div style="font-size:13px;font-weight:700;color:var(--text-sub);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border)">
+    📰 기사 제목 프레이밍 분석 — 오마이·TV조선·한겨레·동아·중앙
+  </div>
+
+  <div class="framing-grid mb-24">
+
+    <div class="frame-card">
+      <div class="frame-head">
+        <span class="frame-icon">⚔️</span>
+        <span class="frame-title" style="color:var(--cho)">① 조국 공세 중심 프레임</span>
+        <span class="frame-cnt">진보·중도 언론 다수</span>
+      </div>
+      <div class="frame-body">
+        <p>조국이 김용남을 적극 공격하는 프레임. 조국의 발언("이태원·세월호 사과 거부 이해 힘들어", "검사스러운 김용남", "태도 문제 있다")을 헤드라인화. 조국이 토론의 주도권을 쥔 것처럼 제시.</p>
+      </div>
+      <div class="frame-ex">
+        <span class="frame-tag ft-cho">오마이</span>"조국 '태도 문제 있다' 김용남 또 저격, 평택을 난타전 격화"<br>
+        <span class="frame-tag ft-cho">오마이</span>"조국 '김용남 이태원·세월호 사과 거부 이해 힘들어'"<br>
+        <span class="frame-tag ft-cho">한겨레</span>"조국 '검사스러운 김용남'…민주 '국힘 제로라더니'"
+      </div>
+    </div>
+
+    <div class="frame-card">
+      <div class="frame-head">
+        <span class="frame-icon">🛡️</span>
+        <span class="frame-title" style="color:var(--kim)">② 김용남 반격·정체성 프레임</span>
+        <span class="frame-cnt">중도·보수 언론 중심</span>
+      </div>
+      <div class="frame-body">
+        <p>김용남의 반격 발언("범죄자에 알레르기성 반감", "사람 질리게 한다")을 전면화. 조국의 전과 프레임으로 논리 전환. 김용남이 방어하는 것처럼 보이지만 실제로는 공세적 이미지로 재구성.</p>
+      </div>
+      <div class="frame-ex">
+        <span class="frame-tag ft-kim">중앙</span>"조국 '우리가 더 민주당스러워' 김용남 '범죄자에 알레르기성 반감'"<br>
+        <span class="frame-tag ft-kim">동아</span>"김용남 '조국, 사람 질리게 한다' 혁신당 '참 정치검찰스러워'"<br>
+        <span class="frame-tag ft-kim">TV조선</span>"조국 '사과 거부·잘못 인정 않는 김용남…정말 검사스럽다'"
+      </div>
+    </div>
+
+    <div class="frame-card">
+      <div class="frame-head">
+        <span class="frame-icon">🔥</span>
+        <span class="frame-title" style="color:var(--red)">③ 난타전·양측 공방 구도 프레임</span>
+        <span class="frame-cnt">통신사·중도 언론</span>
+      </div>
+      <div class="frame-body">
+        <p>특정 후보의 공세보다 양측 대립 구도 자체를 강조. "격화", "난타전", "접전"을 반복 사용해 선거 흥미 유발형 서사. 실제 정책 차별점보다 인신공격 구도를 부각.</p>
+      </div>
+      <div class="frame-ex">
+        <span class="frame-tag ft-neu">연합</span>"평택을 난타전 격화"<br>
+        <span class="frame-tag ft-neu">뉴스1</span>"지지율 초접전 양상 속…평택을 3강 압축"<br>
+        <span class="frame-tag ft-neu">중앙</span>"조국 '우리가 더 민주당스러워' vs 김용남 '범죄자 알레르기'"
+      </div>
+    </div>
+
+    <div class="frame-card">
+      <div class="frame-head">
+        <span class="frame-icon">🏛️</span>
+        <span class="frame-title" style="color:var(--indigo)">④ 정체성·민주당 적통 프레임</span>
+        <span class="frame-cnt">양측 캠프 각각 사용</span>
+      </div>
+      <div class="frame-body">
+        <p>조국("우리가 더 민주당스러워")과 김용남("민주당 후보로 책임있게") 모두 민주당 정통성을 경쟁적으로 주장. 어느 쪽이 진짜 민주당인지가 이슈의 핵심 축으로 떠오름. 진보 성향 언론이 조국의 민주당 적통 주장을 긍정적으로 다루는 반면 보수 언론은 양측 다 의문시하는 방식으로 활용.</p>
+      </div>
+      <div class="frame-ex">
+        <span class="frame-tag ft-cho">조국 캠프</span>"조국이 이재명 대통령이 원하는 진짜 민주당"<br>
+        <span class="frame-tag ft-kim">민주경기</span>"조국, 이재명 대통령 이용한 기만정치 중단하라"<br>
+        <span class="frame-tag ft-neu">분석</span>정체성 프레임은 민주당 지지층 분열을 심화시키는 핵심 변수
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 공방 기사 댓글 긍부정 -->
+  <div class="sent-box mb-32">
+    <div class="sent-head">
+      <span class="sent-title">공방 기사 댓글 긍부정 분포</span>
+      <div class="sent-chips">
+        <span class="sent-chip chip-a">5개 언론사</span>
+        <span class="sent-chip chip-b">유효 767건</span>
+        <span class="sent-chip chip-c">클린봇 61건 제외</span>
+      </div>
+    </div>
+    <div class="sent-body">
+      <div class="sent-label-row">
+        <span style="color:var(--red);font-weight:800">조국 비판·김용남 지지 약 52%</span>
+        <span style="color:var(--amber);font-weight:700">중립·양측 비판 13%</span>
+        <span style="color:var(--green);font-weight:800">조국 지지·김용남 비판 약 35%</span>
+      </div>
+      <div class="senti-stack">
+        <div class="ss-neg" style="width:52%"></div>
+        <div class="ss-neu" style="width:13%"></div>
+        <div class="ss-pos" style="width:35%"></div>
+      </div>
+      <div class="sent-sub">* 공감수 가중치 반영 · 5개 언론사 혼재(오마이·TV조선·한겨레·동아·중앙)</div>
+    </div>
+    <div class="sent-note">
+      📌 <strong>채널 편향 주의:</strong> 오마이·한겨레 기사 댓글에서는 조국 지지 댓글이 우세하고, TV조선·동아·중앙 기사 댓글에서는 조국 비판·김용남 지지가 우세. 단일 수치보다 언론사별 독자층을 감안한 해석 필요. 공통 특징은 양측 모두 <strong>"민주당 적통"</strong>을 주장하며 상대를 비판하는 구도.
+    </div>
+  </div>
+
+  <!-- 주요 댓글 -->
+  <div class="comments-2col mb-32">
+    <div>
+      <div class="comment-group-title cgt-red">조국 비판·김용남 지지 주요 댓글</div>
+      <div class="comment-bubble">
+        <span class="st st-neg">조국비판</span> 조국이란 인간? 권력가진 강남좌파입니다. 지가 서민으로 살아봤어요? 남 비방과 폄해만 하고, 지는 개똥같이 살면서 남들에겐 엄격한 평가를 했습니다.
+        <div class="comment-meta"><span class="cs cs-red">공감 19 / 비공감 2</span></div>
+      </div>
+      <div class="comment-bubble">
+        <span class="st st-neg">조국비판</span> 조국은. 부부가 입시비리로. 셋트로 감옥 갔다 오지않았나. 선거가 아니고. 반성하며. 속죄해야지
+        <div class="comment-meta"><span class="cs cs-red">공감 12 / 비공감 1</span></div>
+      </div>
+      <div class="comment-bubble">
+        <span class="st st-neg">조국비판</span> 솔직히 조국씨에게 많이 실망했습니다. 이렇게 더럽게 선거를 치른다고? 실력도 없고, 인간성도 없는 윤석열을 몇 단계를 뛰어넘어 검찰 총장의 자리까지 올려준 장본인이...
+        <div class="comment-meta"><span class="cs cs-red">공감 12 / 비공감 1</span></div>
+      </div>
+      <div class="comment-bubble">
+        <span class="st st-neg">조국비판</span> 표창장 하나로 징역 4년? — 표창장 하나만 위조했다면 집유인데 왜 4년 나왔냐. 다른 혐의들도 있다는 증거 아닌가.
+        <div class="comment-meta"><span class="cs cs-red">공감 20 / 비공감 1</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="comment-group-title cgt-blue">조국 지지·김용남 비판 주요 댓글</div>
+      <div class="comment-bubble">
+        <span class="st st-pos">조국지지</span> 지난 총선 때 "3년도 길다"와 "지민비조"로 민주 진영 압승에 크게 기여한 조국. 지역구에 공천 강행한 민주당은 배은망덕 그 자체.
+        <div class="comment-meta"><span class="cs cs-blue">공감 15 / 비공감 9</span></div>
+      </div>
+      <div class="comment-bubble">
+        <span class="st st-pos">조국지지</span> 말은 바로 하자. 김용남이 민주당이냐? 뭐 얻어먹으려고 국힘 배신하고 민주당에 청구서 들이밀고 있는 기회주의자 아닌가.
+        <div class="comment-meta"><span class="cs cs-blue">공감 11 / 비공감 7</span></div>
+      </div>
+      <div class="comment-bubble">
+        <span class="st st-neg">김용남비판</span> 조국은 민주당 지지자들 중에서도 싫어하는 사람 많아요. 반성도 없고 정당 내 성추문도 그냥 대충 덮고... 하지만 그래도 김용남보단 낫지.
+        <div class="comment-meta"><span class="cs cs-blue">공감 12 / 비공감 1</span></div>
+      </div>
+      <div class="comment-bubble">
+        <span class="st st-pos">조국약지지</span> 민주당, 정대표, 기 김용남씨를 전략공천부터가 잘못됐어요. 조국을 좋아하고 안좋아하고를 떠나 현실적으로 어떻게 우군의 대표 출마했음 그냥 한곳 정도는 비워줬어야지.
+        <div class="comment-meta"><span class="cs cs-neu">공감 11 / 비공감 10</span></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 04 원균 발언 기사 댓글 -->
+  <div class="section-head mb-24">
+    <span class="section-num">04</span>
+    <h2>송영길 "원균·이순신" 발언 기사 — 댓글 반응</h2>
+    <span class="note">머니투데이·경기일보·MBN · 유효 댓글 276건</span>
+  </div>
+
+  <div class="sent-box mb-24">
+    <div class="sent-head">
+      <span class="sent-title">원균·이순신 발언 댓글 긍부정</span>
+      <div class="sent-chips">
+        <span class="sent-chip chip-a">3개 언론사 · 유효 276건</span>
+      </div>
+    </div>
+    <div class="sent-body">
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px">
+        📌 <strong>이슈 배경:</strong> 송영길 전 대표가 "김용남은 이순신 장군 생각하며 힘내라"고 발언. 조국은 "원균·왜적 발언은 무례하다"고 반박. 댓글은 송영길 비판이 압도적이었으며, 의외로 조국을 지지하는 댓글도 많지 않았음.
+      </div>
+      <div class="sent-label-row">
+        <span style="color:var(--red);font-weight:800">송영길·김용남 비판 약 55%</span>
+        <span style="color:var(--amber);font-weight:700">중립 17%</span>
+        <span style="color:var(--green);font-weight:800">김용남 지지·조국 비판 약 28%</span>
+      </div>
+      <div class="senti-stack">
+        <div class="ss-neg" style="width:55%"></div>
+        <div class="ss-neu" style="width:17%"></div>
+        <div class="ss-pos" style="width:28%"></div>
+      </div>
+    </div>
+    <div class="sent-note">
+      특징: 진보 측 내에서 송영길에 대한 불신이 두드러짐. "송영길은 변희재와 소나무당이나 있지 왜 민주당에서 분탕질", "이재명 대통령이 힘들 때 김용남은 어디 있었죠?" 등 — 송영길 발언이 오히려 역효과로 작용하는 반응이 눈에 띔.
+    </div>
+  </div>
+
+  <div class="comments-2col mb-32">
+    <div>
+      <div class="comment-group-title cgt-red">송영길·김용남 비판 주요 댓글</div>
+      <div class="comment-bubble">
+        <span class="st st-neg">비판</span> 이순신장군이 들으시면 송영길을 명예훼손으로 고소할 거야. 내가 사기쳤냐, 공산주의자냐, 재판 안 받고 도망 다녔냐.
+        <div class="comment-meta"><span class="cs cs-red">공감 9 / 비공감 1</span></div>
+      </div>
+      <div class="comment-bubble">
+        <span class="st st-neg">비판</span> 송영길 탈당하고 결이 맞는 변희재 이언주 김용남 데리고 국힘으로 꺼져라.
+        <div class="comment-meta"><span class="cs cs-red">공감 8 / 비공감 2</span></div>
+      </div>
+      <div class="comment-bubble">
+        <span class="st st-neg">비판</span> 이재명은 이순신급이야? ㅋ 놀고들 있네.
+        <div class="comment-meta"><span class="cs cs-red">공감 10 / 비공감 2</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="comment-group-title cgt-blue">김용남 지지·조국 비판 주요 댓글</div>
+      <div class="comment-bubble">
+        <span class="st st-pos">김용남</span> 송영길은 통합·화해·희생의 아이콘이면 조국은 분열의 트러블메이커.
+        <div class="comment-meta"><span class="cs cs-blue">공감 12 / 비공감 6</span></div>
+      </div>
+      <div class="comment-bubble">
+        <span class="st st-neu">중립</span> 나는 이재명의 민주당이 좋다... 답답하고 능력없고 피해자 코스프레 하는 민주당 기득권 수박들 걸러내자.. 능력있는 실용주의 좋다.
+        <div class="comment-meta"><span class="cs cs-blue">공감 9 / 비공감 5</span></div>
+      </div>
+      <div class="comment-bubble">
+        <span class="st st-pos">조국지지</span> 김용남은 검찰개혁에 반대하는 자다 — 내란을 같이 극복한 조국이 민주당에 더 가깝다.
+        <div class="comment-meta"><span class="cs cs-blue">공감 7 / 비공감 2</span></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 05 커뮤니티 -->
+  <div class="section-head mb-24">
+    <span class="section-num">05</span>
+    <h2>커뮤니티 반응 분석</h2>
+    <span class="note">딴지 · 보배드림 · 클리앙 · 뽐뿌</span>
+  </div>
+
+  <div class="comm-grid mb-24">
+
+    <!-- 딴지 -->
+    <div class="comm-card">
+      <div class="comm-head">
+        <span class="comm-badge badge-ddanji">딴지일보</span>
+        <span class="comm-title">조국 강한 지지 · 게시물 많고 댓글도 많음</span>
+      </div>
+      <div class="comm-stat-row">
+        <span class="comm-stat-item">게시물 <strong>10건+</strong></span>
+        <span class="comm-stat-item">댓글 수 <strong>많음</strong> (동의 0~41)</span>
+        <span class="comm-stat-item">성격 <strong>진보 강성 지지층</strong></span>
+      </div>
+      <div class="comm-senti-bar">
+        <div class="csb-row">
+          <span style="color:var(--cho);font-weight:800">조국 지지</span>
+          <div class="csb-track"><div style="background:var(--cho);width:85%;height:100%"></div></div>
+          <span style="font-weight:800;color:var(--cho)">약 85%</span>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted)">김용남 비판 포함. 합당 불발·민주당 경기도당 비판도 활발.</div>
+      </div>
+      <div class="oi-list">
+        <div class="oi"><span class="oi-tag oi-cho">조국</span><span>"조국은 민주당 장관 출신, 정통 중에 정통. 뼈속까지 민주당" — 동의 41, 조회 2,690</span></div>
+        <div class="oi"><span class="oi-tag oi-cho">조국</span><span>"검찰에 당한 조국을 검찰의 논리로 공격하는 민주당... 낯설다" — 합당 불발 아쉬움 집중</span></div>
+        <div class="oi"><span class="oi-tag oi-cho">조국지지</span><span>"합당 반대했던 김민석·강득구·이언주·한준호 절대 용서 안 됨"</span></div>
+
+        <div class="oi"><span class="oi-tag oi-cho">전략</span><span>"유투브 갈라치기 보이면 반박해야 한다, 안 그러면 그게 여론이 된다" — 조직적 대응 독려</span></div>
+      </div>
+    </div>
+
+    <!-- 보배 -->
+    <div class="comm-card">
+      <div class="comm-head">
+        <span class="comm-badge badge-bobae">보배드림</span>
+        <span class="comm-title">게시물 적고 댓글도 적음 · 양쪽 혼재</span>
+      </div>
+      <div class="comm-stat-row">
+        <span class="comm-stat-item">게시물 <strong>3건</strong></span>
+        <span class="comm-stat-item">댓글 <strong>적음</strong> (8~13개)</span>
+        <span class="comm-stat-item">성격 <strong>중도·남성 자동차 커뮤니티</strong></span>
+      </div>
+      <div class="comm-senti-bar">
+        <div class="csb-row">
+          <span style="color:var(--red);font-weight:800">조국 비판·혼재</span>
+          <div class="csb-track"><div style="background:var(--red-mid);width:60%;height:100%"></div><div style="background:var(--cho);width:25%;height:100%"></div></div>
+          <span style="font-weight:800;color:var(--red)">비판 60% / 혼재</span>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted)">조국혁신당이 강남서 표 받는 것 비판, 합당 논쟁 냉소적 시각</div>
+      </div>
+      <div class="oi-list">
+        <div class="oi"><span class="oi-tag oi-neg">비판</span><span>"조국혁신당이 특이한 이유 — 강남에서 표 주는 진보정당" (추천 7, 비판적 뉘앙스)</span></div>
+        <div class="oi"><span class="oi-tag oi-neg">비판</span><span>"판결문 보더라도 조국 일가는 정치하면 안 됨" (추천 1, 비공감 6)</span></div>
+        <div class="oi"><span class="oi-tag oi-cho">지지</span><span>"조국이 민주당으로 빼앗아오자는 뜻이지 (합당 찬성론)" — 소수 존재</span></div>
+        <div class="oi"><span class="oi-tag oi-neu">중립</span><span>게시물 자체가 극히 적어 특별한 여론 경향 파악 어려움. 관심도 낮음.</span></div>
+      </div>
+    </div>
+
+    <!-- 클리앙 -->
+    <div class="comm-card">
+      <div class="comm-head">
+        <span class="comm-badge badge-clien">클리앙</span>
+        <span class="comm-title">게시물 적지만 댓글 매우 많음 · 깊은 토론</span>
+      </div>
+      <div class="comm-stat-row">
+        <span class="comm-stat-item">게시물 <strong>소수</strong></span>
+        <span class="comm-stat-item">댓글 <strong>49건+</strong> (조회 4,120)</span>
+        <span class="comm-stat-item">성격 <strong>IT·진보 중도. 논리적 토론</strong></span>
+      </div>
+      <div class="comm-senti-bar">
+        <div class="csb-row">
+          <span style="color:var(--cho);font-weight:800">조국 온화한 지지</span>
+          <div class="csb-track"><div style="background:var(--cho);width:50%;height:100%"></div><div style="background:#94a3b8;width:30%;height:100%"></div><div style="background:var(--kim);width:20%;height:100%"></div></div>
+          <span style="font-weight:800;color:var(--cho)">조국 50% / 중립 30% / 김용남 20%</span>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted)">무조건 지지보다 실용적 관점 우세. 진영 싸움 경계.</div>
+      </div>
+      <div class="oi-list">
+        <div class="oi"><span class="oi-tag oi-neu">실용론</span><span>"김용남 후보 자체를 지지하는 게 아냐. 도구로써 쓸만한 정치인일 뿐" — 실용적 지지론</span></div>
+        <div class="oi"><span class="oi-tag oi-neu">경고</span><span>"인신공격 말고 동지의 언어를 써달라" — 갈라치기 경계, 클리앙 특유의 신중론</span></div>
+        <div class="oi"><span class="oi-tag oi-cho">조국</span><span>"혁신당이 민주당 안은 아니잖아요? 모든 법안 백퍼센트 민주당과 통일 포지션인데 왜 야당으로 보나?" — 조국 지지 논거</span></div>
+        <div class="oi"><span class="oi-tag oi-kim">김용남</span><span>"대통령의 민주당 외연 확장과 실용주의를 지지하기 때문에 김용남 지지" — 소수지만 실용적</span></div>
+        <div class="oi"><span class="oi-tag oi-neu">전략</span><span>"진짜 승패가 갈리는 부산 북구·서울에 집중하자" — 평택을보다 전체 선거 시각</span></div>
+      </div>
+    </div>
+
+    <!-- 뽐뿌 -->
+    <div class="comm-card">
+      <div class="comm-head">
+        <span class="comm-badge badge-fm">뽐뿌</span>
+        <span class="comm-title">게시물 3건 · 조회·추천 최다 · 김용남 비판 압도</span>
+        <span class="comm-meta">최고 조회 14,032 · 추천 160</span>
+      </div>
+      <div class="comm-stat-row">
+        <span class="comm-stat-item">게시물 <strong>3건</strong></span>
+        <span class="comm-stat-item">추천 <strong>160 / 110 / 3건</strong></span>
+        <span class="comm-stat-item">성격 <strong>진보 중도·청년. 추천 토론 중심</strong></span>
+      </div>
+      <div class="comm-senti-bar">
+        <div class="csb-row">
+          <span style="color:var(--red);font-weight:800">김용남 비판 압도</span>
+          <div class="csb-track"><div style="background:var(--red-mid);width:80%;height:100%"></div><div style="background:#94a3b8;width:10%;height:100%"></div><div style="background:var(--cho);width:10%;height:100%"></div></div>
+          <span style="font-weight:800;color:var(--red)">김용남비판 80% / 조국우호 15% / 중립 5%</span>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted)">핫코멘트 추천 90건대가 전부 김용남 과거 발언 소환. 추천 100건+ 게시물 2개.</div>
+      </div>
+      <div class="oi-list">
+        <div class="oi"><span class="oi-tag oi-neg">김용남비판</span><span><strong>핫코멘트 1·2위:</strong> "이거 윤석열이 이재명한테 하던 소리" 추천 92 / "김용남이 이재명은 무기징역형이라고 조롱했죠" 추천 91</span></div>
+        <div class="oi"><span class="oi-tag oi-neg">김용남비판</span><span>"김용남 out. 이래서 검은머리 짐승은 거두는 게 아니죠" 추천 52 / "저런 사람들을 왜 민주당으로 잊을만하면 불러들이고" 추천 41</span></div>
+        <div class="oi"><span class="oi-tag oi-neg">김용남비판</span><span>"말과 행동 전부 다 국힘의 그것이고 전혀 민주당의 색채가 없어요" 추천 22 / "민주당 공천 참 기가 막히게 했네요" 다수</span></div>
+        <div class="oi"><span class="oi-tag oi-cho">조국지지</span><span>게시물2(추천 110): 조국 인터뷰 스크랩 "조국이 당선되어야 범민주진보진영 연대·통합이 안정적" — 찬반 댓글 논쟁 치열</span></div>
+        <div class="oi"><span class="oi-tag oi-neg">송영길비판</span><span>게시물3(조회 808): "미친놈" / "영길이는 꾸준함, 사람은 안 변함" 추천 4 / "법사위 국힘 이양 그 송영길이" 소환</span></div>
+        <div class="oi"><span class="oi-tag oi-neu">민주당비판</span><span>"진짜 민주당아 이걸 놔두냐 깝깝하다" / "이런 사람을 후보로 내세우는 거보면 민주당도 맛이 가긴 갔네" — 공천 자체 비판 다수</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 82쿡 별도 카드 -->
+  <div class="comm-grid" style="margin-bottom:24px">
+    <div class="comm-card">
+      <div class="comm-head">
+        <span class="comm-badge" style="background:#fce7f3;color:#9d174d">82쿡</span>
+        <span class="comm-title">조국 비판 우세 · 게시물 적고 논쟁 적음</span>
+        <span class="comm-meta">댓글 약 31건</span>
+      </div>
+      <div class="comm-stat-row">
+        <span class="comm-stat-item">게시물 <strong>1건</strong></span>
+        <span class="comm-stat-item">댓글 <strong>약 31건</strong></span>
+        <span class="comm-stat-item">성격 <strong>중도·여성 커뮤니티</strong></span>
+      </div>
+      <div class="comm-senti-bar">
+        <div class="csb-row">
+          <span style="color:var(--red);font-weight:800">조국 비판·혼재 우세</span>
+          <div class="csb-track"><div style="background:var(--red-mid);width:55%;height:100%"></div><div style="background:#94a3b8;width:25%;height:100%"></div><div style="background:var(--cho);width:20%;height:100%"></div></div>
+          <span style="font-weight:800;color:var(--red)">조국비판 55% / 혼재 25% / 조국지지 20%</span>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted)">IP 기반 익명 댓글 구조. 조국 비판과 지지 양측이 직접 충돌하는 구도.</div>
+      </div>
+      <div class="oi-list">
+        <div class="oi"><span class="oi-tag oi-neg">조국비판</span><span>"조국싫어요. 이참에 조국이 싫어졌어요. 모르던 죄까지 다 알게됐어요. 대리시험등등" / "조국의 죄는 사라지나요? 나라구하다 감옥갔나요? 성비위사건은요?"</span></div>
+        <div class="oi"><span class="oi-tag oi-neg">조국비판</span><span>"저는 문프도 이잼도 지지자이지만 조국은 싫어요. 그것뿐. 근데 저같은 사람 대다수예요."</span></div>
+        <div class="oi"><span class="oi-tag oi-neg">김용남비판</span><span>"범죄자 알레르기가 있어서, 김건희 옹호하고 이태원참사 포르노라는 망언을 했었나요?" — 과거 발언 직접 소환</span></div>
+        <div class="oi"><span class="oi-tag oi-cho">조국지지</span><span>"조국후보님 응원합니다. 시간이 지날수록 평택시민들도 알아갈 거예요." / "쓸개코 — 조국 떨어져도 김용남 싫은 사람도 많아요"</span></div>
+        <div class="oi"><span class="oi-tag oi-neu">특징</span><span>같은 이재명 지지자 안에서도 조국 찬반이 팽팽히 갈림. 김용남과 조국 모두 싫다는 "양쪽 다 비판" 반응도 존재.</span></div>
+      </div>
+    </div>
+    <div style="background:var(--indigo-light);border-radius:14px;padding:20px 24px;border:1.5px solid #c7d2fe;display:flex;flex-direction:column;gap:12px;justify-content:center">
+      <div style="font-size:13px;font-weight:800;color:var(--indigo);margin-bottom:4px">💡 커뮤니티별 주요 발견</div>
+      <div style="font-size:12.5px;color:var(--text-sub);line-height:1.75">
+        <strong>딴지:</strong> 조국 강성 지지 압도(85%). 합당 불발 분노 + 민주당 경기도당 비판.<br>
+        <strong>보배:</strong> 관심 낮고 비판적. 특별한 경향 없음.<br>
+        <strong>클리앙:</strong> 깊은 토론, 실용론. "도구로서 김용남" vs "정통성은 조국".<br>
+        <strong>82쿡:</strong> 조국 비판 우세지만 김용남 과거 발언 소환 반격도 활발.<br>
+        <strong>뽐뿌:</strong> 게시물 적지만 조회·추천 최다. 김용남 비판 80%+.
+      </div>
+    </div>
+  </div>
+
+  <!-- 커뮤니티 특성 비교 -->
+  <div style="background:var(--indigo-light);border:1.5px solid #c7d2fe;border-radius:14px;padding:20px 24px;margin-bottom:32px">
+    <div style="font-size:13px;font-weight:800;color:var(--indigo);margin-bottom:14px">🔍 커뮤니티별 특성 비교 요약</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;font-size:12px;color:var(--text-sub)">
+      <div style="background:#fff;border-radius:10px;padding:12px;border:1px solid #c7d2fe">
+        <div style="font-weight:800;color:#1e40af;margin-bottom:6px">딴지</div>
+        게시물 ↑ 댓글 ↑<br>조국 강성 지지<br>합당 불발 분노<br>조직적 논리 대응
+      </div>
+      <div style="background:#fff;border-radius:10px;padding:12px;border:1px solid #c7d2fe">
+        <div style="font-weight:800;color:var(--amber);margin-bottom:6px">보배드림</div>
+        게시물 ↓ 댓글 ↓<br>관심도 낮음<br>비판적 시각 우세<br>뚜렷한 경향 없음
+      </div>
+      <div style="background:#fff;border-radius:10px;padding:12px;border:1px solid #c7d2fe">
+        <div style="font-weight:800;color:var(--green);margin-bottom:6px">클리앙</div>
+        게시물 ↓ 댓글 ↑↑<br>깊은 토론 문화<br>실용적·신중론<br>갈라치기 경계
+      </div>
+      <div style="background:#fff;border-radius:10px;padding:12px;border:1px solid #c7d2fe">
+        <div style="font-weight:800;color:var(--red);margin-bottom:6px">뽐뿌</div>
+        게시물 ↑ 댓글 ↑↑<br>조회수 최다<br>김용남 과거 소환<br>청년 진보 우세
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 06 종합 분석 -->
+  <div class="section-head mb-24">
+    <span class="section-num">06</span>
+    <h2>종합 분석 및 시사점</h2>
+  </div>
+
+  <div class="findings-grid">
+    <div class="finding-card">
+      <div class="finding-icon">📊</div>
+      <h4>정보량 — 조국이 양적으로 압도, 김용남은 5월 공방으로 격차 축소</h4>
+      <p>조국은 기존 정치인으로 평시에도 수천 건 언급. 김용남은 4/22 공천 발표 후 급등하며 두 후보의 동시 언급이 5월 들어 안정적으로 증가. 구글 트렌드에서 조국 급상승 검색어 상위 4개가 <strong>모두 성비위 이슈</strong>로 부정적 관심이 트래픽을 견인하는 점이 주목 포인트.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">📰</div>
+      <h4>기사 수 불균형 — 조국 1위 기사는 상대적으로 적게 보도</h4>
+      <p>4월 미디어토마토 조사(김용남 선두)는 15개 이상 언론사가 대대적으로 보도했으나, 5월 JTBC 조사(조국 1위)는 보도 기사 수가 상대적으로 적었다. 이는 온라인 여론 형성에 구조적 차이를 만들 수 있는 변수다.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">⚔️</div>
+      <h4>공방의 핵심 — "민주당 적통"·"범죄자 프레임"·"이태원·세월호 사과"</h4>
+      <p>세 가지 쟁점이 공방의 중심. 조국은 이태원·세월호 사과 요구로 도덕적 우위 시도. 김용남은 "범죄자 알레르기" 발언으로 전과 프레임 공세. 커뮤니티에서는 이 발언이 "윤석열이 이재명에 했던 소리"로 역공당해 역효과 우려도 있다.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">🗳️</div>
+      <h4>여론조사 역전 — 단일화가 최대 변수</h4>
+      <p>4월 김용남 28.8% → 5월 조국 26%·김용남 23%로 역전. 범여권 합산은 여전히 유의동을 앞서지만, 분열 시 국힘 어부지리 가능. 조국이 1위가 된 만큼 단일화 협상 주도권을 가져갈 명분이 생겼다는 분석이 있으나, 민주당 입장에서는 쉽게 수용하기 어려운 상황.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">💬</div>
+      <h4>커뮤니티 — 뽐뿌가 가장 활발, 클리앙이 가장 깊은 토론</h4>
+      <p>뽐뿌는 게시물 3건이지만 최고 조회 14,032·추천 160으로 수치 최고. 핫코멘트 추천 90건대가 전부 김용남 과거 발언 소환으로 김용남 비판이 80% 압도. 82쿡은 조국 비판 우세지만 양측 직접 충돌. 클리앙은 게시물 소수·댓글 많음·실용론 중심. 딴지는 조국 강성 지지 85%.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">⚠️</div>
+      <h4>김용남의 온라인 리스크 — 과거 발언 소환과 정체성 공격</h4>
+      <p>"이재명 무기징역" "이태원 사과 거부" "검사 출신 국힘" 등 과거 발언이 커뮤니티와 댓글에서 반복적으로 소환되고 있다. 특히 뽐뿌에서 추천 90건대 댓글이 모두 이 계열. 온라인 진보 청년 유권자층에서 김용남에 대한 정체성 의심이 가장 강한 리스크 변수로 작동 중.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer class="page-footer">
+  <div><strong>팀스미스의 6.3 지방선거 온라인 리포트</strong> | 발행: 팀스미스 (<a href="mailto:teamsmith0603@gmail.com">teamsmith0603@gmail.com</a>)</div>
+  <div>발행일: 2026년 5월 11일 | 9개 파일 · 유효 댓글 1,404건 기반 분석</div>
+</footer>
+
+
+  </div>
+</div>
+
+<div class="page-shell" id="page-1">
+  <div class="page-poll">
+
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="header-badge">
+      <span class="badge-flower">여론조사꽃</span>
+      4월 26~27일
+      <span>→</span>
+      <span class="badge-jtbc">JTBC</span>
+      5월 4~5일
+    </div>
+    <h1>경기 평택시 을 여론조사 비교 분석<br>약 1주일 사이, 조국이 역전한 이유</h1>
+    <p>가상 다자대결 기준 · 두 조사의 세부 항목별 변화 추적</p>
+    <div class="meta-strip">
+      <div class="meta-item"><div class="label">여론조사꽃</div><div class="val">2026.04.26~27 · ARS · n=503 · ±4.4%p</div></div>
+      <div class="meta-item"><div class="label">JTBC(메타보이스)</div><div class="val">2026.05.04~05 · CATI · n=502 · ±4.4%p</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- 조사 개요 비교 -->
+  <div class="section-title">조사 개요 비교</div>
+  <div class="section-sub">두 조사의 기본 설계 차이 — 같은 선거구, 다른 방식</div>
+  <div class="divider"></div>
+  <div class="survey-meta-grid">
+    <div class="survey-meta-card">
+      <span class="sm-label sm-flower">여론조사꽃 (4월)</span>
+      <table>
+        <tr><td>조사기간</td><td>2026.04.26 ~ 04.27</td></tr>
+        <tr><td>방법</td><td>무선가상번호 ARS</td></tr>
+        <tr><td>표본</td><td>503명 / ±4.4%p (95%)</td></tr>
+        <tr><td>응답률</td><td>9.0%</td></tr>
+        <tr><td>1권역</td><td>팽성읍·고덕면·고덕동 (48.5%)</td></tr>
+        <tr><td>2권역</td><td>안중읍·포승읍·청북읍·오성면·현덕면 (51.5%)</td></tr>
+      </table>
+    </div>
+    <div class="survey-meta-card">
+      <span class="sm-label sm-jtbc">JTBC·메타보이스 (5월)</span>
+      <table>
+        <tr><td>조사기간</td><td>2026.05.04 ~ 05.05</td></tr>
+        <tr><td>방법</td><td>전화면접 CATI</td></tr>
+        <tr><td>표본</td><td>502명 / ±4.4%p (95%)</td></tr>
+        <tr><td>응답률</td><td>11.6%</td></tr>
+        <tr><td>1권역</td><td>안중읍·포승읍·청북읍·오성면·현덕면 (51.6%) ⚠️권역 정의 다름</td></tr>
+        <tr><td>2권역</td><td>팽성읍·고덕면·고덕동 (48.4%) ⚠️권역 정의 다름</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="hl-card info" style="margin-bottom:16px;">
+    <div class="hl-title">📋 조사 방법 차이의 영향 (ARS vs CATI)</div>
+    <div class="hl-content">여론조사꽃은 ARS(자동응답), JTBC는 CATI(전화면접). 일반적으로 전화면접이 고관여층의 의사를 더 많이 반영. 따라서 <strong>두 결과를 단순 비교하긴 어려운 점이 있으나, 참고용으로 활용.</strong></div>
+  </div>
+  <div class="hl-card warn" style="margin-bottom:28px;">
+    <div class="hl-title">⚠️ 권역 명칭 주의사항</div>
+    <div class="hl-content">두 조사는 <strong>권역 번호가 반대로 매겨져 있습니다.</strong> 여론조사꽃의 1권역(팽성읍·고덕면·고덕동)이 JTBC의 2권역이고, 여론조사꽃의 2권역(안중읍 등)이 JTBC의 1권역입니다. 이 보고서에서는 지역명 기준으로 통일하여 비교합니다.</div>
+  </div>
+
+  <!-- 역전 핵심 요약 -->
+  <div class="section-title">① 핵심 결과 — 가상 다자대결 역전</div>
+  <div class="section-sub">약 1주일 사이 김용남 +5.7%p 우위 → 조국 +2%p 우위로 극적 반전</div>
+  <div class="divider"></div>
+
+  <div class="reversal-banner">
+    <div class="reversal-top">
+      <h2>가상 다자대결 전체 결과 변화</h2>
+      <p>김용남 5.7%p 우위 → 조국 2%p 우위 (재질문 통합 기준: 조국 3%p 우위)</p>
+    </div>
+    <div class="reversal-grid">
+      <div class="r-col">
+        <div class="survey-label">🌸 여론조사꽃 (4/26~27)</div>
+        <div class="score-row">
+          <div class="r-score">
+            <div class="name" style="color:var(--kim)">김용남</div>
+            <div class="pct kim">27.5%</div>
+            <div class="gap">+5.7%p 우위</div>
+          </div>
+          <div class="r-score">
+            <div class="name" style="color:var(--cho)">조국</div>
+            <div class="pct cho">21.8%</div>
+          </div>
+        </div>
+        <div style="margin-top:10px"><span class="winner-tag winner-kim">김용남 우세</span></div>
+      </div>
+      <div class="r-arrow">→</div>
+      <div class="r-col">
+        <div class="survey-label">📺 JTBC (5/4~5)</div>
+        <div class="score-row">
+          <div class="r-score">
+            <div class="name" style="color:var(--kim)">김용남</div>
+            <div class="pct kim">22%</div>
+            <div class="gap">-2%p 열세</div>
+          </div>
+          <div class="r-score">
+            <div class="name" style="color:var(--cho)">조국</div>
+            <div class="pct cho">24%</div>
+          </div>
+        </div>
+        <div style="margin-top:10px"><span class="winner-tag winner-cho">조국 역전</span></div>
+      </div>
+    </div>
+    <div class="reversal-note">
+      ※ JTBC 재질문 통합 기준: 김용남 23% vs 조국 26% (조국 +3%p). 여론조사꽃은 ARS, JTBC는 전화면접(CATI)으로 조사방법 차이가 있음을 감안해야 함.
+    </div>
+  </div>
+
+  <!-- 성별 비교 -->
+  <div class="section-title">② 성별 비교</div>
+  <div class="section-sub">남성에서 조국의 대약진, 여성에서는 비교적 완만한 변화</div>
+  <div class="divider"></div>
+
+  <div class="cmp-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th colspan="2" class="th-flower" style="border-bottom:3px solid var(--flower)">🌸 여론조사꽃 (4/26)</th>
+          <th colspan="2" class="th-jtbc" style="border-bottom:3px solid var(--jtbc)">📺 JTBC (5/4)</th>
+          <th colspan="2" style="border-bottom:3px solid var(--orange)">변화 (조국 기준)</th>
+        </tr>
+        <tr>
+          <th></th>
+          <th>김용남</th><th>조국</th>
+          <th>김용남</th><th>조국</th>
+          <th>김용남</th><th>조국</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>전체</td>
+          <td class="v-kim">27.5%</td><td class="v-cho">21.8%</td>
+          <td class="v-kim">22%</td><td class="v-cho">24%</td>
+          <td class="v-down">▼5.5%p</td><td class="v-up">▲2.2%p</td>
+        </tr>
+        <tr>
+          <td>남성</td>
+          <td class="v-kim">26.9%</td><td class="v-cho">20.3%</td>
+          <td class="v-kim">22%</td><td class="v-cho">25%</td>
+          <td class="v-down">▼4.9%p</td><td class="v-up">▲4.7%p</td>
+        </tr>
+        <tr>
+          <td>여성</td>
+          <td class="v-kim">28.3%</td><td class="v-cho">23.5%</td>
+          <td class="v-kim">21%</td><td class="v-cho">24%</td>
+          <td class="v-down">▼7.3%p</td><td class="v-up">▲0.5%p</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="hl-grid">
+    <div class="hl-card">
+      <div class="hl-title">🔍 남성에서의 극적 변화</div>
+      <div class="hl-content">남성 유권자에서 조국이 <strong>20.3% → 25%</strong>로 4.7%p 상승. 반면 김용남은 26.9% → 22%로 하락하여 남성 결과가 역전됨.</div>
+    </div>
+    <div class="hl-card info">
+      <div class="hl-title">🔍 여성에서 김용남의 큰 하락</div>
+      <div class="hl-content">여성에서 김용남이 28.3% → 21%로 <strong>7.3%p 급락</strong>. 조국도 소폭 상승(23.5%→24%). 여성 이탈표가 타 후보나 부동층으로 분산된 것으로 보임.</div>
+    </div>
+  </div>
+
+  <!-- 연령대 비교 -->
+  <div class="section-title">③ 연령대 비교 — 가장 큰 변화의 진원지</div>
+  <div class="section-sub">40대·50대에서 조국의 대폭 상승이 핵심 드라이버</div>
+  <div class="divider"></div>
+
+  <div class="cmp-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>연령대</th>
+          <th colspan="2" style="border-bottom:3px solid var(--flower)">🌸 여론조사꽃</th>
+          <th colspan="2" style="border-bottom:3px solid var(--jtbc)">📺 JTBC</th>
+          <th colspan="2" style="border-bottom:3px solid var(--orange)">변화 (조국 기준)</th>
+        </tr>
+        <tr><th></th><th>김용남</th><th>조국</th><th>김용남</th><th>조국</th><th>김용남</th><th>조국</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>18~29세</td>
+          <td class="v-kim">20.9%</td><td class="v-cho">16.2%</td>
+          <td class="v-kim">12%</td><td class="v-cho">14%</td>
+          <td class="v-down">▼8.9%p</td><td class="v-down">▼2.2%p</td>
+        </tr>
+        <tr>
+          <td>30대</td>
+          <td class="v-kim">28.4%</td><td class="v-cho">14.7%</td>
+          <td class="v-kim">13%</td><td class="v-cho">19%</td>
+          <td class="v-down">▼15.4%p</td><td class="v-up">▲4.3%p</td>
+        </tr>
+        <tr style="background:#f0fbf7">
+          <td><strong>40대 ⭐</strong></td>
+          <td class="v-kim">32.8%</td><td class="v-cho">26.6%</td>
+          <td class="v-kim">25%</td><td class="v-cho">37%</td>
+          <td class="v-down">▼7.8%p</td><td class="v-up"><strong>▲10.4%p</strong></td>
+        </tr>
+        <tr style="background:#f0fbf7">
+          <td><strong>50대 ⭐</strong></td>
+          <td class="v-kim">31.7%</td><td class="v-cho">33.0%</td>
+          <td class="v-kim">33%</td><td class="v-cho">31%</td>
+          <td class="v-up">▲1.3%p</td><td class="v-down">▼2.0%p</td>
+        </tr>
+        <tr>
+          <td>60대</td>
+          <td class="v-kim">20.1%</td><td class="v-cho">21.9%</td>
+          <td class="v-kim">27%</td><td class="v-cho">25%</td>
+          <td class="v-up">▲6.9%p</td><td class="v-up">▲3.1%p</td>
+        </tr>
+        <tr>
+          <td>70세 이상</td>
+          <td class="v-kim">27.2%</td><td class="v-cho">14.7%</td>
+          <td class="v-kim">18%</td><td class="v-cho">11%</td>
+          <td class="v-down">▼9.2%p</td><td class="v-down">▼3.7%p</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="hl-grid">
+    <div class="hl-card">
+      <div class="hl-title">⭐ 40대: 조국 +10.4%p 폭발적 상승</div>
+      <div class="hl-content">40대에서 조국이 26.6% → 37%로 <strong>10.4%p 급등</strong>. 같은 기간 김용남은 32.8% → 25%로 하락. 이 연령대의 역전이 전체 결과의 최대 원인.</div>
+    </div>
+    <div class="hl-card warn">
+      <div class="hl-title">⚠️ 30대: 김용남 -15.4%p 폭락</div>
+      <div class="hl-content">김용남이 30대에서 28.4% → 13%로 급락. 조국은 14.7% → 19%로 소폭 상승. 30대의 이탈표는 황교안(12.9%→12%) 유지되며 부동층으로 일부 이동.</div>
+    </div>
+    <div class="hl-card info">
+      <div class="hl-title">📊 50대: 양자 모두 소폭 변동</div>
+      <div class="hl-content">50대에서는 큰 변화 없이 조국 33%→31%, 김용남 31.7%→33%로 양자가 소폭 교차. 여론조사꽃에서 이미 조국이 앞섰던 50대는 비교적 안정적.</div>
+    </div>
+  </div>
+
+  <!-- 권역 비교 -->
+  <div class="section-title">④ 권역별 비교</div>
+  <div class="section-sub">팽성읍·고덕면·고덕동(구 1권역) vs 안중읍·포승읍 등(구 2권역) — 지역명 기준 통일</div>
+  <div class="divider"></div>
+
+  <div class="cmp-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>권역 (지역명 기준)</th>
+          <th colspan="2" style="border-bottom:3px solid var(--flower)">🌸 여론조사꽃</th>
+          <th colspan="2" style="border-bottom:3px solid var(--jtbc)">📺 JTBC</th>
+          <th colspan="2" style="border-bottom:3px solid var(--orange)">변화 (조국 기준)</th>
+        </tr>
+        <tr><th></th><th>김용남</th><th>조국</th><th>김용남</th><th>조국</th><th>김용남</th><th>조국</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>팽성읍·고덕면·고덕동<br><small style="color:var(--gray-500)">꽃:1권역 / JTBC:2권역</small></td>
+          <td class="v-kim">21.8%</td><td class="v-cho">21.3%</td>
+          <td class="v-kim">21%</td><td class="v-cho">26%</td>
+          <td class="v-down">▼0.8%p</td><td class="v-up">▲4.7%p</td>
+        </tr>
+        <tr>
+          <td>안중읍·포승읍·청북읍 등<br><small style="color:var(--gray-500)">꽃:2권역 / JTBC:1권역</small></td>
+          <td class="v-kim">33.0%</td><td class="v-cho">22.2%</td>
+          <td class="v-kim">22%</td><td class="v-cho">23%</td>
+          <td class="v-down">▼11.0%p</td><td class="v-up">▲0.8%p</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="hl-grid">
+    <div class="hl-card">
+      <div class="hl-title">📍 팽성·고덕 지역: 조국 대폭 상승</div>
+      <div class="hl-content">여론조사꽃에서 0.5%p 동률이었던 이 지역에서 JTBC 조사 시 <strong>조국이 5%p 우위</strong>로 올라섬(21.3%→26%).</div>
+    </div>
+    <div class="hl-card warn">
+      <div class="hl-title">📍 안중·포승 지역: 김용남 11%p 폭락</div>
+      <div class="hl-content">이 지역에서 김용남이 33% → 22%로 급락하며 조국(22.2%→23%)과 사실상 동률이 됨. 김용남의 핵심 우위 지역이 무너진 것이 전체 역전의 주요 원인 중 하나.</div>
+    </div>
+  </div>
+
+  <!-- 정당 지지층 비교 -->
+  <div class="section-title">⑤ 정당 지지층별 비교 — 이탈·결집 변화</div>
+  <div class="section-sub">민주당 지지층에서의 조국 이탈률 변화와 혁신당 지지층 결집 여부</div>
+  <div class="divider"></div>
+
+  <div class="cmp-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>정당 지지층</th>
+          <th colspan="2" style="border-bottom:3px solid var(--flower)">🌸 여론조사꽃</th>
+          <th colspan="2" style="border-bottom:3px solid var(--jtbc)">📺 JTBC</th>
+          <th colspan="2" style="border-bottom:3px solid var(--orange)">변화 (조국 기준)</th>
+        </tr>
+        <tr><th></th><th>김용남</th><th>조국</th><th>김용남</th><th>조국</th><th>김용남</th><th>조국</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>민주당 지지층</td>
+          <td class="v-kim">53.2%</td><td class="v-cho">24.6%</td>
+          <td class="v-kim">43%</td><td class="v-cho">36%</td>
+          <td class="v-down">▼10.2%p</td><td class="v-up">▲11.4%p</td>
+        </tr>
+        <tr>
+          <td>혁신당 지지층</td>
+          <td class="v-kim">5.4%</td><td class="v-cho">74.5%</td>
+          <td class="v-kim">0%</td><td class="v-cho">90%</td>
+          <td class="v-down">▼5.4%p</td><td class="v-up">▲15.5%p</td>
+        </tr>
+        <tr>
+          <td>진보당 지지층</td>
+          <td class="v-kim">2.5%</td><td class="v-cho">24.3%</td>
+          <td class="v-kim">11%</td><td class="v-cho">9%</td>
+          <td class="v-up">▲8.5%p</td><td class="v-down">▼15.3%p</td>
+        </tr>
+        <tr>
+          <td>지지정당 없음</td>
+          <td class="v-kim">0.0%</td><td class="v-cho">8.0%</td>
+          <td class="v-kim">3%</td><td class="v-cho">4%</td>
+          <td class="v-up">▲3%p</td><td class="v-down">▼4%p</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="hl-grid">
+    <div class="hl-card">
+      <div class="hl-title">🔴 핵심: 민주당 지지층에서 조국 이탈률 급등</div>
+      <div class="hl-content">민주당 지지층 내 조국 선택 비율이 <strong>24.6% → 36%</strong>로 11.4%p 급등. 반대로 김용남은 53.2% → 43%로 10.2%p 하락. 민주당 내부 이탈이 핵심 변수.</div>
+    </div>
+    <div class="hl-card">
+      <div class="hl-title">🟢 혁신당 지지층 결집 강화</div>
+      <div class="hl-content">혁신당 지지층에서 조국이 <strong>74.5% → 90%</strong>로 결집 강화. 이미 높은 결집률이었지만 추가 15.5%p 상승으로 사실상 완전 결집.</div>
+    </div>
+  </div>
+
+  <!-- 이념 성향 비교 -->
+  <div class="section-title">⑥ 이념 성향별 비교</div>
+  <div class="section-sub">진보 성향에서의 조국 이탈 심화, 중도층 변화 주목</div>
+  <div class="divider"></div>
+
+  <div class="cmp-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>이념 성향</th>
+          <th colspan="2" style="border-bottom:3px solid var(--flower)">🌸 여론조사꽃</th>
+          <th colspan="2" style="border-bottom:3px solid var(--jtbc)">📺 JTBC</th>
+          <th colspan="2" style="border-bottom:3px solid var(--orange)">변화 (조국 기준)</th>
+        </tr>
+        <tr><th></th><th>김용남</th><th>조국</th><th>김용남</th><th>조국</th><th>김용남</th><th>조국</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>진보 성향</td>
+          <td class="v-kim">37.8%</td><td class="v-cho">38.7%</td>
+          <td class="v-kim">35%</td><td class="v-cho">42%</td>
+          <td class="v-down">▼2.8%p</td><td class="v-up">▲3.3%p</td>
+        </tr>
+        <tr>
+          <td>중도 성향</td>
+          <td class="v-kim">31.2%</td><td class="v-cho">19.2%</td>
+          <td class="v-kim">21%</td><td class="v-cho">24%</td>
+          <td class="v-down">▼10.2%p</td><td class="v-up">▲4.8%p</td>
+        </tr>
+        <tr>
+          <td>보수 성향</td>
+          <td class="v-kim">15.3%</td><td class="v-cho">10.8%</td>
+          <td class="v-kim">17%</td><td class="v-cho">13%</td>
+          <td class="v-up">▲1.7%p</td><td class="v-up">▲2.2%p</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="hl-card info" style="margin-bottom:28px;">
+    <div class="hl-title">📊 중도 성향에서의 역전이 결정적</div>
+    <div class="hl-content">중도 성향에서 김용남이 31.2% → 21%로 <strong>10.2%p 급락</strong>한 반면 조국은 19.2% → 24%로 <strong>4.8%p 상승</strong>. 여론조사꽃 당시 12%p 격차였던 중도층에서 격차가 3%p로 좁혀져 사실상 동률권에 진입. 진보층에서도 조국이 소폭 추가 앞서며 이중 효과.</div>
+  </div>
+
+  <!-- 국정운영 평가 비교 -->
+  <div class="section-title">⑦ 국정운영 평가층별 비교</div>
+  <div class="section-sub">국정운영 긍정층 내 조국 지지 확대가 핵심</div>
+  <div class="divider"></div>
+
+  <div class="cmp-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>국정운영 평가</th>
+          <th colspan="2" style="border-bottom:3px solid var(--flower)">🌸 여론조사꽃</th>
+          <th colspan="2" style="border-bottom:3px solid var(--jtbc)">📺 JTBC</th>
+          <th colspan="2" style="border-bottom:3px solid var(--orange)">변화 (조국 기준)</th>
+        </tr>
+        <tr><th></th><th>김용남</th><th>조국</th><th>김용남</th><th>조국</th><th>김용남</th><th>조국</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>긍정 (잘하고 있음)</td>
+          <td class="v-kim">38.7%</td><td class="v-cho">29.5%</td>
+          <td class="v-kim">29%</td><td class="v-cho">32%</td>
+          <td class="v-down">▼9.7%p</td><td class="v-up">▲2.5%p</td>
+        </tr>
+        <tr>
+          <td>부정 (못하고 있음)</td>
+          <td class="v-kim">4.1%</td><td class="v-cho">4.7%</td>
+          <td class="v-kim">4%</td><td class="v-cho">4%</td>
+          <td class="v-neu">▼0.1%p</td><td class="v-neu">▼0.7%p</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="hl-card" style="margin-bottom:28px;">
+    <div class="hl-title">🔍 이재명 지지층 내 조국으로의 이탈 강화</div>
+    <div class="hl-content">국정운영 긍정층(이재명 지지층과 거의 일치)에서 김용남이 38.7% → 29%로 <strong>9.7%p 급락</strong>, 조국은 29.5% → 32%로 상승하며 긍정층에서 역전. 이 층이 전체 응답자의 68~71%를 차지하기 때문에 이 변화의 파급력이 매우 큼.</div>
+  </div>
+
+  <!-- 국정운영 평가 자체 변화 -->
+  <div class="section-title">⑧ 이재명 대통령 국정운영 평가 자체 비교</div>
+  <div class="section-sub">약 1주일 사이 국정 지지율의 변화도 전반적 환경 변화를 보여줌</div>
+  <div class="divider"></div>
+
+  <div class="cmp-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>항목</th>
+          <th style="border-bottom:3px solid var(--flower)">🌸 여론조사꽃</th>
+          <th style="border-bottom:3px solid var(--jtbc)">📺 JTBC</th>
+          <th style="border-bottom:3px solid var(--orange)">변화</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>긍정 합계</td><td>68.3%</td><td class="v-up">71%</td><td class="v-up">▲2.7%p</td></tr>
+        <tr><td>부정 합계</td><td>27.4%</td><td class="v-down">25%</td><td class="v-down">▼2.4%p</td></tr>
+        <tr><td>매우 잘하고 있다</td><td>51.8%</td><td class="v-up">45%</td><td class="v-down">▼6.8%p</td></tr>
+        <tr><td>잘하는 편이다</td><td>16.6%</td><td class="v-up">26%</td><td class="v-up">▲9.4%p</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="hl-card info" style="margin-bottom:28px;">
+    <div class="hl-title">📊 긍정 비율 소폭 상승, 단 강도 변화 주목</div>
+    <div class="hl-content">전체 긍정 비율은 68.3% → 71%로 소폭 상승했지만, '매우 잘하고 있다'는 51.8% → 45%로 감소하고 '잘하는 편이다'는 16.6% → 26%로 증가. <strong>강한 지지층이 온건 지지층으로 이동</strong>하는 패턴. 이런 지지층 내 이동이 '민주당 지지층의 조국 이탈 증가'와 연결될 수 있음.</div>
+  </div>
+
+  <!-- 종합 분석 -->
+  <div class="section-title">⑨ 종합 분석 — 역전의 5가지 원인</div>
+  <div class="section-sub">데이터가 보여주는 약 1주일 사이 역전의 구조적 원인</div>
+  <div class="divider"></div>
+
+  <div class="analysis-box">
+    <h3>🧩 역전의 5가지 핵심 원인</h3>
+    <ul class="point-list">
+      <li>
+        <span class="icon icon-teal">1</span>
+        <span><strong>40대에서 조국의 폭발적 상승 (+10.4%p):</strong> 단일 항목 중 가장 큰 변화. 40대는 정치적 관심도와 투표 참여율이 높은 핵심 층으로, 이 연령대에서 조국이 26.6% → 37%로 급등한 것이 전체 결과를 바꾼 가장 강력한 원인. 두 조사 사이 약 1주 동안 40대에서 어떤 이슈나 보도가 영향을 미쳤는지 추적이 필요.</span>
+      </li>
+      <li>
+        <span class="icon icon-teal">2</span>
+        <span><strong>민주당 지지층 내 이탈 가속화 (+11.4%p):</strong> 민주당 지지자 중 조국을 선택하는 비율이 24.6% → 36%로 11.4%p 급등. 이는 단순한 조국 지지가 아니라, 범여권 후보 단일화 논의나 특정 이슈에 반응한 민주당 지지층의 전략적 이동일 가능성이 높음. JTBC 조사에서 범여권 단일 후보 적합도에서 조국(30%)이 김용남(27%)을 이미 앞선 것도 같은 맥락.</span>
+      </li>
+      <li>
+        <span class="icon icon-teal">3</span>
+        <span><strong>안중·포승 지역(구 2권역)에서 김용남의 급락 (-11%p):</strong> 여론조사꽃 당시 이 지역에서 김용남이 33% vs 조국 22.2%로 10.8%p 앞섰으나, JTBC에서 김용남 22% vs 조국 23%로 역전. 유권자의 절반 이상이 거주하는 이 지역의 변화가 전체 결과에 결정적.</span>
+      </li>
+      <li>
+        <span class="icon icon-orange">4</span>
+        <span><strong>중도 성향층에서 조국의 약진:</strong> 중도에서 김용남 31.2% → 21%로 10%p 급락, 조국 19.2% → 24%로 상승. 진보층에서 이미 동률 상황이었지만 중도층까지 격차가 좁혀지면서 전반적 역전이 완성됨.</span>
+      </li>
+      <li>
+        <span class="icon icon-blue">5</span>
+        <span><strong>조사 방법 차이의 영향 (ARS vs CATI):</strong> 여론조사꽃은 ARS(자동응답), JTBC는 CATI(전화면접). 일반적으로 전화면접이 고관여층의 의사를 더 많이 반영. 따라서 두 결과를 단순 비교하긴 어려운 점이 있으나, 참고용으로 활용.</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 종합 수치 요약 -->
+  <div class="analysis-box">
+    <h3>📊 주요 변화 수치 한눈에 보기</h3>
+    <ul class="point-list">
+      <li>
+        <span class="icon icon-teal">↑</span>
+        <span>조국 가장 많이 오른 세부 항목: <strong>혁신당 지지층 +15.5%p, 민주당 지지층 +11.4%p, 40대 +10.4%p</strong></span>
+      </li>
+      <li>
+        <span class="icon icon-red">↓</span>
+        <span>김용남 가장 많이 내린 항목: <strong>30대 -15.4%p, 민주당 지지층 -10.2%p, 중도 성향 -10.2%p, 안중·포승 지역 -11%p</strong></span>
+      </li>
+      <li>
+        <span class="icon icon-orange">△</span>
+        <span>비교적 안정적인 항목: <strong>부정 평가층(양자 모두 변화 미미), 보수 성향, 50대 (양자 소폭 교차)</strong></span>
+      </li>
+      <li>
+        <span class="icon icon-blue">!</span>
+        <span>JTBC 조사에만 있는 추가 지표: <strong>범여권 단일화 필요도 43% 찬성, 범여권 단일 후보 적합도 — 조국 30% vs 김용남 27%</strong>. 이 수치들이 향후 단일화 논의 방향을 가늠케 함.</span>
+      </li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  <p><strong>출처 1:</strong> ㈜여론조사꽃 · 경기 평택시 을 ARS 조사 결과표 (2026.04.26~27) · 표본 503명</p>
+  <p><strong>출처 2:</strong> JTBC 의뢰 · 메타보이스㈜/㈜리서치랩 · 경기 평택을 여론조사 (2026.05.04~05) · 표본 502명</p>
+  <p style="margin-top:8px;font-size:11px;">본 분석은 두 조사 결과표 원본 데이터를 기반으로 작성. 두 조사는 방법론(ARS/CATI)이 다르므로 직접 비교 시 주의 요함.</p>
+</footer>
+
+
+  </div>
+</div>
+
+<script>
+function switchTab(idx) {
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', i===idx));
+  document.querySelectorAll('.page-shell').forEach((p,i) => p.classList.toggle('active', i===idx));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>

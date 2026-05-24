@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>팀스미스의 6.3 지방선거 온라인 리포트 | 2026.05.06</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f5f7fb;
+  --white: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-sub: #475569;
+  --text-muted: #94a3b8;
+  --blue: #1d4ed8;
+  --blue-light: #eff6ff;
+  --blue-mid: #3b82f6;
+  --red: #dc2626;
+  --red-light: #fef2f2;
+  --red-mid: #f87171;
+  --green: #15803d;
+  --green-light: #f0fdf4;
+  --green-mid: #4ade80;
+  --amber: #b45309;
+  --amber-light: #fffbeb;
+  --amber-mid: #fbbf24;
+  --indigo: #4338ca;
+  --indigo-light: #eef2ff;
+  --purple: #7c3aed;
+  --purple-light: #f5f3ff;
+  --gray-light: #f1f5f9;
+  --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 24px rgba(0,0,0,.10);
+}
+
+body { font-family: 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.7; }
+
+/* ── HEADER ── */
+.site-header { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 40px; }
+.header-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 66px; }
+.logo { font-family: 'Noto Serif KR', serif; font-size: 17px; font-weight: 700; color: var(--blue); }
+.logo em { color: var(--text); font-style: normal; }
+.header-meta { font-size: 11px; color: var(--text-muted); text-align: right; line-height: 1.6; }
+.header-meta strong { color: var(--text-sub); }
+.header-meta a { color: var(--blue); text-decoration: none; }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, #0c1445 0%, #1e3a8a 55%, #1d4ed8 100%);
+  padding: 48px 40px 40px; color: #fff; position: relative; overflow: hidden;
+}
+.hero::before { content: ''; position: absolute; right: -80px; top: -80px; width: 380px; height: 380px; border-radius: 50%; background: rgba(255,255,255,.03); pointer-events: none; }
+.hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 14px; }
+.hero-eyebrow::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--amber-mid); }
+.hero h1 { font-family: 'Noto Serif KR', serif; font-size: 26px; font-weight: 700; line-height: 1.4; margin-bottom: 10px; }
+.hero-sub { font-size: 13px; color: rgba(255,255,255,.5); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.hero-tag { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+
+/* ── TIMELINE BADGE ── */
+.timeline-bar { background: #1e3a8a; border-bottom: 1px solid rgba(255,255,255,.08); padding: 10px 40px; }
+.timeline-bar-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.tl-item { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: rgba(255,255,255,.7); }
+.tl-date { font-weight: 800; color: var(--amber-mid); font-size: 11px; }
+.tl-sep { color: rgba(255,255,255,.25); font-size: 10px; }
+
+/* ── CONTAINER ── */
+.container { max-width: 1100px; margin: 0 auto; padding: 40px 40px 80px; }
+
+/* ── SECTION HEAD ── */
+.section-head { margin-bottom: 22px; padding-bottom: 12px; border-bottom: 2px solid var(--border); display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.section-num { font-size: 11px; font-weight: 900; color: var(--blue); background: var(--blue-light); padding: 2px 9px; border-radius: 20px; letter-spacing: 1px; flex-shrink: 0; }
+.section-head h2 { font-family: 'Noto Serif KR', serif; font-size: 19px; font-weight: 700; }
+.section-head .note { font-size: 11px; color: var(--text-muted); margin-left: auto; }
+.mb-32 { margin-bottom: 32px; }
+.mb-24 { margin-bottom: 24px; }
+hr.divider { border: none; border-top: 1px dashed var(--border); margin: 40px 0; }
+
+/* ── STAT CARDS ── */
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+.stat-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); }
+.stat-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 7px; }
+.stat-value { font-size: 24px; font-weight: 900; line-height: 1; margin-bottom: 4px; }
+.stat-sub { font-size: 11px; color: var(--text-muted); }
+.c-blue { color: var(--blue); } .c-red { color: var(--red); } .c-amber { color: var(--amber); } .c-green { color: var(--green); } .c-indigo { color: var(--indigo); } .c-purple { color: var(--purple); }
+
+/* ── TREND CHART ── */
+.trend-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 24px; box-shadow: var(--shadow); margin-bottom: 24px; }
+.trend-title { font-size: 13px; font-weight: 700; color: var(--text-sub); margin-bottom: 20px; }
+.chart-cols { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; min-width: 420px; }
+.chart-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.bar-wrap { display: flex; align-items: flex-end; height: 160px; }
+.bar { width: 48px; border-radius: 6px 6px 0 0; min-height: 3px; display: flex; align-items: flex-start; justify-content: center; padding-top: 6px; font-size: 11px; font-weight: 700; color: #fff; background: var(--blue-mid); transition: opacity .2s; }
+.bar:hover { opacity: .85; }
+.bar.peak { background: var(--red-mid); }
+.bar.peak2 { background: #f97316; }
+.bar.low { background: #94a3b8; }
+.bar-date { font-size: 11px; color: var(--text-muted); text-align: center; line-height: 1.4; }
+.trend-note { font-size: 12px; color: var(--text-sub); background: var(--indigo-light); border-radius: 8px; padding: 10px 14px; margin-top: 16px; line-height: 1.65; }
+
+/* ── OPINION CATEGORIES ── */
+.opinion-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
+.opinion-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+.oc-head { padding: 14px 16px 12px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+.oc-icon { font-size: 18px; }
+.oc-title { font-size: 13px; font-weight: 800; flex: 1; }
+.oc-pct { font-size: 14px; font-weight: 900; }
+.oc-body { padding: 12px 16px; }
+.oc-body p { font-size: 12.5px; line-height: 1.7; color: var(--text-sub); margin-bottom: 6px; }
+.oc-body p:last-child { margin-bottom: 0; }
+.oc-quote { border-top: 1px solid var(--border); background: var(--gray-light); padding: 10px 16px; font-size: 12px; color: var(--text-muted); line-height: 1.6; font-style: italic; }
+
+/* ── TIMELINE SECTION ── */
+.timeline-wrap { position: relative; padding-left: 28px; margin-bottom: 24px; }
+.timeline-wrap::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+.tl-entry { position: relative; margin-bottom: 24px; }
+.tl-entry:last-child { margin-bottom: 0; }
+.tl-dot { position: absolute; left: -24px; top: 4px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--white); box-shadow: 0 0 0 2px var(--border); }
+.tl-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+.tl-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.tl-date-badge { font-size: 11px; font-weight: 800; padding: 2px 10px; border-radius: 20px; }
+.tl-event { font-size: 13px; font-weight: 700; color: var(--text); }
+.tl-body { font-size: 12.5px; color: var(--text-sub); line-height: 1.7; margin-bottom: 10px; }
+.tl-sentiment { display: flex; gap: 8px; flex-wrap: wrap; }
+.tl-chip { font-size: 11px; padding: 2px 10px; border-radius: 20px; font-weight: 600; }
+.chip-neg { background: var(--red-light); color: var(--red); }
+.chip-pos { background: var(--green-light); color: var(--green); }
+.chip-neu { background: var(--amber-light); color: var(--amber); }
+.chip-blue { background: var(--blue-light); color: var(--blue); }
+.tl-quotes { border-top: 1px solid var(--border); background: var(--gray-light); padding: 10px 16px; border-radius: 0 0 10px 10px; margin: 10px -18px -16px; }
+.tl-quote-item { font-size: 12px; color: var(--text-muted); line-height: 1.6; padding: 3px 0; border-bottom: 1px solid var(--border); }
+.tl-quote-item:last-child { border-bottom: none; }
+.tl-sent-tag { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 8px; margin-right: 5px; }
+.st-neg { background: var(--red-light); color: var(--red); }
+.st-pos { background: var(--green-light); color: var(--green); }
+.st-neu { background: var(--amber-light); color: var(--amber); }
+
+/* ── COMMUNITY ── */
+.community-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+.comm-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+.comm-head { padding: 14px 18px 12px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
+.comm-badge { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 20px; }
+.badge-fm { background: #fde8e8; color: #b91c1c; }
+.badge-gen { background: #eef2ff; color: var(--indigo); }
+.comm-title { font-size: 13px; font-weight: 800; }
+.comm-meta { margin-left: auto; font-size: 11px; color: var(--text-muted); }
+.comm-body { padding: 14px 18px; font-size: 12.5px; line-height: 1.7; color: var(--text-sub); }
+.opinion-item { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); align-items: flex-start; font-size: 12.5px; }
+.opinion-item:last-child { border-bottom: none; }
+.oi-tag { font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 8px; flex-shrink: 0; margin-top: 2px; }
+.oi-neg { background: var(--red-light); color: var(--red); }
+.oi-pos { background: var(--green-light); color: var(--green); }
+.oi-neu { background: var(--amber-light); color: var(--amber); }
+.oi-purple { background: var(--purple-light); color: var(--purple); }
+
+/* ── SUMMARY TABLE ── */
+.compare-table { background: var(--white); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 24px; }
+.compare-thead { display: grid; grid-template-columns: 180px 1fr 1fr; background: var(--gray-light); border-bottom: 1px solid var(--border); }
+.compare-th { padding: 10px 16px; font-size: 11px; font-weight: 800; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+.compare-row { display: grid; grid-template-columns: 180px 1fr 1fr; border-bottom: 1px solid var(--border); }
+.compare-row:last-child { border-bottom: none; }
+.compare-row:nth-child(even) { background: var(--gray-light); }
+.compare-cell { padding: 10px 16px; color: var(--text-sub); line-height: 1.6; font-size: 12.5px; }
+.compare-cell.label { font-weight: 700; color: var(--text); }
+
+/* ── FINDINGS ── */
+.findings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.finding-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; box-shadow: var(--shadow); }
+.finding-icon { font-size: 20px; margin-bottom: 8px; }
+.finding-card h4 { font-size: 13px; font-weight: 800; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+.finding-card p { font-size: 12.5px; line-height: 1.65; color: var(--text-sub); }
+
+/* ── FOOTER ── */
+.page-footer { background: var(--white); border-top: 1px solid var(--border); padding: 20px 40px; font-size: 11px; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.page-footer a { color: var(--blue); text-decoration: none; }
+
+/* ── MOBILE ── */
+@media (max-width: 640px) {
+  .site-header { padding: 0 16px; }
+  .hero { padding: 28px 16px; }
+  .hero h1 { font-size: 20px; }
+  .timeline-bar { padding: 10px 16px; }
+  .container { padding: 24px 16px 60px; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .opinion-grid { grid-template-columns: 1fr; }
+  .community-2col { grid-template-columns: 1fr; }
+  .compare-thead, .compare-row { grid-template-columns: 1fr; }
+  .findings-grid { grid-template-columns: 1fr; }
+  .page-footer { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">팀스미스의 <em>6.3 지방선거 온라인 리포트</em></div>
+    <div class="header-meta">
+      <strong>발행: 팀스미스</strong><br>
+      <a href="mailto:teamsmith0603@gmail.com">teamsmith0603@gmail.com</a> &nbsp;|&nbsp; 2026년 5월 6일 (수)
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">이슈 분석 · 2026.05.04~06</div>
+    <h1>호르무즈 해협 한국 선박 피격 사태<br>온라인 반응 종합 분석</h1>
+    <div class="hero-sub">
+      <span class="hero-tag">정보량 추이</span>
+      <span class="hero-tag">네이버 뉴스 댓글</span>
+      <span class="hero-tag">커뮤니티 반응</span>
+      <span class="hero-tag">여론 시계열 분석</span>
+      <span>프로젝트 프리덤 → 피격 → 참전 압박 → 중단 3일간 이슈 추적</span>
+    </div>
+  </div>
+</div>
+
+<!-- 타임라인 개요 -->
+<div class="timeline-bar">
+  <div class="timeline-bar-inner">
+    <span class="tl-item"><span class="tl-date">5/4</span> 트럼프 프로젝트 프리덤 선언 + 한국 유조선 나무호 피격 확인중</span>
+    <span class="tl-sep">▶</span>
+    <span class="tl-item"><span class="tl-date">5/5</span> 미국 국방부 한국 참여 촉구 발언</span>
+    <span class="tl-sep">▶</span>
+    <span class="tl-item"><span class="tl-date">5/6</span> 트럼프 "한국 혼자 행동" 발언 + 프로젝트 프리덤 일시 중단</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 01 정보량 추이 -->
+  <div class="section-head mb-24">
+    <span class="section-num">01</span>
+    <h2>정보량 추이 — 이슈 관심도 분석</h2>
+    <span class="note">검색어: 호르무즈 | 기간: 5/1~5/6</span>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">6일간 총 언급량</div>
+      <div class="stat-value c-red">43,861</div>
+      <div class="stat-sub">5/1~5/6 누적</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">5/5 피크 언급량</div>
+      <div class="stat-value c-red">12,877</div>
+      <div class="stat-sub">참전 압박 보도 최고점</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">5/4 피격 당일</div>
+      <div class="stat-value c-amber">11,510</div>
+      <div class="stat-sub">프리덤 프로젝트 + 피격 중첩</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">기저→피크 증폭</div>
+      <div class="stat-value c-indigo">3.4×</div>
+      <div class="stat-sub">5/1~3 평균(3,995) 대비 5/5</div>
+    </div>
+  </div>
+
+  <div class="trend-card mb-32">
+    <div class="trend-title">일별 정보량 추이 — 호르무즈 언급량</div>
+    <div style="overflow-x:auto">
+      <div class="chart-cols">
+        <div class="chart-col">
+          <div class="bar-wrap">
+            <div class="bar low" style="height:46px">3,740</div>
+          </div>
+          <div class="bar-date">5/1<br><small>기저</small></div>
+        </div>
+        <div class="chart-col">
+          <div class="bar-wrap">
+            <div class="bar low" style="height:48px">3,845</div>
+          </div>
+          <div class="bar-date">5/2<br><small>기저</small></div>
+        </div>
+        <div class="chart-col">
+          <div class="bar-wrap">
+            <div class="bar" style="height:55px">4,400</div>
+          </div>
+          <div class="bar-date">5/3<br><small>기저</small></div>
+        </div>
+        <div class="chart-col">
+          <div class="bar-wrap">
+            <div class="bar peak2" style="height:143px">11,510</div>
+          </div>
+          <div class="bar-date">5/4<br><small style="color:#f97316;font-weight:700">프리덤+피격</small></div>
+        </div>
+        <div class="chart-col">
+          <div class="bar-wrap">
+            <div class="bar peak" style="height:160px">12,877</div>
+          </div>
+          <div class="bar-date">5/5<br><small style="color:#f87171;font-weight:700">참전압박 ↑</small></div>
+        </div>
+        <div class="chart-col">
+          <div class="bar-wrap">
+            <div class="bar" style="height:93px">7,489</div>
+          </div>
+          <div class="bar-date">5/6<br><small>프리덤 중단</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="trend-note">
+      📊 <strong>분석:</strong> 5/1~3 일평균 약 3,995건이던 기저 언급량이 5/4 프로젝트 프리덤 선언·나무호 피격 소식이 겹치며 11,510건으로 급등했다. 5/5 미 국방부 한국 참여 촉구 보도로 <strong>12,877건 최고점</strong>을 기록했다. 5/6 트럼프의 프로젝트 프리덤 일시 중단 발표 이후 7,489건으로 하락했다. 폭발적으로 확산한 이슈가 잠정 소강 상태에 접어들고 있다.
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 02 네이버 뉴스 댓글 종합 분석 -->
+  <div class="section-head mb-24">
+    <span class="section-num">02</span>
+    <h2>네이버 뉴스 댓글 종합 반응 분석</h2>
+    <span class="note">클린봇 삭제 제외 처리</span>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">총 분석 언론사</div>
+      <div class="stat-value c-blue">22개사</div>
+      <div class="stat-sub">동아·연합·MBC·TV조선·KBS 외</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">총 유효 댓글</div>
+      <div class="stat-value c-indigo">3,050건</div>
+      <div class="stat-sub">클린봇 473건 제외 (전체 3,523건)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">최고 공감 댓글</div>
+      <div class="stat-value c-red">공감 1,420</div>
+      <div class="stat-sub">"일베 태극기부대들 선봉에 서라"</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">2위 공감 댓글</div>
+      <div class="stat-value c-amber">공감 728</div>
+      <div class="stat-sub">"본인이 싼 똥은 본인이 치웁시다"</div>
+    </div>
+  </div>
+
+  <!-- 주요 의견 카테고리 -->
+  <div style="font-size:13px;font-weight:700;color:var(--text-sub);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border)">
+    📌 주요 의견 카테고리 — 전체 댓글 분류 (공감수 가중치 반영)
+  </div>
+
+  <div class="opinion-grid mb-32">
+
+    <div class="opinion-card">
+      <div class="oc-head">
+        <span class="oc-icon">🚫</span>
+        <span class="oc-title" style="color:var(--red)">① 불개입·비참전론</span>
+        <span class="oc-pct c-red">약 42%</span>
+      </div>
+      <div class="oc-body">
+        <p>전체 댓글 중 가장 우세한 의견. "우리의 전쟁이 아니다", "휴전국에 참전을 강요하나", "미국이 싼 똥은 미국이 치워라"가 핵심 논거. 공감 1위(1,420)부터 4위(260)까지 이 계열 댓글이 독점.</p>
+        <p>한국 배가 피격됐음에도 참전·파병보다는 외교적 해결을 주장하는 실용적 비참전론이 대세.</p>
+      </div>
+      <div class="oc-quote">"여기에 절대로 휘말려서는 안된다 우리의 전쟁이 아니다" 공감 260 / "어딜 끌어들여" 공감 331 / "미군 대신 죽어줄 총알받이 필요한 거죠. 절대로 전투부대 파병은 안됩니다" 공감多</div>
+    </div>
+
+    <div class="opinion-card">
+      <div class="oc-head">
+        <span class="oc-icon">🦅</span>
+        <span class="oc-title" style="color:var(--amber)">② 대응 필요론·최소 액션</span>
+        <span class="oc-pct c-amber">약 18%</span>
+      </div>
+      <div class="oc-body">
+        <p>"자국 선박 피격이면 최소한 반응은 해야 한다", "소해함 수준의 참여나 비작전구역 정찰 정도는 해야" 등 전면 참전은 반대하되 최소한의 외교·군사적 액션을 촉구하는 중도적 의견.</p>
+        <p>"나서는 척만 하면 된다", "조사단 파견 수준으로 참여하는 척"도 이 범주.</p>
+      </div>
+      <div class="oc-quote">"한국이 최소한의 액션은 취해야 할 겁니다" / "가는데 한달 걸리는 소해함으로 보내서... 기뢰제거 위주로" / "나가는 척은 해야 할 것 같아요"</div>
+    </div>
+
+    <div class="opinion-card">
+      <div class="oc-head">
+        <span class="oc-icon">🕵️</span>
+        <span class="oc-title" style="color:var(--purple)">③ 미국 자작극·음모론</span>
+        <span class="oc-pct c-purple">약 13%</span>
+      </div>
+      <div class="oc-body">
+        <p>"미국 100% 주작", "트럼프가 한국 끌어들이기 위한 자작극", "통킹만 사건 재현" 등 이번 피격이 미국이 의도적으로 기획했다는 음모론. 공감 111 등 상당한 동조.</p>
+        <p>한국 배만 표적이 됐다는 점, 미국의 즉각적 '프리덤 프로젝트' 개시 타이밍에 의혹 제기.</p>
+      </div>
+      <div class="oc-quote">"미국이 주작했다 100% 한국공격함 전쟁구실 만들려고" 공감 111 / "한국 혼자 행동하다 박살" 발언에 "통킹만이 맞구만" / "자작극 의심" 다수</div>
+    </div>
+
+    <div class="opinion-card">
+      <div class="oc-head">
+        <span class="oc-icon">⚔️</span>
+        <span class="oc-title" style="color:var(--indigo)">④ 이란 강경 대응론</span>
+        <span class="oc-pct c-indigo">약 10%</span>
+      </div>
+      <div class="oc-body">
+        <p>"이란을 이라크처럼 만들어야", "미사일 쏴주자", "이란이 더 처맞아야" 등 이란에 대한 강경 대응을 주장. 주로 5/4 초기 피격 직후 가장 많이 등장했으며, 시간이 지나며 비중 감소.</p>
+        <p>배은망덕한 이란 이미지와 결합, 보수 성향 댓글 공간에서 두드러짐.</p>
+      </div>
+      <div class="oc-quote">"이란을 사랑하는 개재명이야 몬일이다냐" / "이란 더 처맞아야할듯" / "이란 이라크 만들어 벌려야" / "만일 정말 이란 짓이라면 세계지도에서 사라지길"</div>
+    </div>
+
+    <div class="opinion-card">
+      <div class="oc-head">
+        <span class="oc-icon">🏛️</span>
+        <span class="oc-title" style="color:var(--red)">⑤ 이재명 정부 무능 비판</span>
+        <span class="oc-pct c-red">약 10%</span>
+      </div>
+      <div class="oc-body">
+        <p>"이란 편 들던 이재명이 보유국", "한국인 건드리면 패가망신 시킨다더니 입으로만", "글로벌 외교왕따", "불이 펄펄 나는데 이재명은 언론 통제 중" 등 현 정부 외교 무능 집중 공격.</p>
+        <p>이스라엘-이란 이슈에서 이재명의 과거 SNS 발언을 소환해 공격하는 패턴이 반복.</p>
+      </div>
+      <div class="oc-quote">"이스라엘 욕하던 이재명 SNS 오늘은 왜 조용한가요?" 공감 226 / "한국인 건드리면 패가망신 시킨다면서? 무능한게 입으로만" 공감 128 / "글로벌 외교왕따 찢재명이 보유국"</div>
+    </div>
+
+    <div class="opinion-card">
+      <div class="oc-head">
+        <span class="oc-icon">⏳</span>
+        <span class="oc-title" style="color:var(--green)">⑥ 시간끌기·관망 전략론</span>
+        <span class="oc-pct c-green">약 7%</span>
+      </div>
+      <div class="oc-body">
+        <p>"정부의 시간끌기 전략은 현명한 판단", "이란 소행 확인 후 보복", "일단 상황 보다가 흐지부지 되면 마는 게 맞다" 등 신중한 관망론. 5/6 프리덤 중단 이후 "참여했으면 개털될 뻔"으로 긍정 평가받음.</p>
+      </div>
+      <div class="oc-quote">"한국 정부의 시간끌기 전략은 현명한 판단" 공감 81 / "피격 아직 확인된 거 없다. 만에 하나 선내 사고 가능성도 배제 못 함" / "인도는 피격 당하고도 나섰나. 흐지부지 되면 마는 거지"</div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- 여론 시계열 -->
+  <div class="section-head mb-24">
+    <span class="section-num">02-B</span>
+    <h2>여론 흐름 시계열 분석 — 날짜별 변화</h2>
+  </div>
+
+  <div class="timeline-wrap mb-32">
+
+    <!-- 5/4 -->
+    <div class="tl-entry">
+      <div class="tl-dot" style="background:var(--amber-mid)"></div>
+      <div class="tl-card">
+        <div class="tl-header">
+          <span class="tl-date-badge" style="background:var(--amber-light);color:var(--amber)">5월 4일 · 피격 당일</span>
+          <span class="tl-event">트럼프 프로젝트 프리덤 선언 → 한국 화물선(나무호) 피격 확인 중</span>
+        </div>
+        <div class="tl-body">
+          초기 분위기: <strong>이란 강경 대응론 + 이재명 정부 비판 + 정보 혼란</strong>이 뒤섞임. "이란이 건드렸으면 보복해야"는 정서와 함께, 피격 주체가 미군인지 한국 선박인지 불분명한 상황에서 주식·코스피 걱정 댓글도 폭증. 이란 매체 발 "미 호위함 피격" 허위 보도로 혼선 가중. 이재명 과거 이란 편들기 발언 소환 공격 시작.
+        </div>
+        <div class="tl-sentiment">
+          <span class="tl-chip chip-neg">이란 강경론 우세</span>
+          <span class="tl-chip chip-neg">이재명 정부 공격</span>
+          <span class="tl-chip chip-neu">정보 혼란·주식 우려</span>
+          <span class="tl-chip chip-blue">비참전·관망 동시 등장</span>
+        </div>
+        <div class="tl-quotes">
+          <div class="tl-quote-item"><span class="tl-sent-tag st-neg">비판</span>"이스라엘 욕하던 이재명 SNS... 오늘은 왜 조용한가요?" 공감 226</div>
+          <div class="tl-quote-item"><span class="tl-sent-tag st-neg">강경</span>"만일 정말 이란의 짓이라면 세계지도에서 사라지기를 기원" 공감 89</div>
+          <div class="tl-quote-item"><span class="tl-sent-tag st-neu">혼란</span>"퇴각 챙피하다" / "이란 매체발 가짜뉴스" / "주가 빠집니다 ㄷㄷ"</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5/5 -->
+    <div class="tl-entry">
+      <div class="tl-dot" style="background:var(--red-mid)"></div>
+      <div class="tl-card">
+        <div class="tl-header">
+          <span class="tl-date-badge" style="background:var(--red-light);color:var(--red)">5월 5일 · 참전 압박일</span>
+          <span class="tl-event">미국 국방부 "한국 나서주길 바라" 공식 촉구 + 최대 언급량 12,877건</span>
+        </div>
+        <div class="tl-body">
+          여론이 <strong>비참전론으로 급격히 수렴</strong>. 미국의 한국 참여 촉구 발언이 공개되자 공감 1,420건 "일베 태극기부대들 선봉에 서라"가 최고 공감을 기록하며 참전 반대 여론이 압도적으로 표출됐다. "휴전국에 국방력 분산하라고 하냐", "북한이랑 전쟁 중인데", "핵 개발 허용하면 고려해 줄게" 등 구조적 불만도 폭발. 미국 신뢰성 의문도 이 시기 최고조.
+        </div>
+        <div class="tl-sentiment">
+          <span class="tl-chip chip-neg">비참전론 압도적 1위로 급부상</span>
+          <span class="tl-chip chip-neg">미국 불신 최고조</span>
+          <span class="tl-chip chip-blue">최소 액션론 병존</span>
+        </div>
+        <div class="tl-quotes">
+          <div class="tl-quote-item"><span class="tl-sent-tag st-neg">반참전</span>"일베 태극기부대들 선봉에 서라. 입만 나불대지 말고" <strong>공감 1,420</strong></div>
+          <div class="tl-quote-item"><span class="tl-sent-tag st-neg">반참전</span>"한국은 아직 전쟁중인 국가라고요. 종전이나 해주고 말하던지 핵이라도 풀어주던지요" 공감 5</div>
+          <div class="tl-quote-item"><span class="tl-sent-tag st-neg">미국 불신</span>"지지율 떨어지고 다른 나라들이 점점 적대적으로 변하니까 전략을 바꾼 듯. 지가 똥 싸놓고 청구서 내밀겠지"</div>
+          <div class="tl-quote-item"><span class="tl-sent-tag st-neu">최소 액션</span>"나서는 척만 하면 됩니다" / "조사단 파견 위주로 도와주는 척해야"</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5/6 -->
+    <div class="tl-entry">
+      <div class="tl-dot" style="background:var(--blue-mid)"></div>
+      <div class="tl-card">
+        <div class="tl-header">
+          <span class="tl-date-badge" style="background:var(--blue-light);color:var(--blue)">5월 6일 · 반전일</span>
+          <span class="tl-event">트럼프 "한국 혼자 행동하다 박살" 발언 + 프로젝트 프리덤 일시 중단</span>
+        </div>
+        <div class="tl-body">
+          트럼프의 "혼자 행동" 발언에 <strong>이재명 정부 비판 + 반미 감정 혼재</strong>. 정부가 피격을 "화재 조사 중"으로 표현한 것에 대한 비판과 함께 언론의 선거 앞 보도 태도 비판도 등장. 프리덤 프로젝트 중단에는 "참여했으면 개털될 뻔" "결국 한국은 피격 당하고 아무것도 못 했다"는 무력감과 허탈감이 교차. 음모론(자작극) 주장에도 힘이 실림.
+        </div>
+        <div class="tl-sentiment">
+          <span class="tl-chip chip-neg">이재명 정부 비판 재점화</span>
+          <span class="tl-chip chip-neg">반미 감정 상승</span>
+          <span class="tl-chip chip-pos">비참전 선택 정당화</span>
+          <span class="tl-chip chip-purple">자작극·음모론 강화</span>
+        </div>
+        <div class="tl-quotes">
+          <div class="tl-quote-item"><span class="tl-sent-tag st-neg">정부 비판</span>"불이 펄펄 나더만 이재명은 아직도 언론 통제 중" 공감 350</div>
+          <div class="tl-quote-item"><span class="tl-sent-tag st-neg">정부비판</span>"전세계가 아는 사실을 청와대만 모른다면 무능 아니면 술수" 공감 200</div>
+          <div class="tl-quote-item"><span class="tl-sent-tag st-pos">자책 안도</span>"참여했으면 개털될 뻔" / "결국 한국 배 피격되고 끝나네. 아무것도 못한다는 무력감"</div>
+          <div class="tl-quote-item"><span class="tl-sent-tag st-neu">음모론</span>"더러운 양키놈 어떻게든 한국을 엮어보려고" / "통킹만이 맞구만"</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- 03 커뮤니티 반응 -->
+  <div class="section-head mb-24">
+    <span class="section-num">03</span>
+    <h2>커뮤니티 반응 분석</h2>
+    <span class="note">종합(뽐뿌·딴지·82쿡·클리앙 외) + 에펨코리아 집중 분석</span>
+  </div>
+
+  <div class="community-2col mb-32">
+
+    <!-- 커뮤니티 종합 -->
+    <div class="comm-card">
+      <div class="comm-head">
+        <span class="comm-badge badge-gen">커뮤니티 종합</span>
+        <span class="comm-title">뽐뿌·딴지·82쿡·클리앙 외</span>
+        <span class="comm-meta">다양 커뮤니티 수집</span>
+      </div>
+      <div class="comm-body">
+        <div class="opinion-item">
+          <span class="oi-tag oi-neg">반미</span>
+          <span>트럼프에 대한 강한 불신 · "지들이 꼬아놓고 프리덤 ㅋㅋ" "욕도 아까운 새끼" 등 조롱 일색. 딴지 중심으로 반미 정서 집중 표출.</span>
+        </div>
+        <div class="opinion-item">
+          <span class="oi-tag oi-neg">비참전</span>
+          <span>클리앙: "전투부대 파병 절대 안 됨" "미군 대신 죽어줄 총알받이 필요한 거죠" — 진보 커뮤니티 전체적으로 비참전론 압도적.</span>
+        </div>
+        <div class="opinion-item">
+          <span class="oi-tag oi-neu">최소대응</span>
+          <span>클리앙 내 소수 실용론: "소해함 파견해서 기뢰제거 수준 액션" "비작전구역 무인 정찰만 하고 오자" — 완전 불개입보다 한 단계 위 중도론.</span>
+        </div>
+        <div class="opinion-item">
+          <span class="oi-tag oi-purple">음모론</span>
+          <span>딴지: "한국 참전 위한 이스라엘 모사드·미국 작전 아닐까(소설)" "통킹만 재현" — 진보 커뮤니티에서도 자작극 소설 활발.</span>
+        </div>
+        <div class="opinion-item">
+          <span class="oi-tag oi-neu">조건부</span>
+          <span>클리앙: "전작권 다 내놓고 이야기하자" "항공모함 한 대 무상으로 주면 가겠다" "핵 개발 허용하면 고려" — 현실적 요구 조건 제시.</span>
+        </div>
+        <div class="opinion-item">
+          <span class="oi-tag oi-neg">허탈감</span>
+          <span>뽐뿌·클리앙: "돈 주고 피격 당하고 호구짓" "약소국의 설움" "결국 우리는 아무것도 못 한다는 무력감" — 5/6 이후 허탈감 급증.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 에펨코리아 -->
+    <div class="comm-card">
+      <div class="comm-head">
+        <span class="comm-badge badge-fm">에펨코리아</span>
+        <span class="comm-title">최다 댓글 게시물 집중 분석</span>
+        <span class="comm-meta">조회 10,504 · 댓글 300건+</span>
+      </div>
+      <div class="comm-body">
+        <div class="opinion-item">
+          <span class="oi-tag oi-neg">비참전</span>
+          <span><strong>압도적 다수.</strong> "꺼져 갈 일 없다" "뭘 어떻게 나서달라는건데 ㅋㅋ 존나 무능한 거 같네" "아직 우리 북한이랑 휴전이지 종전 아니잖아" — 참전 반대 여론이 70% 이상.</span>
+        </div>
+        <div class="opinion-item">
+          <span class="oi-tag oi-neg">미국 불신</span>
+          <span>"트럼프가 우리 멧돼지한테 못된 거 배운 거 아닌가" "이번 패턴 보면 보내면 분담금 더, 안 보내도 분담금 더" "총알받이가 필요한 거죠".</span>
+        </div>
+        <div class="opinion-item">
+          <span class="oi-tag oi-purple">음모론</span>
+          <span>"설마 이번 나무호 피격 당한 걸 끌고 와서 통킹만처럼 나오라고?" "한국 참전 위한 자작극 아닐까".</span>
+        </div>
+        <div class="opinion-item">
+          <span class="oi-tag oi-pos">강경/참전</span>
+          <span><strong>극소수.</strong> "우리가 공격 당했는데 눈만 꿈뻑꿈뻑 뜨고 있어?" (비공감 49 폭탄 세례) — 참전 찬성 의견은 거의 없고, 있어도 즉각 집중 반박.</span>
+        </div>
+        <div class="opinion-item">
+          <span class="oi-tag oi-neu">진영 논쟁</span>
+          <span>"보수 정권이었으면 촛불 들고 난리남 ㅋㅋ" "국민의힘 닉 사용자 = 빨갱이?" — 이슈 본질보다 진영 싸움으로 전환된 스레드 다수.</span>
+        </div>
+        <div class="opinion-item">
+          <span class="oi-tag oi-neu">조건부</span>
+          <span>"핵 만들게 해줘" "전품목 관세 제로 해준다 하면 파병 명분 되냐? 그래도 개손해" — 에펨 특유의 냉소적 조건부 거래 논리.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 에펨코리아 vs 네이버 댓글 비교 인사이트 -->
+  <div style="background:var(--purple-light);border:1.5px solid #ddd6fe;border-radius:14px;padding:20px 24px;margin-bottom:32px">
+    <div style="font-size:13px;font-weight:800;color:var(--purple);margin-bottom:14px;display:flex;align-items:center;gap:8px">
+      🔍 에펨코리아 vs 네이버 뉴스 댓글 — 여론 유사성 비교
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:10px;letter-spacing:.5px">에펨코리아 (청년·보수·게임 커뮤니티)</div>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--text-sub);line-height:1.6">
+          <div>🚫 비참전·불개입 <strong style="color:var(--red)">~70%</strong> (압도적 다수)</div>
+          <div>🇺🇸 미국·트럼프 불신 <strong>강함</strong> ("ㅄ 트럼프" "짬처리 할 것" 등)</div>
+          <div>🕵️ 자작극·음모론 <strong>산발적 등장</strong></div>
+          <div>⚔️ 강경 참전론 <strong>극소수·즉각 반박 세례</strong></div>
+          <div>💰 조건부 거래론 <strong>특징적</strong> ("핵 개발 허용 시", "달러스왑 시")</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:10px;letter-spacing:.5px">네이버 뉴스 댓글 (일반 대중 여론)</div>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--text-sub);line-height:1.6">
+          <div>🚫 비참전·불개입 <strong style="color:var(--red)">~42%</strong> (공감 1위 독점)</div>
+          <div>🇺🇸 미국·트럼프 불신 <strong>강함</strong> ("본인 싼 똥 본인이 치워라")</div>
+          <div>🕵️ 자작극·음모론 <strong>약 13%</strong></div>
+          <div>⚔️ 이란 강경론 <strong>약 10%</strong> (일부 존재, 에펨보다 많음)</div>
+          <div>🏛️ 이재명 정부 비판 <strong>약 10%</strong> (에펨에도 소수 존재)</div>
+        </div>
+      </div>
+    </div>
+    <div style="background:#fff;border-radius:10px;padding:14px 16px;border:1px solid #ddd6fe;font-size:12.5px;color:#4c1d95;line-height:1.7">
+      <strong>📌 핵심 포인트:</strong> 에펨코리아는 통상 보수·친미 성향이 강한 것으로 분류되는 청년 남성 커뮤니티임에도, <strong>비참전·불개입 여론이 압도적으로 우세</strong>해 네이버 댓글 일반 여론과 방향성이 일치했다. 반미·트럼프 불신 정서도 에펨에서 마찬가지로 강하게 나타났다. 차이점은 에펨에서 군사·외교적 논거가 더 상세하게 전개되고("이지스함 전력 부족", "KD-2급 한계"), 조건부 거래론("핵 개발 허용 시 참전")이 에펨 특유의 냉소적 방식으로 등장한다는 점이다. <strong>진영을 불문하고 비참전 여론이 대세</strong>라는 점이 이번 이슈의 가장 주목할 만한 온라인 여론의 특징이다.
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 04 종합 분석 -->
+  <div class="section-head mb-24">
+    <span class="section-num">04</span>
+    <h2>종합 분석 및 시사점</h2>
+  </div>
+
+  <!-- 비교 요약표 -->
+  <div class="compare-table mb-32">
+    <div class="compare-thead">
+      <div class="compare-th">비교 항목</div>
+      <div class="compare-th">🗞 네이버 뉴스 댓글 (3,050건)</div>
+      <div class="compare-th">💬 커뮤니티 (에펨 등 다수)</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell label">최우세 의견</div>
+      <div class="compare-cell">비참전·불개입 (42%) — 공감 상위 싹쓸이</div>
+      <div class="compare-cell">비참전·불개입 — 70%+ 압도적 (에펨 기준)</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell label">이재명 정부 비판</div>
+      <div class="compare-cell">10% · 5/4·5/6에 집중. 보수 성향 채널 중심</div>
+      <div class="compare-cell">진보 커뮤니티에서 거의 없음. 오히려 대통령 신중 대응 지지</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell label">반미·트럼프 불신</div>
+      <div class="compare-cell">미국 불신 댓글 전방위 등장. 공감 상위 다수</div>
+      <div class="compare-cell">딴지·에펨 등 전체 커뮤니티 공통 강한 반미 정서</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell label">자작극·음모론</div>
+      <div class="compare-cell">약 13% · 공감 111 이상 다수. 5/6 이후 강화</div>
+      <div class="compare-cell">딴지·에펨 "통킹만" "모사드 작전" 소설 활발</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell label">강경·이란 대응론</div>
+      <div class="compare-cell">약 10% · 5/4 초기에만 집중. 이후 급감</div>
+      <div class="compare-cell">거의 없음. 제기하면 즉각 반박·비공감 폭탄</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell label">공통 특징</div>
+      <div class="compare-cell">5/5→5/6 빠른 여론 역전. 트럼프 프리덤 중단으로 비참전 선택 정당화</div>
+      <div class="compare-cell">이슈가 진영 논쟁으로 전환. 외교·안보 실질 토론 제한적</div>
+    </div>
+  </div>
+
+  <div class="findings-grid">
+    <div class="finding-card">
+      <div class="finding-icon">🏴</div>
+      <h4>비참전 여론이 진보·보수 불문 압도적</h4>
+      <p>진보 커뮤니티(클리앙·딴지)부터 중도(에펨·뽐뿌), 보수 채널 뉴스 댓글까지 "우리 전쟁 아니다"가 공통 정서. 최고 공감(1,420)도 비참전 댓글. 한국 배 피격에도 참전 여론은 극소수에 그쳤다.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">📉</div>
+      <h4>트럼프 프리덤 중단 → 비참전 선택 '결과적 정당화'</h4>
+      <p>5/6 프로젝트 프리덤 일시 중단 발표 이후 "참여했으면 개털될 뻔"이라는 반응이 온라인에 퍼지며, 한국 정부의 신중 대응이 사후적으로 '현명한 선택'으로 재평가됐다. 정부 입장에서는 단기 무능 비판에서 장기 안도로 전환되는 흐름.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">🇺🇸</div>
+      <h4>반미 정서 급등 — 트럼프 신뢰 바닥</h4>
+      <p>"지들이 싼 똥은 지들이 치워라", "관세 삥 뜯고 참전까지 요구" 등 트럼프 행정부에 대한 불신이 이번 이슈의 핵심 정서로 자리잡았다. 이는 지방선거를 앞두고 한미동맹 의존 노선 정치 세력에 부정적으로 작용할 수 있다.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">🎭</div>
+      <h4>이재명 정부 비판 — 채널별 편차 극심</h4>
+      <p>보수 성향 채널(동아·TV조선 등)에서는 이재명 정부의 외교 무능과 이란 편들기 발언 소환이 집중 공격됐다. 반면 진보 커뮤니티에서는 해당 비판이 거의 없었다. 이슈가 진영 비판으로 소비되면서 실질적 외교·안보 토론은 제한됐다.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">🔮</div>
+      <h4>자작극·음모론 — 진보·중도 커뮤니티에 광범위 확산</h4>
+      <p>"통킹만 사건 재현", "모사드 작전", "미국 100% 주작" 등의 음모론이 네이버 댓글 13%, 에펨·딴지 등 커뮤니티에서도 광범위하게 퍼졌다. 미국 불신 확산과 결합해 추후 한미 안보 협력 이슈 시 여론 형성에 영향을 미칠 것으로 보인다.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">🗳️</div>
+      <h4>지방선거 국면 — 안보 이슈의 역설적 중립화</h4>
+      <p>통상 보수가 유리한 안보 이슈임에도 트럼프 불신·비참전 여론 압도로 선거 국면에서 안보 프레임이 특정 진영에 유리하게 작동하지 못한 양상이다. 프리덤 중단 이후 이슈가 빠르게 소강돼 선거 영향은 제한적일 전망이나, "무력한 한국"이라는 무력감 정서는 남아있다.</p>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- FOOTER -->
+<footer class="page-footer">
+  <div>
+    <strong>팀스미스의 6.3 지방선거 온라인 리포트</strong> |
+    발행: 팀스미스 (<a href="mailto:teamsmith0603@gmail.com">teamsmith0603@gmail.com</a>)
+  </div>
+  <div>발행일: 2026년 5월 6일 | 데이터 기반 정성·정량 분석 | 네이버 뉴스 댓글 + 커뮤니티 반응</div>
+</footer>
+
+</body>
+</html>

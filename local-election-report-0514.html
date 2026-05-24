@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>팀스미스의 6.3 지방선거 온라인 리포트 — 0514</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800;900&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:#f5f7fb; --white:#fff; --border:#e2e8f0; --text:#0f172a; --text-sub:#475569; --text-muted:#94a3b8;
+  --blue:#1d4ed8; --blue-light:#eff6ff; --blue-mid:#3b82f6;
+  --red:#dc2626; --red-light:#fef2f2; --red-mid:#f87171;
+  --green:#15803d; --green-light:#f0fdf4; --green-mid:#4ade80;
+  --amber:#b45309; --amber-light:#fffbeb; --amber-mid:#fbbf24;
+  --indigo:#4338ca; --indigo-light:#eef2ff;
+  --purple:#7c3aed; --purple-light:#f5f3ff;
+  --teal:#0f766e; --teal-light:#f0fdfa;
+  --gray-light:#f1f5f9; --shadow:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04);
+}
+body { font-family:'Noto Sans KR',sans-serif; background:var(--bg); color:var(--text); font-size:14px; line-height:1.7; }
+
+.site-header { background:var(--white); border-bottom:1px solid var(--border); padding:0 40px; }
+.header-inner { max-width:1100px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; height:66px; }
+.logo { font-family:'Noto Serif KR',serif; font-size:17px; font-weight:700; color:var(--blue); }
+.logo em { color:var(--text); font-style:normal; }
+.header-meta { font-size:11px; color:var(--text-muted); text-align:right; line-height:1.6; }
+.header-meta strong { color:var(--text-sub); }
+
+.hero { background:linear-gradient(135deg,#1a0a2e 0%,#3b0764 55%,#6b21a8 100%); padding:48px 40px 40px; color:#fff; position:relative; overflow:hidden; }
+.hero::before { content:''; position:absolute; right:-80px; top:-80px; width:380px; height:380px; border-radius:50%; background:rgba(255,255,255,.03); pointer-events:none; }
+.hero-inner { max-width:1100px; margin:0 auto; position:relative; z-index:1; }
+.hero-eyebrow { display:inline-flex; align-items:center; gap:8px; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,.5); margin-bottom:14px; }
+.hero-eyebrow::before { content:''; display:inline-block; width:6px; height:6px; border-radius:50%; background:#f59e0b; }
+.hero h1 { font-family:'Noto Serif KR',serif; font-size:26px; font-weight:700; line-height:1.4; margin-bottom:10px; word-break:keep-all; }
+.hero-sub { font-size:13px; color:rgba(255,255,255,.5); display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.hero-tag { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.18); padding:2px 10px; border-radius:20px; font-size:11px; font-weight:600; }
+
+.tl-bar { background:rgba(26,10,46,.85); border-bottom:1px solid rgba(255,255,255,.08); padding:10px 40px; }
+.tl-bar-inner { max-width:1100px; margin:0 auto; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.tl-item { display:flex; align-items:center; gap:6px; font-size:11.5px; color:rgba(255,255,255,.7); }
+.tl-date { font-weight:800; color:#f59e0b; font-size:11px; }
+.tl-sep { color:rgba(255,255,255,.25); font-size:10px; }
+
+.container { max-width:1100px; margin:0 auto; padding:40px 40px 80px; }
+.section-head { margin-bottom:22px; padding-bottom:12px; border-bottom:2px solid var(--border); display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+.section-num { font-size:11px; font-weight:900; color:var(--purple); background:var(--purple-light); padding:2px 9px; border-radius:20px; letter-spacing:1px; flex-shrink:0; }
+.section-head h2 { font-family:'Noto Serif KR',serif; font-size:19px; font-weight:700; }
+.section-head .note { font-size:11px; color:var(--text-muted); margin-left:auto; }
+.mb-32 { margin-bottom:32px; }
+.mb-24 { margin-bottom:24px; }
+hr.divider { border:none; border-top:1px dashed var(--border); margin:40px 0; }
+
+.stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:24px; }
+.stat-card { background:var(--white); border:1px solid var(--border); border-radius:12px; padding:18px; box-shadow:var(--shadow); }
+.stat-label { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-muted); margin-bottom:7px; }
+.stat-value { font-size:24px; font-weight:900; line-height:1; margin-bottom:4px; }
+.stat-sub { font-size:11px; color:var(--text-muted); }
+.c-blue{color:var(--blue);} .c-red{color:var(--red);} .c-amber{color:var(--amber);}
+.c-indigo{color:var(--indigo);} .c-purple{color:var(--purple);} .c-green{color:var(--green);}
+
+.trend-card { background:var(--white); border:1px solid var(--border); border-radius:14px; padding:24px; box-shadow:var(--shadow); margin-bottom:24px; }
+.chart-cols { display:grid; gap:8px; min-width:420px; }
+.chart-col { display:flex; flex-direction:column; align-items:center; gap:6px; }
+.bar-wrap { display:flex; align-items:flex-end; height:160px; }
+.bar { width:44px; border-radius:6px 6px 0 0; min-height:3px; display:flex; align-items:flex-start; justify-content:center; padding-top:5px; font-size:10px; font-weight:700; color:#fff; background:var(--blue-mid); }
+.bar.peak { background:var(--red-mid); }
+.bar.peak2 { background:#f97316; }
+.bar.low { background:#94a3b8; }
+.bar-date { font-size:10.5px; color:var(--text-muted); text-align:center; line-height:1.4; }
+.trend-note { font-size:12px; color:var(--text-sub); background:var(--purple-light); border-radius:8px; padding:10px 14px; margin-top:16px; line-height:1.65; }
+
+.opinion-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:24px; }
+.opinion-card { background:var(--white); border:1px solid var(--border); border-radius:12px; overflow:hidden; box-shadow:var(--shadow); }
+.oc-head { padding:14px 16px 12px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px; }
+.oc-icon { font-size:18px; }
+.oc-title { font-size:13px; font-weight:800; flex:1; word-break:keep-all; }
+.oc-pct { font-size:15px; font-weight:900; white-space:nowrap; }
+.oc-body { padding:12px 16px; }
+.oc-body p { font-size:12.5px; line-height:1.7; color:var(--text-sub); margin-bottom:6px; word-break:keep-all; }
+.oc-body p:last-child { margin-bottom:0; }
+.oc-quote { border-top:1px solid var(--border); background:var(--gray-light); padding:10px 16px; font-size:11.5px; color:var(--text-muted); line-height:1.65; font-style:italic; }
+
+.timeline-wrap { position:relative; padding-left:28px; margin-bottom:24px; }
+.timeline-wrap::before { content:''; position:absolute; left:10px; top:0; bottom:0; width:2px; background:var(--border); }
+.tl-entry { position:relative; margin-bottom:20px; }
+.tl-entry:last-child { margin-bottom:0; }
+.tl-dot { position:absolute; left:-24px; top:4px; width:14px; height:14px; border-radius:50%; border:2px solid var(--white); box-shadow:0 0 0 2px var(--border); }
+.tl-card { background:var(--white); border:1px solid var(--border); border-radius:12px; padding:16px 18px; box-shadow:var(--shadow); }
+.tl-header { display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+.tl-date-badge { font-size:11px; font-weight:800; padding:2px 10px; border-radius:20px; flex-shrink:0; }
+.tl-event { font-size:13px; font-weight:700; color:var(--text); word-break:keep-all; }
+.tl-body { font-size:12.5px; color:var(--text-sub); line-height:1.7; margin-bottom:10px; word-break:keep-all; }
+.tl-chips { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+.tl-chip { font-size:11px; padding:2px 10px; border-radius:20px; font-weight:600; }
+.chip-neg { background:var(--red-light); color:var(--red); }
+.chip-pos { background:var(--green-light); color:var(--green); }
+.chip-neu { background:var(--amber-light); color:var(--amber); }
+.chip-blue { background:var(--blue-light); color:var(--blue); }
+.chip-purple { background:var(--purple-light); color:var(--purple); }
+.tl-quotes { border-top:1px solid var(--border); background:var(--gray-light); padding:10px 14px; border-radius:0 0 10px 10px; margin:10px -18px -16px; display:flex; flex-direction:column; gap:5px; }
+.tl-qi { display:flex; gap:7px; align-items:flex-start; font-size:12px; color:var(--text-muted); line-height:1.55; word-break:keep-all; }
+.st-neg { font-size:10px; font-weight:700; padding:1px 6px; border-radius:8px; background:var(--red-light); color:var(--red); flex-shrink:0; margin-top:2px; }
+.st-pos { font-size:10px; font-weight:700; padding:1px 6px; border-radius:8px; background:var(--green-light); color:var(--green); flex-shrink:0; margin-top:2px; }
+.st-neu { font-size:10px; font-weight:700; padding:1px 6px; border-radius:8px; background:var(--amber-light); color:var(--amber); flex-shrink:0; margin-top:2px; }
+.st-purple { font-size:10px; font-weight:700; padding:1px 6px; border-radius:8px; background:var(--purple-light); color:var(--purple); flex-shrink:0; margin-top:2px; }
+
+.framing-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:24px; }
+.framing-card { background:var(--white); border:1px solid var(--border); border-radius:12px; overflow:hidden; box-shadow:var(--shadow); }
+.fc-head { padding:12px 16px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:8px; }
+.fc-badge { font-size:10px; font-weight:700; padding:2px 8px; border-radius:20px; }
+.fc-title { font-size:12.5px; font-weight:800; flex:1; word-break:keep-all; }
+.fc-media { font-size:10.5px; color:var(--text-muted); margin-left:auto; white-space:nowrap; }
+.fc-body { padding:12px 16px; font-size:12.5px; color:var(--text-sub); line-height:1.7; word-break:keep-all; }
+.fc-examples { background:var(--gray-light); padding:9px 16px; font-size:11px; color:var(--text-muted); line-height:1.6; }
+
+.community-2col { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px; }
+.comm-card { background:var(--white); border:1px solid var(--border); border-radius:14px; overflow:hidden; box-shadow:var(--shadow); }
+.comm-head { padding:14px 18px 12px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.comm-badge { font-size:11px; font-weight:700; padding:2px 9px; border-radius:20px; }
+.badge-yt { background:#fee2e2; color:#991b1b; }
+.badge-bobae { background:#fef3c7; color:#92400e; }
+.badge-dj { background:#ede9fe; color:#5b21b6; }
+.badge-gen { background:#eef2ff; color:var(--indigo); }
+.comm-title { font-size:13px; font-weight:800; }
+.comm-meta { margin-left:auto; font-size:11px; color:var(--text-muted); }
+.oi { display:flex; gap:8px; padding:8px 18px; border-bottom:1px solid var(--border); align-items:flex-start; font-size:12.5px; color:var(--text-sub); }
+.oi:last-child { border-bottom:none; }
+.oi-tag { font-size:10px; font-weight:700; padding:1px 7px; border-radius:8px; flex-shrink:0; margin-top:2px; white-space:nowrap; }
+.oi-neg { background:var(--red-light); color:var(--red); }
+.oi-pos { background:var(--green-light); color:var(--green); }
+.oi-neu { background:var(--amber-light); color:var(--amber); }
+.oi-cho { background:var(--purple-light); color:var(--purple); }
+
+.senti-bar-wrap { padding:14px 18px 12px; border-bottom:1px solid var(--border); }
+.senti-label { font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:7px; }
+.senti-track { height:10px; border-radius:20px; overflow:hidden; display:flex; }
+
+.findings-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.finding-card { background:var(--white); border:1px solid var(--border); border-radius:12px; padding:18px 20px; box-shadow:var(--shadow); }
+.finding-icon { font-size:20px; margin-bottom:8px; }
+.finding-card h4 { font-size:13px; font-weight:800; color:var(--text); margin-bottom:6px; line-height:1.4; word-break:keep-all; }
+.finding-card p { font-size:12.5px; line-height:1.65; color:var(--text-sub); word-break:keep-all; }
+
+.page-footer { background:var(--white); border-top:1px solid var(--border); padding:20px 40px; font-size:11px; color:var(--text-muted); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+.page-footer a { color:var(--purple); text-decoration:none; }
+
+@media(max-width:640px){
+  /* ── 레이아웃 ── */
+  .site-header,.tl-bar,.page-footer{padding-left:14px;padding-right:14px;}
+  .hero{padding:22px 14px 20px;}
+  .hero h1{font-size:18px;line-height:1.4;word-break:keep-all;}
+  .hero-sub{flex-wrap:wrap;gap:6px;}
+  .container{padding:18px 14px 60px;}
+
+  /* ── 헤더 ── */
+  .header-inner{flex-direction:column;align-items:flex-start;gap:4px;height:auto;padding:10px 0;}
+  .header-meta{font-size:10px;text-align:left;}
+  .logo{font-size:13px;}
+
+  /* ── 섹션 헤더 ── */
+  .section-head{flex-wrap:wrap;gap:4px;}
+  .section-head h2{font-size:16px;word-break:keep-all;}
+  .section-num{font-size:11px;padding:2px 8px;}
+  .note{font-size:10px;margin-left:0;width:100%;}
+
+  /* ── 스탯·그리드 → 1열/2열 ── */
+  .stats-row{grid-template-columns:1fr 1fr;gap:10px;}
+  .stat-card{padding:12px;}
+  .stat-value{font-size:20px;}
+  .opinion-grid,.framing-grid,.findings-grid{grid-template-columns:1fr;}
+  .community-2col{grid-template-columns:1fr;}
+
+  /* ── 오피니언 카드 ── */
+  .oc-head{flex-wrap:wrap;gap:4px;align-items:flex-start;}
+  .oc-title{font-size:12px;word-break:keep-all;}
+  .oc-pct{font-size:13px;}
+  .oc-body p{font-size:12px;word-break:keep-all;}
+  .oc-quote{font-size:11px;word-break:keep-all;}
+
+  /* ── 프레이밍 카드 ── */
+  .framing-card .fc-head{flex-wrap:wrap;gap:4px;}
+  .fc-media{margin-left:0;width:100%;font-size:10px;}
+  .fc-body{font-size:12px;word-break:keep-all;}
+  .fc-examples{font-size:11px;word-break:keep-all;}
+
+  /* ── 커뮤니티 카드 ── */
+  .comm-card{border-radius:10px;}
+  .comm-head{flex-wrap:wrap;gap:4px;}
+  .comm-title{font-size:12px;word-break:keep-all;}
+  .comm-meta{font-size:10px;margin-left:0;width:100%;}
+  .comm-badge{font-size:10px;padding:2px 7px;}
+  .oi{flex-direction:column;align-items:flex-start;gap:3px;padding:7px 12px;}
+  .oi-tag{font-size:9px;padding:1px 6px;white-space:nowrap;}
+  .oi span:last-child{font-size:11.5px;line-height:1.6;word-break:keep-all;}
+  .senti-bar-wrap{padding:10px 14px 10px;}
+
+  /* ── 타임라인 ── */
+  .tl-bar{overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;}
+  .timeline-wrap{padding-left:20px;}
+  .tl-dot{left:-18px;width:12px;height:12px;}
+  .tl-card{padding:13px 14px;}
+  .tl-header{flex-wrap:wrap;gap:6px;}
+  .tl-event{font-size:12px;width:100%;word-break:keep-all;}
+  .tl-body{font-size:12px;word-break:keep-all;}
+  .tl-chips{flex-wrap:wrap;gap:4px;}
+  .tl-chip{font-size:10px;padding:2px 8px;}
+  .tl-quotes{padding:8px 12px;margin:8px -14px -13px;}
+  .tl-qi{font-size:11px;word-break:keep-all;}
+
+  /* ── finding 카드 ── */
+  .finding-card{padding:14px;}
+  .finding-card h4{font-size:13px;line-height:1.5;word-break:keep-all;}
+  .finding-card p{font-size:12px;line-height:1.7;word-break:keep-all;}
+  .finding-icon{font-size:18px;}
+
+  /* ── 푸터 ── */
+  .page-footer{font-size:10px;flex-direction:column;gap:4px;padding-top:14px;padding-bottom:20px;}
+
+  /* ── 인라인 grid 전체 → 1열 ── */
+  [style*="grid-template-columns:1fr 1fr 1fr"],
+  [style*="grid-template-columns:repeat(3"],
+  [style*="grid-template-columns:repeat(4"],
+  [style*="grid-template-columns:repeat(5"],
+  [style*="grid-template-columns:repeat(6"],
+  [style*="grid-template-columns:1fr 1fr"],
+  [style*="grid-template-columns:90px 1fr"]{
+    grid-template-columns:1fr !important;
+  }
+
+  /* ── 차트·min-width 요소 스크롤 ── */
+  [style*="min-width"]{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+
+  /* ── MBC 영상 카드 ── */
+  [style*="1a1a2e"]{padding:12px 14px !important;}
+  [style*="1a1a2e"] div[style*="font-size:12.5px"]{font-size:12px !important;word-break:keep-all;}
+
+  /* ── 보정 비교표 ── */
+  [style*="fef9c3"]{font-size:11.5px !important;line-height:1.6;}
+
+  /* ── 보정 비교 그리드 → 스크롤 ── */
+  [style*="grid-template-columns:1fr 1fr 1fr"][style*="border:1px solid"]{
+    display:block !important;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- 헤더 -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">팀스미스의 <em>6.3 지방선거 온라인 리포트</em></div>
+    <div class="header-meta">
+      <strong>2026년 5월 14일 (목)</strong><br>
+      이슈 분석 · 2026.05.13~14 · teamsmith0603@gmail.com
+    </div>
+  </div>
+</header>
+
+<!-- 히어로 -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Daily Report · 0514</div>
+    <h1>정원오 폭행 사건 재점화<br>— 국힘 속기록·피해자 녹취 공개 후 온라인 여론</h1>
+    <div class="hero-sub">
+      <span class="hero-tag">정원오 폭행 전과</span>
+      <span class="hero-tag">김재섭·주진우 기자회견</span>
+      <span class="hero-tag">5·18 해명 vs 외박요구설</span>
+      <span class="hero-tag">서울시장 D-20</span>
+    </div>
+  </div>
+</section>
+
+<!-- 타임라인 바 -->
+<nav class="tl-bar">
+  <div class="tl-bar-inner">
+    <span class="tl-item"><span class="tl-date">5/11</span> 정원오 폭행 판결문 공개</span>
+    <span class="tl-sep">▶</span>
+    <span class="tl-item"><span class="tl-date">5/13</span> 김재섭 "여종업원 외박요구·주폭" 기자회견</span>
+    <span class="tl-sep">▶</span>
+    <span class="tl-item"><span class="tl-date">5/13</span> 정원오 "일방적 주장, 판결문이 진실" 반박</span>
+    <span class="tl-sep">▶</span>
+    <span class="tl-item"><span class="tl-date">5/14</span> 주진우 피해자 녹취 공개 "5·18 언쟁 없었다"</span>
+    <span class="tl-sep">▶</span>
+    <span class="tl-item"><span class="tl-date">5/14</span> 정원오 "허위 조작, 법의 심판 받을 것"</span>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- 01 정보량 -->
+  <div class="section-head mb-24">
+    <span class="section-num">01</span>
+    <h2>정보량 추이 — 이슈 관심도 분석</h2>
+    <span class="note">검색어: 정원오 · 5/1~5/14</span>
+  </div>
+
+  <div class="stats-row mb-24">
+    <div class="stat-card">
+      <div class="stat-label">5/13 피크</div>
+      <div class="stat-value c-red">4,852</div>
+      <div class="stat-sub">김재섭 기자회견 당일 최고</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">5/14 (오늘)</div>
+      <div class="stat-value c-purple">3,890</div>
+      <div class="stat-sub">주진우 녹취 공개 · 2위</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">5/1~10 일평균</div>
+      <div class="stat-value c-amber">1,756</div>
+      <div class="stat-sub">이슈 재점화 이전 기저</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">증폭 배율</div>
+      <div class="stat-value c-indigo">2.8×</div>
+      <div class="stat-sub">기저 대비 5/13 피크</div>
+    </div>
+  </div>
+
+  <div class="trend-card mb-32">
+    <div style="font-size:13px;font-weight:700;margin-bottom:16px;color:var(--text-sub)">📊 일별 정보량 (5/1~5/14)</div>
+    <div style="overflow-x:auto">
+      <div class="chart-cols" style="grid-template-columns:repeat(14,1fr);min-width:700px">
+        <div class="chart-col"><div class="bar-wrap"><div class="bar low" style="height:29px">1,099</div></div><div class="bar-date">5/1<br><small>기저</small></div></div>
+        <div class="chart-col"><div class="bar-wrap"><div class="bar low" style="height:34px">1,307</div></div><div class="bar-date">5/2<br><small>기저</small></div></div>
+        <div class="chart-col"><div class="bar-wrap"><div class="bar" style="height:42px">1,634</div></div><div class="bar-date">5/3<br><small>기저</small></div></div>
+        <div class="chart-col"><div class="bar-wrap"><div class="bar" style="height:62px">2,379</div></div><div class="bar-date">5/4<br><small>경선후</small></div></div>
+        <div class="chart-col"><div class="bar-wrap"><div class="bar" style="height:38px">1,457</div></div><div class="bar-date">5/5<br><small>기저</small></div></div>
+        <div class="chart-col"><div class="bar-wrap"><div class="bar" style="height:52px">2,010</div></div><div class="bar-date">5/6</div></div>
+        <div class="chart-col"><div class="bar-wrap"><div class="bar" style="height:52px">1,994</div></div><div class="bar-date">5/7</div></div>
+        <div class="chart-col"><div class="bar-wrap"><div class="bar" style="height:56px">2,162</div></div><div class="bar-date">5/8</div></div>
+        <div class="chart-col"><div class="bar-wrap"><div class="bar low" style="height:34px">1,299</div></div><div class="bar-date">5/9</div></div>
+        <div class="chart-col"><div class="bar-wrap"><div class="bar" style="height:37px">1,435</div></div><div class="bar-date">5/10</div></div>
+        <div class="chart-col"><div class="bar-wrap"><div class="bar peak2" style="height:93px">3,557</div></div><div class="bar-date">5/11<br><small style="color:#f97316;font-weight:700">판결문↑</small></div></div>
+        <div class="chart-col"><div class="bar-wrap"><div class="bar" style="height:70px">2,683</div></div><div class="bar-date">5/12</div></div>
+        <div class="chart-col"><div class="bar-wrap"><div class="bar peak" style="height:160px">4,852</div></div><div class="bar-date">5/13<br><small style="color:#f87171;font-weight:700">최고↑</small></div></div>
+        <div class="chart-col"><div class="bar-wrap"><div class="bar peak2" style="height:128px">3,890</div></div><div class="bar-date">5/14<br><small style="color:#f97316;font-weight:700">녹취↑</small></div></div>
+      </div>
+    </div>
+    <div class="trend-note">📊 <strong>분석:</strong> 5/1~10 일평균 1,756건에서 5/11 판결문 공개로 3,557건 급등 후 소폭 하락했다가, 5/13 김재섭 의원 "여종업원 외박요구·주폭" 기자회견으로 <strong>4,852건 최고점</strong>. 5/14 주진우 의원 피해자 녹취 공개로 3,890건 2위 유지. <strong>이틀 연속 피크</strong> 패턴으로 선거 D-20에 이슈가 집중되는 구조.</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 02 네이버 댓글 분석 -->
+  <div class="section-head mb-24">
+    <span class="section-num">02</span>
+    <h2>네이버 뉴스 댓글 종합 반응 분석</h2>
+    <span class="note">9개 언론사 · 유효 1,427건 · IDW 언론사 동등 가중 보정</span>
+  </div>
+
+  <!-- 보정 안내 -->
+  <div style="background:#fef9c3;border:1px solid #fde68a;border-radius:10px;padding:11px 16px;margin-bottom:16px;font-size:12px;color:#78350f;line-height:1.65">
+    ⚖️ <strong>2단계 성향별 보정 적용:</strong><br>
+    <strong>① 언론사 성향 분류:</strong> 보수(동아일보·TV조선·데일리안·주간조선 658건·46%) / 중도(KBS·뉴시스·더팩트 665건·47%) / 중도진보(MBC·JTBC 104건·7%) — 보수 언론사가 중도진보의 6배 이상 집중.<br>
+    <strong>② 보정 방법:</strong> 각 성향 내 언론사 동등 가중(IDW) → 3개 성향 동등 가중(1/3씩) 통합. 공감/비공감 가중치 반영. 2찍·내란당·국힘·내란견 = 국힘·김재섭·주진우 비판 / 이재명·찢·1찍 = 정원오 비판으로 해석.
+  </div>
+
+  <!-- 스탯 -->
+  <div class="stats-row mb-24">
+    <div class="stat-card">
+      <div class="stat-label">총 유효 댓글</div>
+      <div class="stat-value c-purple">1,427건</div>
+      <div class="stat-sub">클린봇 178건 제외</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">최고 공감 댓글</div>
+      <div class="stat-value c-red">공감 32</div>
+      <div class="stat-sub">"518 좀 그만 팔아라" (TV조선)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">정원오 비판</div>
+      <div class="stat-value c-red">약 54%</div>
+      <div class="stat-sub">성향별 동등 가중 보정 후</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">국힘·제기세력 비판</div>
+      <div class="stat-value c-blue">약 31%</div>
+      <div class="stat-sub">성향별 동등 가중 보정 후</div>
+    </div>
+  </div>
+
+  <!-- 카테고리 -->
+  <!-- 보정 방법 비교 -->
+  <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:16px;box-shadow:var(--shadow)">
+    <div style="font-size:12px;font-weight:800;color:var(--text-sub);margin-bottom:12px">📊 보정 방법별 비율 비교 — 정원오 비판 vs 국힘 제기세력 비판</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;font-size:12px;border:1px solid var(--border);border-radius:8px;overflow:hidden">
+      <div style="background:var(--gray-light);padding:8px 12px;font-weight:700;border-bottom:1px solid var(--border)">방법</div>
+      <div style="background:var(--gray-light);padding:8px 12px;font-weight:700;border-bottom:1px solid var(--border);text-align:center;color:var(--red)">정원오 비판</div>
+      <div style="background:var(--gray-light);padding:8px 12px;font-weight:700;border-bottom:1px solid var(--border);text-align:center;color:var(--blue)">국힘 비판</div>
+      <div style="padding:8px 12px;border-bottom:1px solid var(--border);color:var(--text-muted)">① 단순 공감수 합산</div>
+      <div style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;font-weight:700;color:var(--red)">66%</div>
+      <div style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;font-weight:700;color:var(--blue)">20%</div>
+      <div style="padding:8px 12px;border-bottom:1px solid var(--border);color:var(--text-muted)">② IDW (언론사 동등 가중)</div>
+      <div style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;font-weight:700;color:var(--red)">58%</div>
+      <div style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;font-weight:700;color:var(--blue)">26%</div>
+      <div style="padding:8px 12px;background:#fffbeb;color:var(--amber);font-weight:700">③ 성향별 동등 가중 <span style="font-size:10px;background:var(--amber-light);padding:1px 6px;border-radius:10px;margin-left:4px">적용값</span></div>
+      <div style="padding:8px 12px;background:#fffbeb;text-align:center;font-weight:900;color:var(--red);font-size:14px">54%</div>
+      <div style="padding:8px 12px;background:#fffbeb;text-align:center;font-weight:900;color:var(--blue);font-size:14px">31%</div>
+    </div>
+    <div style="font-size:11px;color:var(--text-muted);margin-top:8px;line-height:1.6">
+      보수 언론사 비중(46%)이 중도진보(7%)의 6배 이상으로 과표집. 단순합산 시 정원오 비판이 과도하게 상승. 성향별 동등 가중으로 구독자층 편향을 보정하면 <strong>정원오 비판 54%, 국힘 비판 31%</strong>로 격차가 줄어든다.
+    </div>
+  </div>
+
+  <div style="font-size:13px;font-weight:700;color:var(--text-sub);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border)">
+    📌 주요 의견 카테고리 — 전체 댓글 분류 (공감수 가중치 + 성향별 동등 가중 보정)
+  </div>
+
+  <div class="opinion-grid mb-32">
+
+    <div class="opinion-card">
+      <div class="oc-head">
+        <span class="oc-icon">🔴</span>
+        <span class="oc-title" style="color:var(--red)">① 정원오 비판·도덕성 문제</span>
+        <span class="oc-pct c-red">약 54%</span>
+        <span style="font-size:10px;color:var(--text-muted);font-weight:600;white-space:nowrap;margin-left:4px">동아 · TV조선 · 뉴시스</span>
+      </div>
+      <div class="oc-body">
+        <p>단순합산(66%) 대비 성향 보정 후 54%로 하향 조정됐으나 여전히 1위. "518 좀 그만 팔아라", "술집가서 성매매하려다 거부당하니 경찰까지 때린 놈", "유흥주점 2차 거절당해 폭행한 게 속기록인데 518팔이로 둔갑" 등. 폭행 자체보다 <strong>5·18 민주화운동을 방패로 삼은 해명 방식</strong>에 대한 비판이 가장 격렬하게 표출됐다.</p>
+        <p>TV조선·동아·뉴시스 기사에 집중. 이재명·찢 키워드와 결합한 "민주당스럽다"류 비판도 다수.</p>
+      </div>
+      <div class="oc-quote">"518 좀 그만 팔아라.. 설마 2차 거절당해 사장·경찰·시민 때렸다면 그게 사람이 할 짓이냐" 공감 32 / "술집가서 성매매하려다 거부당하니 경찰까지 때린 놈이 서울시장 유력후보라는거야?" 공감 22 / "518팔이로 둔갑시킨거보면 진짜 추악" 공감 22</div>
+    </div>
+
+    <div class="opinion-card">
+      <div class="oc-head">
+        <span class="oc-icon">🔵</span>
+        <span class="oc-title" style="color:var(--blue)">② 국힘·제기세력 비판</span>
+        <span class="oc-pct c-blue">약 31%</span>
+        <span style="font-size:10px;color:var(--text-muted);font-weight:600;white-space:nowrap;margin-left:4px">더팩트 · KBS · MBC</span>
+      </div>
+      <div class="oc-body">
+        <p>"내란당 악질적이넹, 네거티브 심하구만", "30년도 넘은 일을 끄집어 내가지고 피해자 녹취록 공개가 신뢰가 있냐", "선거용 공작" 등. 국힘·김재섭·주진우의 의혹 제기 방식 자체를 문제 삼는 여론.</p>
+        <p>더팩트·MBC 기사에 집중. 비공감도 높아(공감17/비공감17) 팽팽한 충돌 구도.</p>
+      </div>
+      <div class="oc-quote">"내란당 악질적이넹. 일단 지르고 본다. 네거티브 심하구만" 공감 15 / "30년도 넘은 일을 끄집어내가지고 피해자 녹취록 공개" 공감 17(비공감 17 동수)</div>
+    </div>
+
+    <div class="opinion-card">
+      <div class="oc-head">
+        <span class="oc-icon">🔍</span>
+        <span class="oc-title" style="color:var(--amber)">③ 사실확인 요구·중립</span>
+        <span class="oc-pct c-amber">약 6%</span>
+        <span style="font-size:10px;color:var(--text-muted);font-weight:600;white-space:nowrap;margin-left:4px">JTBC · KBS</span>
+      </div>
+      <div class="oc-body">
+        <p>"일단 술쳐먹고 사람도 패고 경찰도 팬건 사실이네", "수사기록을 까보자", "충분히 민주당스러움 ㅋㅋ 아니라고만 하지말고 사실을 밝혀야" 등. 진영 불문하고 <strong>사실 자체의 확인</strong>을 요구하는 중립적 여론.</p>
+      </div>
+      <div class="oc-quote">"일단 술쳐먹고 사람도 패고 경찰도 팬건 사실이네?" 공감 17 / "수사기록을 까보면 될 일 아닌가. 아니라고만 하지 말고" 공감 16 / "충분히 민주당스러움ㅋㅋ 기록을 까보자" 공감 16</div>
+    </div>
+
+    <div class="opinion-card">
+      <div class="oc-head">
+        <span class="oc-icon">🗳️</span>
+        <span class="oc-title" style="color:var(--indigo)">④ 선거영향·전략론</span>
+        <span class="oc-pct c-indigo">약 8%</span>
+        <span style="font-size:10px;color:var(--text-muted);font-weight:600;white-space:nowrap;margin-left:4px">JTBC · KBS</span>
+      </div>
+      <div class="oc-body">
+        <p>"서울시민들 어떻게 생각하십니까", "미스트롯도 학폭 의혹 제기되면 중도 사퇴한다, 정치가 경연보다 못한가", "연예인이었으면 벌써 사퇴" 등. 당선 가능성·사퇴 여부에 초점을 맞춘 선거 전략 논의.</p>
+      </div>
+      <div class="oc-quote">"미스·미스터 트롯 우승후보도 학폭의혹 제기되면 중도 사퇴한다. 정치가 경연보다 못한가" 공감 17 / "연예인이었으면 벌써 사죄하고 은퇴했을 일" 유튜브 추천 22</div>
+    </div>
+
+    <div class="opinion-card">
+      <div class="oc-head">
+        <span class="oc-icon">🛡️</span>
+        <span class="oc-title" style="color:var(--green)">⑤ 정원오 지지·옹호</span>
+        <span class="oc-pct c-green">약 1%</span>
+        <span style="font-size:10px;color:var(--text-muted);font-weight:600;white-space:nowrap;margin-left:4px">더팩트 · MBC</span>
+      </div>
+      <div class="oc-body">
+        <p>"판결문이 증거인데 구의원 속기록이 더 신뢰냐", "광화문 200억·한강버스 1500억 태운 오세훈보다 낫다", "30년 전 동네 다툼 때문에" 등. 정원오를 옹호하거나 상대 후보(오세훈)와 비교하는 여론은 극소수.</p>
+      </div>
+      <div class="oc-quote">"30년전 동네 다툼 때문에 광화문 200억, 한강버스 1500억 태운 놈 찍을 수 없다" 보배드림 추천 6 / "판결문이 가장 신뢰할 수 있는 것" 정원오 본인 입장</div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- 02-1 뉴스 프레이밍 -->
+  <div class="section-head mb-24">
+    <span class="section-num">02-1</span>
+    <h2>뉴스 프레이밍 분석 — 언론사별 보도 논조</h2>
+    <span class="note">5/13~14 기사 직접 서칭 기반</span>
+  </div>
+
+  <!-- 언론사 보도 수 -->
+  <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin-bottom:20px;box-shadow:var(--shadow)">
+    <div style="font-size:13px;font-weight:700;color:var(--text-sub);margin-bottom:14px">📊 주요 보도 제목 및 프레이밍 (5/13~14)</div>
+    <div style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;">
+      <div style="display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:start;padding-bottom:10px;border-bottom:1px solid var(--border)">
+        <span style="font-weight:800;color:#b91c1c;font-size:11px;padding:2px 8px;background:#fee2e2;border-radius:20px;text-align:center">국힘 공세<br>수용 프레임</span>
+        <div style="color:var(--text-sub);line-height:1.75">
+          <div><strong>아시아투데이:</strong> "김재섭 '정원오, 여종업원 외박 거절에 폭행'…鄭 '일방적 주장'"</div>
+          <div><strong>아주경제·이투데이:</strong> "김재섭 '정원오 폭행 전과, 주폭 사건'…정원오 측 '사실 왜곡'"</div>
+          <div><strong>파이낸셜뉴스:</strong> "김재섭 '여종업원 외박 거절에 시민·경찰 폭행'…정 '사실 아냐'(종합)"</div>
+          <div><strong>한국경제·문화일보:</strong> "주진우, 정원오 폭행 피해자 녹취 공개…'5·18 논쟁 없었다'"</div>
+          <div><strong>동아일보·TV조선:</strong> 폭행 사실 부각, 5·18 해명 신뢰성 의문 제기 논조</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:start;padding-bottom:10px;border-bottom:1px solid var(--border)">
+        <span style="font-weight:800;color:#1d4ed8;font-size:11px;padding:2px 8px;background:#eff6ff;border-radius:20px;text-align:center">팩트체크·<br>정원오 반박</span>
+        <div style="color:var(--text-sub);line-height:1.75">
+          <div><strong>오마이뉴스:</strong> "정원오 폭행 전과 해명 거짓말? 언론 보도와 판결문 '정파 달라 다툼'" — 판결문·당시 언론 기사로 김재섭 주장 반박</div>
+          <div><strong>파이낸셜뉴스·뉴스핌:</strong> "정원오, 野 '주폭 의혹 제기'에 '허위 조작…구의원 주장이 법원 판결문보다 효력 있나'"</div>
+          <div><strong>MBC·경향신문:</strong> 정원오 측 반박 입장 중심 보도, '흑색선전' 프레임</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:start">
+        <span style="font-weight:800;color:#15803d;font-size:11px;padding:2px 8px;background:#f0fdf4;border-radius:20px;text-align:center">사실·중립<br>전달</span>
+        <div style="color:var(--text-sub);line-height:1.75">
+          <div><strong>연합뉴스·KBS·뉴스토마토:</strong> "주진우, 정원오 폭행 피해자 녹취 공개…'5·18 관련 언쟁 없었다'" — 양측 입장 병기, 속기록·판결문 내용 중립 전달</div>
+          <div><strong>한국NGO신문·디지털타임스:</strong> 국힘 주장 사실과 배치 여부 병기, 독자 판단 유도</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="framing-grid mb-32">
+    <div class="framing-card">
+      <div class="fc-head" style="background:#fef2f2">
+        <span class="fc-badge" style="background:#fee2e2;color:#991b1b">① 주폭·도덕성 공세 프레임</span>
+        <span class="fc-media">동아·TV조선·한경·문화</span>
+      </div>
+      <div class="fc-body">"주폭 사건", "지저분한 전과", "5·18 팔이 해명" 등 폭행 자체와 해명의 신뢰성 문제를 동시에 부각. 국힘 의원 발언 중심 서술. 제목에 "주폭"·"여종업원"·"외박" 등 자극적 키워드 사용.</div>
+      <div class="fc-examples">예) "김재섭 '정원오, 카페 주인에게 종업원과 외박 요구'" / "주진우, 피해자 '5·18 언쟁 없었다' 녹취 공개"</div>
+    </div>
+    <div class="framing-card">
+      <div class="fc-head" style="background:#eff6ff">
+        <span class="fc-badge" style="background:#dbeafe;color:#1e40af">② 정원오 반박·흑색선전 프레임</span>
+        <span class="fc-media">MBC·오마이·경향</span>
+      </div>
+      <div class="fc-body">정원오 측 "판결문·당시 언론 기사가 사실"이라는 반박 입장 중심. 오마이뉴스는 1995년 당시 경찰 조사 언론 보도("정치관계 이야기 다툼")를 직접 제시해 김재섭 주장 반박. '흑색선전' 키워드 전면 배치.</div>
+      <div class="fc-examples">예) "정원오 폭행 해명 거짓말? 판결문엔 '정파 갈등 다툼'" / "'사실 아닌 흑색선전' 정원오 측 즉각 반박"</div>
+    </div>
+    <div class="framing-card">
+      <div class="fc-head" style="background:#f0fdf4">
+        <span class="fc-badge" style="background:#dcfce7;color:#166534">③ 사실 전달·공방 중립 프레임</span>
+        <span class="fc-media">연합·KBS·뉴스토마토</span>
+      </div>
+      <div class="fc-body">양측 주장을 병기하며 중립 전달. "vs 鄭 '일방적 주장'"·"vs 정원오 측 '사실 왜곡'" 등 대립 구도 제목. 판결문·속기록 내용을 직접 인용해 독자 판단 유도. 속보·종합 형식 반복 보도.</div>
+      <div class="fc-examples">예) "김재섭 '여종업원 외박 거절에 경찰 폭행' vs 鄭 '일방적 주장'(종합)"</div>
+    </div>
+    <div class="framing-card">
+      <div class="fc-head" style="background:var(--amber-light)">
+        <span class="fc-badge" style="background:#fde68a;color:#92400e">④ 선거 영향·전략론 프레임</span>
+        <span class="fc-media">JTBC·뉴스핌·한겨레</span>
+      </div>
+      <div class="fc-body">"지방선거 D-20 판세 영향"·"정원오 사퇴 촉구"·"민주당 공천 실책" 등 선거 구도에 미치는 파장 초점. 실제 여론조사 수치 언급이나 선거 전략 전문가 의견 포함. 지방선거를 키워드로 한 관련 기사 다수.</div>
+      <div class="fc-examples">예) "[6·3 지선] 정원오, '외박 거절 후 폭행' 의혹에 '판결문이 가장 신뢰성'" / "주진우 '정원오 사퇴하라'"</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 02-B 시계열 -->
+  <div class="section-head mb-24">
+    <span class="section-num">02-B</span>
+    <h2>여론 흐름 시계열 분석 — 이슈 전개 타임라인</h2>
+  </div>
+
+  <div class="timeline-wrap mb-32">
+
+    <div class="tl-entry">
+      <div class="tl-dot" style="background:#94a3b8"></div>
+      <div class="tl-card">
+        <div class="tl-header">
+          <span class="tl-date-badge" style="background:#f1f5f9;color:#64748b">5월 11일 · 판결문 공개</span>
+          <span class="tl-event">정원오 폭행 판결문 언론 공개 → 초기 반응</span>
+        </div>
+        <div class="tl-body">판결문이 공개되며 정보량 3,557건으로 1차 급등. 당시 정원오 측은 "5·18 민주화운동 인식 차이로 인한 다툼"이라는 기존 해명을 반복. 온라인에서는 판결문 내용("민간인 2명·경찰관 2명 폭행, 벌금 300만원") 공유가 집중적으로 이루어짐.</div>
+        <div class="tl-chips">
+          <span class="tl-chip chip-neg">판결문 내용 확산</span>
+          <span class="tl-chip chip-neu">정원오 5·18 해명 반복</span>
+          <span class="tl-chip chip-blue">정보량 3,557건</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-entry">
+      <div class="tl-dot" style="background:#dc2626"></div>
+      <div class="tl-card" style="border:1.5px solid #fca5a5">
+        <div class="tl-header">
+          <span class="tl-date-badge" style="background:#fef2f2;color:#dc2626">5월 13일 · 김재섭 기자회견</span>
+          <span class="tl-event">김재섭 "여종업원 외박요구·주폭" 주장 — 이슈 재점화 최고조</span>
+        </div>
+        <div class="tl-body">김재섭 의원이 1995년 양천구의회 속기록을 근거로 "5·18 해명이 거짓말, 실제는 여종업원 외박 요구 거절로 인한 주폭 사건"이라고 기자회견. 정원오 측은 즉각 "판결문·당시 언론 기사가 증거, 일방적 흑색선전"으로 반박. 허위사실공표 혐의 고발 맞대응. 정보량 <strong>4,852건 최고점</strong>.</div>
+        <div class="tl-chips">
+          <span class="tl-chip chip-neg">김재섭 속기록 공개</span>
+          <span class="tl-chip chip-neg">정원오 5·18 해명 신뢰성 붕괴</span>
+          <span class="tl-chip chip-pos">정원오 측 판결문 반박</span>
+          <span class="tl-chip chip-blue">정보량 4,852건 최고</span>
+        </div>
+        <div class="tl-quotes">
+          <div class="tl-qi"><span class="st-neg">정원오비판</span>"518 좀 그만 팔아라.. 설마 2차 거절당해 사장·경찰·시민 때렸다면 그게 사람이 할 짓이냐" 공감 32</div>
+          <div class="tl-qi"><span class="st-neg">정원오비판</span>"술집가서 성매매하려다 거부당하니 시민이랑 경찰까지 때린 놈이 서울시장 유력후보" 공감 22</div>
+          <div class="tl-qi"><span class="st-neg">정원오비판</span>"유흥주점에서 2차가자고 했다가 뺀찌먹어서 폭행한 게 속기록인데 518팔이로 둔갑" 공감 22</div>
+          <div class="tl-qi"><span class="st-pos">국힘비판</span>"내란당 악질적이넹. 일단 지르고 본다. 네거티브 심하구만" 공감 15</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-entry">
+      <div class="tl-dot" style="background:#7c3aed"></div>
+      <div class="tl-card" style="border:1.5px solid #ddd6fe">
+        <div class="tl-header">
+          <span class="tl-date-badge" style="background:#f5f3ff;color:#7c3aed">5월 14일 오전 · 주진우 피해자 녹취 공개</span>
+          <span class="tl-event">주진우 의원 "피해자가 5·18 언쟁 없었다고 했다" 육성 증언 공개</span>
+        </div>
+        <div class="tl-body">주진우 의원이 피해자가 지인에게 털어놓은 육성 녹취를 공개. "5·18 문제로 언쟁이 있었다는 것은 내 기억에 전혀 없다", "사과도 받지 못했다"는 내용. 국힘 성평등가족위원회도 "성매매 강요 의혹 진상조사"를 촉구. 정원오는 "허위이며 조작"이라고 반박. 민주당, 허위사실공표로 고발 진행.</div>
+        <div class="tl-chips">
+          <span class="tl-chip chip-neg">피해자 녹취 공개 — 5·18 해명 정면 충돌</span>
+          <span class="tl-chip chip-neg">국힘 성평등위 "성매매 의혹" 추가 제기</span>
+          <span class="tl-chip chip-pos">정원오 "허위 조작" 반박</span>
+          <span class="tl-chip chip-purple">민주당 선거법 위반 고발 맞대응</span>
+        </div>
+        <div class="tl-quotes">
+          <div class="tl-qi"><span class="st-neg">정원오비판</span>"저 당시 직책이 뭐였길래 경찰까지 우습게 본거지? 그런 사람이 서울시장 되면 얼마나 더 안하무인이 될까" 공감 21</div>
+          <div class="tl-qi"><span class="st-neg">정원오비판</span>"피해자까지 나와서 말하는데 다른건 모르겠는데 폭행에 공무집행방해까지 했는데 벌금으로 끝났다는게 이해가 안됨" 공감 16</div>
+          <div class="tl-qi"><span class="st-pos">국힘비판</span>"30년도 넘은 일을 끄집어내가지고 당시 피해자 녹취록을 공개하면 신뢰할 수 있냐?" 공감 17/비공감 17</div>
+          <div class="tl-qi"><span class="st-neu">사실확인</span>"일단 술쳐먹고 사람도 패고 경찰도 팬건 사실이네? 그게 제일 문제 아닌가" 공감 17</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- 03 커뮤니티 -->
+  <div class="section-head mb-24">
+    <span class="section-num">03</span>
+    <h2>커뮤니티 반응 분석</h2>
+    <span class="note">보배드림 · 82쿡 · 딴지 + 유튜브 댓글</span>
+  </div>
+
+  <div class="community-2col mb-24">
+
+    <!-- 보배드림 / 82쿡 -->
+    <div class="comm-card">
+      <div class="comm-head">
+        <span class="comm-badge badge-bobae" style="background:#fef3c7;color:#92400e">보배드림</span>
+        <span class="comm-title">피해자 녹취 게시물 · 정원오 비판 우세</span>
+        <span class="comm-meta">추천 5~6 · 댓글 12건</span>
+      </div>
+      <div class="senti-bar-wrap">
+        <div class="senti-label">긍부정 분포</div>
+        <div class="senti-track">
+          <div style="background:var(--red-mid);width:60%;height:100%"></div>
+          <div style="background:#94a3b8;width:25%;height:100%"></div>
+          <div style="background:var(--green-mid);width:15%;height:100%"></div>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px">정원오 비판 ~60% / 중립 ~25% / 정원오 옹호 ~15%</div>
+      </div>
+      <div class="oi"><span class="oi-tag oi-neu">중립</span><span>"정원오가 사과 왜 해야 하는데?" 추천 4 / "30년전 동네 다툼 때문에 광화문 200억 태운 놈 찍을 수 없다" 추천 6</span></div>
+      <div class="oi"><span class="oi-tag oi-neg">정원오비판</span><span>추천 5 댓글 다수. 폭행 사실 자체는 인정하면서 공직 후보 부적절성 지적. 경찰·시민 폭행이 핵심 문제라는 반응 우세.</span></div>
+      <div class="oi"><span class="oi-tag oi-neu">82쿡</span><span>조회 1,533 · 댓글 16건. "저딴놈은 아무리 민주당이라도 되면 안됨 차라리 오세훈이 나음" vs "그래도 정원오·오세훈은 더 문제" 팽팽한 충돌.</span></div>
+      <div class="oi"><span class="oi-tag oi-pos">전략론</span><span>"민주당 후보라 전략상 밀어주지만... 후보 결정 전에 민주당 지지자들 가슴에 못질" — 비판적 지지층의 딜레마 표출.</span></div>
+    </div>
+
+    <!-- 딴지 -->
+    <div class="comm-card">
+      <div class="comm-head">
+        <span class="comm-badge badge-dj">딴지일보</span>
+        <span class="comm-title">여론조사 게시물 중심 · 불안감 표출</span>
+        <span class="comm-meta">조회 1,762 · 댓글 8건</span>
+      </div>
+      <div class="senti-bar-wrap">
+        <div class="senti-label">긍부정 분포</div>
+        <div class="senti-track">
+          <div style="background:#94a3b8;width:50%;height:100%"></div>
+          <div style="background:var(--green-mid);width:30%;height:100%"></div>
+          <div style="background:var(--red-mid);width:20%;height:100%"></div>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px">불안·우려 ~50% / 정원오 지지 ~30% / 비판 ~20%</div>
+      </div>
+      <div class="oi"><span class="oi-tag oi-neu">불안감</span><span>"긴장해야죠" / "아휴 서울도 답없는 동네로 진행되는 듯" / "받들어 총 보고도 지지하는 무지랭이들" 등. 오세훈 당선 우려가 핵심.</span></div>
+      <div class="oi"><span class="oi-tag oi-pos">정원오 지지</span><span>"오세이돈은 국민 조롱밈화까지 됐는데" / "강남3구·용산 한강벨트 투표율에 달린듯" — 전략적 정원오 지지 유지.</span></div>
+      <div class="oi"><span class="oi-tag oi-neu">여론조사</span><span>KSOI 정원오 44.9% vs 오세훈 39.8% 공유. 아직 오차범위 내 리드이나 폭행 이슈 이전 조사라 신뢰도 논란.</span></div>
+    </div>
+
+  </div>
+
+  <!-- 82쿡 전체 카드 -->
+  <div class="comm-card mb-24" style="margin-bottom:20px">
+    <div class="comm-head">
+      <span class="comm-badge" style="background:#fce7f3;color:#9d174d">82쿡</span>
+      <span class="comm-title">게시물 7건 · 댓글 228건 · 여성 중심 커뮤니티 — 가장 뜨거운 반응</span>
+      <span class="comm-meta">최고 조회 5,542 · 감정적 비판 + 전략적 딜레마 공존</span>
+    </div>
+    <div class="senti-bar-wrap">
+      <div class="senti-label">긍부정 분포 (분류 가능 댓글 기준)</div>
+      <div class="senti-track">
+        <div style="background:var(--red-mid);width:57%;height:100%"></div>
+        <div style="background:#94a3b8;width:14%;height:100%"></div>
+        <div style="background:#818cf8;width:22%;height:100%"></div>
+        <div style="background:var(--green-mid);width:7%;height:100%"></div>
+      </div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:4px">정원오 비판 57% / 중립·딜레마 14% / 국힘 비판·대안 없음 22% / 조건부 지지 7%</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0">
+      <div>
+        <div class="oi"><span class="oi-tag oi-neg">비판 1위</span><span><strong>묵묵부답 게시물</strong> 조회 1,768. "술취해서 2차 나가자고 하고 거절당하니 난동, 말리러 온 경찰·시민까지 폭행. 민주당이 사람으로 태어나면 딱 정원오일 듯"</span></div>
+        <div class="oi"><span class="oi-tag oi-neg">강한 비판</span><span>"카페 여종업원한테 외박 요구하다 까이자 폭행에 자해까지. 그래놓고 518 운운하며 거짓말" / "치마만 두르면 헬렐레하는 인간"</span></div>
+        <div class="oi"><span class="oi-tag oi-neg">칸쿤 연결</span><span>"칸쿤정 2차원오 외박강요원오" — 칸쿤 의혹과 이번 폭행 사건을 여성관 문제로 연결하는 반응. 82쿡 특유의 여성 시각 두드러짐.</span></div>
+      </div>
+      <div>
+        <div class="oi"><span class="oi-tag oi-neu">딜레마</span><span><strong>MBC도 까는듯</strong> 조회 4,018 (최고). "정원오는 서울시장 깜이 안되네요. 박주민이 나았어요" — 후보 교체론이 82쿡에서 가장 활발하게 논의됨.</span></div>
+        <div class="oi"><span class="oi-tag oi-neu">딜레마</span><span><strong>감자 줄기처럼</strong> 조회 5,542 (전체 최고). "오세훈 싫은데 저딴 걸 뽑냐 골치야" / "찍지 말아야겠네 절대" — 오세훈도 정원오도 싫다는 투표 포기 반응 다수.</span></div>
+        <div class="oi"><span class="oi-tag oi-cho">조건부 지지</span><span>"전 정원오가 연쇄살인범만 아니면 정원오 찍어요. 오세훈만 아니라면 누구라도 찍어요" — 역비판 받으며 논쟁. "정신 나간 서울시민"으로 반박 세례.</span></div>
+      </div>
+      <div>
+        <div class="oi"><span class="oi-tag" style="background:#ede9fe;color:#5b21b6">반박 게시물</span><span><strong>"판결 충격적이라는 헛소리"</strong> 조회 1,421. 82쿡 내 소수의 정원오 옹호·국힘 비판 게시물도 존재. 댓글에서 "30년 전 일로 선거판 뒤엎을 생각 꿈꾸지 말라" 반박.</span></div>
+        <div class="oi"><span class="oi-tag" style="background:#fce7f3;color:#9d174d">82쿡 특성</span><span>여성 커뮤니티 특성상 <strong>여성관·칸쿤 연결</strong> 프레임이 가장 강하게 작동. 동아일보·TV조선 댓글보다 훨씬 감정적이고 구체적인 비판. 후보 교체론·박주민 언급 커뮤니티 중 최다.</span></div>
+        <div class="oi"><span class="oi-tag oi-neg">재산세 반응</span><span>재산세 감면 공약 조회 2,675. "무주택자 억울하겠다" / "찍지 말아야겠네" — 폭행 이슈와 공약 논란이 겹쳐 신뢰 추락 복합 반응.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 유튜브 댓글 섹션 (신규) -->
+  <div class="section-head mb-24" style="margin-top:8px">
+    <span class="section-num">03-B</span>
+    <h2>유튜브 댓글 반응 분석</h2>
+    <span class="note">MBC·뉴스 채널 유튜브 · 2개 영상 · 추천 기준 상위</span>
+  </div>
+
+  <!-- MBC 영상 임베드 + 핵심 장면 묘사 -->
+  <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:20px">
+    <div style="background:#1a1a2e;padding:14px 18px;display:flex;align-items:center;gap:12px">
+      <div style="width:36px;height:36px;background:#dc2626;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <span style="color:#fff;font-size:16px;font-weight:900">▶</span>
+      </div>
+      <div>
+        <div style="font-size:12.5px;font-weight:800;color:#fff;line-height:1.4">[뉴스 '꾹'] 귓속말 듣더니 입다문 정원오.. "직접 답하셔야!" 우르르</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:2px">MBC뉴스 · 2026.05.13 · <a href="https://www.youtube.com/watch?v=jPwj8BO3QEk" target="_blank" style="color:#f59e0b;text-decoration:none;font-weight:700">▶ 유튜브에서 보기 →</a></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0">
+      <div style="padding:16px 18px;border-right:1px solid var(--border)">
+        <div style="font-size:12px;font-weight:800;color:var(--text-sub);margin-bottom:10px">📹 영상 핵심 장면 — 시청자가 받은 느낌</div>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--text-sub);line-height:1.7">
+          <div>🎙️ <strong>귓속말 장면:</strong> 기자 질문을 받은 정원오가 보좌진의 귓속말을 듣는 순간 완전히 입을 다묾. 기자들이 "직접 답하셔야 합니다!"를 외치며 우르르 따라가는 장면이 영상 핵심.</div>
+          <div>🚶 <strong>묵묵부답 퇴장:</strong> 폭행 사건에 대한 기자 질문에 한 마디도 없이 이동. 82쿡에서 "MBC도 정원오 까는듯 — 간단한 질문도 답 못하고" 게시물 조회 4,018을 기록하며 커뮤니티 확산의 핵심 소재.</div>
+          <div>😶 <strong>표정·태도:</strong> 유튜브 댓글 "쟤 표정이 사퇴할까 하는 표정" 추천 187, "이런 간단한 질문도 어버버하면..." 추천 183 — 언어 이전의 <strong>비언어 반응</strong>이 여론 악화의 핵심 동인.</div>
+        </div>
+      </div>
+      <div style="padding:16px 18px">
+        <div style="font-size:12px;font-weight:800;color:var(--text-sub);margin-bottom:10px">💬 이 영상에 달린 고추천 댓글</div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <div style="background:var(--red-light);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--text-sub);line-height:1.6">
+            <span style="font-size:10px;font-weight:700;color:var(--red);background:#fca5a5;padding:1px 6px;border-radius:8px;margin-right:6px">추천 515</span>
+            "MBC에서 이 정도면 ㅎㅎㅎ" — MBC가 올린 게 상징적
+          </div>
+          <div style="background:var(--red-light);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--text-sub);line-height:1.6">
+            <span style="font-size:10px;font-weight:700;color:var(--red);background:#fca5a5;padding:1px 6px;border-radius:8px;margin-right:6px">추천 319</span>
+            "구청장 선거땐 검증 없었는데 서울시장 나오니 바로 털리네 ㅋㅋ"
+          </div>
+          <div style="background:var(--red-light);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--text-sub);line-height:1.6">
+            <span style="font-size:10px;font-weight:700;color:var(--red);background:#fca5a5;padding:1px 6px;border-radius:8px;margin-right:6px">추천 301</span>
+            "대답 잘못하는 순간 허위사실로 당선무효형 ㅋㅋㅋ"
+          </div>
+          <div style="background:var(--red-light);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--text-sub);line-height:1.6">
+            <span style="font-size:10px;font-weight:700;color:var(--red);background:#fca5a5;padding:1px 6px;border-radius:8px;margin-right:6px">추천 187</span>
+            "쟤 표정이 사퇴할까 하는 표정.. ㅋㅋ"
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="background:#1a1a2e;padding:11px 18px;font-size:11.5px;color:rgba(255,255,255,.6);line-height:1.65">
+      ⚡ <strong style="color:#f59e0b">핵심:</strong> 이 영상은 정원오의 발언 내용이 아닌 <strong style="color:#fff">묵묵부답·귓속말·퇴장이라는 태도 자체</strong>가 부정적 인상을 만들어낸 사례. 82쿡 커뮤니티에서 "정원오는 서울시장 깜이 안 된다"는 반응의 핵심 근거 영상이 됐으며, MBC 채널임에도 유튜브에서 정원오 비판 댓글 88%가 달린 역설적 상황의 출발점.
+    </div>
+  </div>
+
+  <div style="background:#fef9c3;border:1px solid #fde68a;border-radius:10px;padding:11px 16px;margin-bottom:16px;font-size:12px;color:#78350f;line-height:1.65">
+    📌 <strong>유튜브 특성:</strong> MBC 등 뉴스 채널 유튜브 영상 댓글. 추천수 기준 상위 댓글 분석. 네이버보다 훨씬 강한 정원오 비판 일변도. 진보 성향 유튜브 시청자도 비판 가세한 것이 특징.
+  </div>
+
+  <div class="community-2col mb-24">
+
+    <div class="comm-card">
+      <div class="comm-head">
+        <span class="comm-badge badge-yt">유튜브</span>
+        <span class="comm-title">기자회견 질의 영상 · 비판 압도적</span>
+        <span class="comm-meta">추천 140건+ · 댓글 다수</span>
+      </div>
+      <div class="senti-bar-wrap">
+        <div class="senti-label">정서 분포</div>
+        <div class="senti-track">
+          <div style="background:var(--red-mid);width:90%;height:100%"></div>
+          <div style="background:#94a3b8;width:7%;height:100%"></div>
+          <div style="background:var(--green-mid);width:3%;height:100%"></div>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px">정원오 비판·실망 ~90% / 중립 ~7% / 옹호 ~3%</div>
+      </div>
+      <div class="oi"><span class="oi-tag oi-neg">비판 최다</span><span>"저걸 실드치는 게 수준이 너무 처참하다. 손절할 건 빨리 해야지" 추천 140 (최고)</span></div>
+      <div class="oi"><span class="oi-tag oi-neg">사퇴 요구</span><span>"진짜 저런 사람이 후보라는 게 말이 안된다... 양심 있다면 내려와라" 추천 105</span></div>
+      <div class="oi"><span class="oi-tag oi-neg">시기적 문제</span><span>"1995년이면 삼풍·성수대교 붕괴 직후 온 국민이 애도하는 시기인데 여종업원 외박 안해준다고 폭행? 후보 사퇴해라" 추천 103</span></div>
+      <div class="oi"><span class="oi-tag oi-neg">공직 자격</span><span>"서울시 9급 공무원도 면접에서 떨어질 사안 아닌가" 추천 85 / "연예인들도 과거 학폭으로 나락갔는데 이것도 봐줘야 되냐" 추천 93</span></div>
+      <div class="oi"><span class="oi-tag oi-neg">이념 초월</span><span>"진짜 구역질난다. 이념을 떠나서.." 추천 93 — 진보·보수 구분 없는 비판 표출</span></div>
+    </div>
+
+    <div class="comm-card">
+      <div class="comm-head">
+        <span class="comm-badge badge-yt">유튜브</span>
+        <span class="comm-title">묵묵부답 영상 · MBC 채널도 비판 댓글 도배</span>
+        <span class="comm-meta">추천 515건 · 댓글 다수</span>
+      </div>
+      <div class="senti-bar-wrap">
+        <div class="senti-label">정서 분포</div>
+        <div class="senti-track">
+          <div style="background:var(--red-mid);width:88%;height:100%"></div>
+          <div style="background:#94a3b8;width:8%;height:100%"></div>
+          <div style="background:var(--green-mid);width:4%;height:100%"></div>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px">정원오 비판·실망 ~88% / 중립 ~8% / 옹호 ~4%</div>
+      </div>
+      <div class="oi"><span class="oi-tag oi-neg">최다 추천</span><span>"MBC에서 이 정도면 ㅎㅎㅎ" 추천 515 — MBC가 이 영상을 올렸다는 사실 자체를 정원오 비판 증거로 해석</span></div>
+      <div class="oi"><span class="oi-tag oi-neg">구청장 한계론</span><span>"이 사람 구청장 선거때는 매스컴 탈 일 없어서 민주당 뱃지로 당선됐지만 서울시장 선거에 나와서 기자 앞에 서니까 바로 털리네 ㅋㅋ" 추천 319</span></div>
+      <div class="oi"><span class="oi-tag oi-neg">묵묵부답 비판</span><span>"대답 잘못하는 순간 허위사실로 당선무효형ㅋㅋㅋ" 추천 301 / "MBC도 기자회견 갔는데 아무것도 못얻어서 빡친 듯" 추천 263</span></div>
+      <div class="oi"><span class="oi-tag oi-neg">사퇴 요구</span><span>"원오야 사퇴해라 쪽팔리다" 추천 59 / "이건 커버치면 우리가 지는 거다. 이 사람은 잘라내야 한다" 추천 61</span></div>
+      <div class="oi"><span class="oi-tag oi-pos">MBC 비판</span><span>"MBC는 왜 여성단체 입 쳐닫고 있는지 설명 좀 해라" 추천 170 — 진보 미디어의 침묵에 대한 비판도 병존</span></div>
+    </div>
+
+  </div>
+
+  <!-- MBC 네이버 vs 유튜브 비교 -->
+  <div style="background:var(--white);border:1.5px solid #fca5a5;border-radius:14px;padding:20px 24px;margin-bottom:28px;box-shadow:var(--shadow)">
+    <div style="font-size:13px;font-weight:800;color:var(--red);margin-bottom:16px;display:flex;align-items:center;gap:8px">
+      📡 MBC 집중 분석 — 네이버 댓글 vs 유튜브 댓글 반응 격차
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px">
+      <div style="background:#eff6ff;border-radius:10px;padding:14px 16px;border:1px solid #bfdbfe">
+        <div style="font-size:11.5px;font-weight:800;color:var(--blue);margin-bottom:10px">🔵 MBC 네이버 댓글 (81건)</div>
+        <div style="display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--text-sub);line-height:1.65">
+          <div>국힘 비판 (내란당·2찍 등) <strong style="color:var(--blue)">~27%</strong></div>
+          <div>정원오 비판 <strong style="color:var(--red)">~18%</strong></div>
+          <div>중립·기타 <strong>~55%</strong></div>
+          <div style="margin-top:4px;padding-top:7px;border-top:1px solid #bfdbfe;font-size:11px;color:var(--text-muted)">최고 공감: 국힘·오세훈 비판 댓글 12~11<br>정원오 비판 댓글은 공감 6 수준<br>→ 진보 성향 독자층이 주로 유입</div>
+        </div>
+      </div>
+      <div style="background:#fef2f2;border-radius:10px;padding:14px 16px;border:1px solid #fca5a5">
+        <div style="font-size:11.5px;font-weight:800;color:var(--red);margin-bottom:10px">🔴 MBC 유튜브 댓글 (2개 영상)</div>
+        <div style="display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--text-sub);line-height:1.65">
+          <div>정원오 비판·사퇴 요구 <strong style="color:var(--red)">~88%</strong></div>
+          <div>구청장 한계·공천 실책 <strong style="color:var(--red)">~8%</strong></div>
+          <div>중립·옹호 <strong>~4%</strong></div>
+          <div style="margin-top:4px;padding-top:7px;border-top:1px solid #fca5a5;font-size:11px;color:var(--text-muted)">최고 추천: "MBC에서 이 정도면" 515<br>"구청장때 검증 없이 너무 올려쳤어" 319<br>→ 유튜브 알고리즘 추천으로 성향 무관 유입</div>
+        </div>
+      </div>
+    </div>
+    <!-- 격차 시각화 -->
+    <div style="background:var(--gray-light);border-radius:10px;padding:13px 16px;margin-bottom:12px">
+      <div style="font-size:11.5px;font-weight:700;color:var(--text-sub);margin-bottom:10px">정원오 비판 비중 격차</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-bottom:3px"><span>MBC 네이버 댓글</span><span style="font-weight:700;color:var(--blue)">~18%</span></div>
+          <div style="height:8px;border-radius:20px;background:#e2e8f0;overflow:hidden"><div style="width:18%;height:100%;background:var(--blue-mid);border-radius:20px"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-bottom:3px"><span>MBC 유튜브 댓글</span><span style="font-weight:700;color:var(--red)">~88%</span></div>
+          <div style="height:8px;border-radius:20px;background:#e2e8f0;overflow:hidden"><div style="width:88%;height:100%;background:var(--red-mid);border-radius:20px"></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="background:#fff7ed;border-radius:10px;padding:12px 14px;border:1px solid #fed7aa;font-size:12.5px;color:#7c2d12;line-height:1.7">
+      <strong>📌 분석:</strong> 같은 MBC 플랫폼이지만 댓글 성향이 정반대. 네이버는 <strong>진보 구독자 중심</strong>으로 국힘 비판이 우세한 반면, 유튜브는 <strong>알고리즘 기반 비성향층 유입</strong>으로 정원오 비판이 압도적. 82쿡에서도 "MBC도 정원오 까는듯" 게시물이 조회 4,018로 화제가 됐는데, 이는 유튜브 영상 공유가 소셜 확산의 핵심 경로였음을 시사한다. <strong>같은 콘텐츠에 대해 플랫폼별로 최대 70%p 격차</strong>가 발생한다는 점은 여론 측정 시 플랫폼 보정이 필수임을 보여준다.
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 04 종합분석 -->
+  <div class="section-head mb-24">
+    <span class="section-num">04</span>
+    <h2>종합 분석 및 시사점</h2>
+  </div>
+
+  <div class="findings-grid mb-32">
+    <div class="finding-card">
+      <div class="finding-icon">🔴</div>
+      <h4>정원오 비판 54% — 5·18 해명 방식이 역풍의 핵심</h4>
+      <p>폭행 자체보다 "5·18 민주화운동을 방패로 삼은 해명"에 대한 분노가 더 컸다. 네이버·유튜브 모두 "518 좀 그만 팔아라"류 반응이 최고 공감을 기록. 진보 성향 유튜브 시청자도 비판 가세하며 진영 이탈 반응이 나타난 것이 특징.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">🔵</div>
+      <h4>국힘·제기세력 비판 31% — 보정 후 상향, 양측 충돌 구도</h4>
+      <p>"30년 전 일을 끄집어내는 선거용 네거티브"라는 반론도 상당(31%, 성향 보정 후). 보수 언론사 과집중을 보정하면 이 여론이 더 존재감 있게 드러남. 더팩트 기사의 공감/비공감이 17:17 동수로 팽팽. 국힘 의도 자체에 대한 불신도 병존하는 이중 구도.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">📺</div>
+      <h4>유튜브 vs 네이버 격차 — MBC 채널에서도 비판 댓글 압도</h4>
+      <p>네이버 댓글의 정원오 비판이 61%인 반면 유튜브는 88~90%로 훨씬 가파름. 특히 MBC 유튜브 영상에도 비판 댓글이 도배된 것은 진보 성향 매체 구독자도 이탈했음을 시사. "MBC에서 이 정도면 ㅎㅎ" 추천 515가 상징적.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">🗳️</div>
+      <h4>진보 진영 내부 딜레마 — "전략상 밀어주지만"</h4>
+      <p>82쿡·딴지일보에서 "차라리 오세훈이 낫다"는 발언이 등장하지만 역비추를 받으며 제어됨. "민주당 후보라 전략상 밀어주지만 가슴에 못질"이라는 표현이 핵심. 오세훈 당선을 막아야 한다는 전략적 지지와 도덕적 반감 사이의 갈등이 선거 D-20 핵심 변수.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">📅</div>
+      <h4>이슈 지속성 — 이틀 연속 피크, D-20 선거 전 고조</h4>
+      <p>5/13→5/14 이틀 연속 3,000건+ 피크. 주진우 녹취 공개가 이슈를 연장. 민주당 허위사실공표 고발 → 법적 공방으로 이어지면 D-20까지 이슈가 계속 소환될 가능성이 높다. 정원오 측의 추가 반박 자료 공개 여부가 여론 향방의 핵심 변수.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">⚖️</div>
+      <h4>팩트 논쟁 — 속기록 vs 판결문, 결론 미확정</h4>
+      <p>오마이뉴스·정원오 측은 "판결문과 당시 언론 기사에는 정치적 다툼으로 기록"이라며 반박. 국힘은 "구의회 속기록과 피해자 녹취가 증거"라고 맞섬. 사실관계 자체가 여전히 논쟁 중이며 댓글 여론도 이 간극 속에서 나뉘고 있다. 수사기록 추가 공개 여부가 관건.</p>
+    </div>
+  </div>
+
+</main>
+
+<footer class="page-footer">
+  <div>팀스미스의 6.3 지방선거 온라인 리포트 | <a href="mailto:teamsmith0603@gmail.com">teamsmith0603@gmail.com</a></div>
+  <div>발행일: 2026년 5월 14일 | 9개 언론사 · 유효 댓글 1,427건 + 유튜브 댓글 분석 | 성향별 동등 가중 보정 반영</div>
+</footer>
+
+</body>
+</html>

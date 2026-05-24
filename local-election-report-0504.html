@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6.3 지방선거 온라인 리포트 | 2026.05.04</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f6f7fb;
+  --white: #ffffff;
+  --border: #e3e7f0;
+  --text: #111827;
+  --text-sub: #4b5563;
+  --text-muted: #9ca3af;
+
+  --blue: #1d4ed8;
+  --blue-light: #eff6ff;
+  --blue-mid: #3b82f6;
+
+  --red: #dc2626;
+  --red-light: #fef2f2;
+  --red-mid: #f87171;
+
+  --green: #15803d;
+  --green-light: #f0fdf4;
+  --green-mid: #4ade80;
+
+  --amber: #b45309;
+  --amber-light: #fffbeb;
+  --amber-mid: #fbbf24;
+
+  --gray-light: #f3f4f6;
+  --shadow: 0 1px 3px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 24px rgba(0,0,0,.1);
+}
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ── HEADER ── */
+.site-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+}
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+.logo {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--blue);
+  letter-spacing: -.3px;
+}
+.logo span { color: var(--text); }
+.header-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: right;
+  line-height: 1.5;
+}
+.header-meta a { color: var(--blue); text-decoration: none; }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+  padding: 52px 40px 44px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  right: -100px; bottom: -100px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.03);
+  pointer-events: none;
+}
+.hero-inner { max-width: 1080px; margin: 0 auto; }
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.5);
+  margin-bottom: 16px;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--amber-mid);
+}
+.hero h1 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 10px;
+  color: #fff;
+}
+.hero-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,.55);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero-tag {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ── MAIN LAYOUT ── */
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 40px 80px;
+}
+
+/* ── SECTION HEADING ── */
+.section-head {
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.section-num {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--blue);
+  background: var(--blue-light);
+  padding: 2px 9px;
+  border-radius: 20px;
+  letter-spacing: 1px;
+}
+.section-head h2 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+.section-head p {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+.mb-40 { margin-bottom: 40px; }
+.mb-32 { margin-bottom: 32px; }
+
+/* ── SUMMARY STRIP ── */
+.summary-strip {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin-bottom: 32px;
+  box-shadow: var(--shadow);
+}
+.summary-strip p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-sub);
+}
+.summary-strip strong { color: var(--text); }
+
+/* ── TREND CHART (CSS bars) ── */
+.trend-section { margin-bottom: 32px; }
+.trend-header {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-sub);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.trend-legend {
+  display: flex;
+  gap: 16px;
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+}
+.trend-legend span { display: flex; align-items: center; gap: 5px; }
+.trend-legend span::before {
+  content: '';
+  width: 10px; height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.leg-oppa::before { background: var(--red-mid); }
+.leg-hand::before { background: var(--blue-mid); }
+
+.chart-wrap {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px 24px 16px;
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+.chart-dates {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  min-width: 500px;
+}
+.chart-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.bar-group { display: flex; gap: 4px; align-items: flex-end; height: 120px; }
+.bar {
+  width: 18px;
+  border-radius: 4px 4px 0 0;
+  min-height: 2px;
+  transition: opacity .2s;
+}
+.bar:hover { opacity: .8; }
+.bar-oppa { background: var(--red-mid); }
+.bar-hand { background: var(--blue-mid); }
+.bar-val {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+.bar-date {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* ── STATS GRID ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 32px;
+}
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 18px 16px;
+  box-shadow: var(--shadow);
+}
+.stat-card-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.stat-card-value {
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-card-sub { font-size: 11px; color: var(--text-muted); }
+.c-red { color: var(--red); }
+.c-blue { color: var(--blue); }
+.c-amber { color: var(--amber); }
+
+/* ── SENTIMENT COMPARE ── */
+.sentiment-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.sentiment-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.sc-head {
+  padding: 14px 20px 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sc-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.sc-title { font-size: 14px; font-weight: 800; }
+.sc-period { margin-left: auto; font-size: 11px; color: var(--text-muted); }
+.sc-body { padding: 16px 20px; }
+
+.senti-bar-wrap { margin-bottom: 14px; }
+.senti-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.senti-stack {
+  height: 12px;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  margin-bottom: 4px;
+}
+.ss-neg { background: var(--red-mid); }
+.ss-neu { background: #d1d5db; }
+.ss-pos { background: var(--green-mid); }
+.senti-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.sc-notes {
+  border-top: 1px solid var(--border);
+  background: var(--gray-light);
+  padding: 12px 20px;
+}
+.sc-notes p {
+  font-size: 12px;
+  color: var(--text-sub);
+  line-height: 1.6;
+}
+
+/* ── MEDIA TABLE ── */
+.media-table-wrap {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  margin-bottom: 32px;
+}
+.media-table-head {
+  padding: 14px 20px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-sub);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.media-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.media-col {
+  padding: 16px 20px;
+}
+.media-col:first-child { border-right: 1px solid var(--border); }
+.media-col-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.media-col-title::before {
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.media-col-title.red::before { background: var(--red-mid); }
+.media-col-title.blue::before { background: var(--blue-mid); }
+
+.media-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+}
+.media-item:last-child { border-bottom: none; }
+.media-name { font-weight: 700; width: 80px; flex-shrink: 0; }
+.media-bar-track {
+  flex: 1;
+  height: 6px;
+  background: var(--gray-light);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.media-bar-fill {
+  height: 100%;
+  border-radius: 20px;
+}
+.mf-red { background: var(--red-mid); }
+.mf-blue { background: var(--blue-mid); }
+.media-cnt { font-size: 11px; color: var(--text-muted); width: 38px; text-align: right; }
+
+/* ── KEY COMMENTS ── */
+.comments-section { margin-bottom: 32px; }
+.comments-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.comment-group-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.comment-group-title::before {
+  content: '';
+  width: 10px; height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.comment-group-title.red::before { background: var(--red-mid); }
+.comment-group-title.blue::before { background: var(--blue-mid); }
+
+.comment-bubble {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  box-shadow: var(--shadow);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-sub);
+}
+.comment-bubble:last-child { margin-bottom: 0; }
+.comment-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.comment-score {
+  background: var(--gray-light);
+  border-radius: 20px;
+  padding: 1px 8px;
+  font-weight: 700;
+  font-size: 10px;
+}
+.cs-red { color: var(--red); background: var(--red-light); }
+.cs-blue { color: var(--blue); background: var(--blue-light); }
+.cs-neu { color: var(--amber); background: var(--amber-light); }
+
+.sentiment-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 10px;
+}
+.st-neg { background: var(--red-light); color: var(--red); }
+.st-pos { background: var(--green-light); color: var(--green); }
+.st-neu { background: var(--amber-light); color: var(--amber); }
+
+/* ── COMMUNITY SECTION ── */
+.community-overview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.co-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+.co-card h4 {
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.co-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.co-card ul {
+  list-style: none;
+  font-size: 12.5px;
+  color: var(--text-sub);
+  line-height: 1.7;
+}
+.co-card ul li::before { content: '·'; margin-right: 5px; font-weight: 700; }
+
+.community-posts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.post-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.post-card-head {
+  padding: 12px 16px 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.post-site-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  letter-spacing: .5px;
+}
+.badge-82 { background: #fde8e8; color: #b91c1c; }
+.badge-clien { background: #dcfce7; color: #15803d; }
+.badge-bobae { background: #fef9c3; color: #b45309; }
+.post-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  flex: 1;
+}
+.post-card-body { padding: 12px 16px 0; }
+.post-body-text {
+  font-size: 12.5px;
+  color: var(--text-sub);
+  line-height: 1.65;
+  margin-bottom: 10px;
+}
+.post-comments { padding: 0; }
+.post-comment {
+  display: flex;
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-sub);
+  line-height: 1.55;
+  align-items: flex-start;
+}
+.pc-tag {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.pc-neg { background: var(--red-light); color: var(--red); }
+.pc-pos { background: var(--green-light); color: var(--green); }
+.pc-neu { background: var(--gray-light); color: var(--text-sub); }
+
+/* ── COMMUNITY VOLUME ── */
+.volume-box {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.volume-box h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-sub);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.vol-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+}
+.vol-row:last-child { border-bottom: none; }
+.vol-num { font-size: 11px; font-weight: 700; color: var(--text-muted); width: 20px; flex-shrink: 0; }
+.vol-title { flex: 1; color: var(--text-sub); }
+.vol-count { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+.vol-hot { color: var(--red); font-weight: 700; }
+
+/* ── KEY FINDINGS ── */
+.findings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+.finding-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+.finding-icon {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+.finding-card h4 {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.finding-card p {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text-sub);
+}
+
+/* ── FOOTER ── */
+.page-footer {
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  padding: 20px 40px;
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.page-footer a { color: var(--blue); text-decoration: none; }
+
+/* ── DIVIDER ── */
+.section-divider {
+  border: none;
+  border-top: 1px dashed var(--border);
+  margin: 40px 0;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 640px) {
+  .site-header { padding: 0 16px; }
+  .hero { padding: 28px 16px; }
+  .hero h1 { font-size: 20px; }
+  .container { padding: 24px 16px 60px; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .sentiment-compare { grid-template-columns: 1fr; }
+  .media-grid { grid-template-columns: 1fr; }
+  .media-col:first-child { border-right: none; border-bottom: 1px solid var(--border); }
+  .comments-grid { grid-template-columns: 1fr; }
+  .community-overview { grid-template-columns: 1fr; }
+  .community-posts-grid { grid-template-columns: 1fr; }
+  .findings-grid { grid-template-columns: 1fr; }
+  .chart-dates { gap: 4px; }
+  .page-footer { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">6.3 지방선거 <span>온라인 리포트</span></div>
+    <div class="header-meta">
+      발행: 팀스미스 &nbsp;|&nbsp; <a href="mailto:teamsmith0603@gmail.com">teamsmith0603@gmail.com</a><br>
+      2026년 5월 4일 (월)
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">부산 북구 · 2026.05.04</div>
+    <h1>하정우 '오빠' 발언 논란<br>온라인 반응 종합 분석</h1>
+    <div class="hero-sub">
+      <span class="hero-tag">네이버 뉴스 댓글</span>
+      <span class="hero-tag">커뮤니티 반응</span>
+      <span class="hero-tag">정보량 추이</span>
+      <span>손털기 논란 대비 이슈 강도 비교 포함</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- 0. 개요 -->
+  <div class="summary-strip mb-32">
+    <p>
+      2026년 5월 3일, 더불어민주당 정청래 대표가 부산 북갑 하정우 후보 지원 유세 중 구포시장에서 초등학교 1학년 여아에게 <strong>"하정우 오빠라고 불러봐"</strong>를 반복 요청한 영상이 확산되며 논란이 됐다. 두 사람은 이튿날(5월 4일) 오전 "아이가 논란의 중심에 서게 돼 송구하다"는 사과문을 발표했다. 이번 리포트는 해당 이슈가 온라인상에서 어느 정도의 강도로 확산됐는지, 앞선 <strong>'손털기 논란'(4월 28~29일)</strong>과 비교해 긍부정 분포가 어떻게 다른지, 주요 의견은 무엇인지를 분석한다.
+    </p>
+  </div>
+
+  <!-- 1. 이슈 강도 비교 -->
+  <div class="section-head mb-32">
+    <span class="section-num">01</span>
+    <h2>이슈 강도 비교 — 정보량 추이</h2>
+    <p>소스: 빅카인즈 / 네이버 트렌드</p>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-card-label">오빠 논란 총 언급량</div>
+      <div class="stat-card-value c-red">1,248</div>
+      <div class="stat-card-sub">5/3~5/4 이틀간 (발행일 기준)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-label">손털기 논란 총 언급량</div>
+      <div class="stat-card-value c-blue">2,535</div>
+      <div class="stat-card-sub">4/29~5/4 누적 (첫 이슈)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-label">오빠 논란 피크일 언급</div>
+      <div class="stat-card-value c-red">675</div>
+      <div class="stat-card-sub">5월 3일 단일 최고치</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-label">손털기 논란 피크일 언급</div>
+      <div class="stat-card-value c-blue">1,525</div>
+      <div class="stat-card-sub">4월 30일 단일 최고치</div>
+    </div>
+  </div>
+
+  <div class="trend-section">
+    <div class="trend-header">
+      일별 정보량 추이 (하정우 언급 기준)
+      <div class="trend-legend">
+        <span class="leg-oppa">오빠 논란</span>
+        <span class="leg-hand">손털기 논란</span>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-dates">
+        <!-- 4/28 -->
+        <div class="chart-col">
+          <div class="bar-group">
+            <div>
+              <div class="bar-val" style="color:var(--red-mid)">23</div>
+              <div class="bar bar-oppa" style="height:1px"></div>
+            </div>
+            <div>
+              <div class="bar-val" style="color:var(--blue-mid)">0</div>
+              <div class="bar bar-hand" style="height:1px"></div>
+            </div>
+          </div>
+          <div class="bar-date">4/28</div>
+        </div>
+        <!-- 4/29 -->
+        <div class="chart-col">
+          <div class="bar-group">
+            <div>
+              <div class="bar-val" style="color:var(--red-mid)">10</div>
+              <div class="bar bar-oppa" style="height:1px"></div>
+            </div>
+            <div>
+              <div class="bar-val" style="color:var(--blue-mid)">72</div>
+              <div class="bar bar-hand" style="height:5px"></div>
+            </div>
+          </div>
+          <div class="bar-date">4/29</div>
+        </div>
+        <!-- 4/30 -->
+        <div class="chart-col">
+          <div class="bar-group">
+            <div>
+              <div class="bar-val" style="color:var(--red-mid)">9</div>
+              <div class="bar bar-oppa" style="height:1px"></div>
+            </div>
+            <div>
+              <div class="bar-val" style="color:var(--blue-mid)">1525</div>
+              <div class="bar bar-hand" style="height:120px"></div>
+            </div>
+          </div>
+          <div class="bar-date">4/30<br><small>손털기↑</small></div>
+        </div>
+        <!-- 5/1 -->
+        <div class="chart-col">
+          <div class="bar-group">
+            <div>
+              <div class="bar-val" style="color:var(--red-mid)">8</div>
+              <div class="bar bar-oppa" style="height:1px"></div>
+            </div>
+            <div>
+              <div class="bar-val" style="color:var(--blue-mid)">469</div>
+              <div class="bar bar-hand" style="height:37px"></div>
+            </div>
+          </div>
+          <div class="bar-date">5/1</div>
+        </div>
+        <!-- 5/2 -->
+        <div class="chart-col">
+          <div class="bar-group">
+            <div>
+              <div class="bar-val" style="color:var(--red-mid)">1</div>
+              <div class="bar bar-oppa" style="height:1px"></div>
+            </div>
+            <div>
+              <div class="bar-val" style="color:var(--blue-mid)">200</div>
+              <div class="bar bar-hand" style="height:16px"></div>
+            </div>
+          </div>
+          <div class="bar-date">5/2</div>
+        </div>
+        <!-- 5/3 -->
+        <div class="chart-col">
+          <div class="bar-group">
+            <div>
+              <div class="bar-val" style="color:var(--red-mid)">675</div>
+              <div class="bar bar-oppa" style="height:53px"></div>
+            </div>
+            <div>
+              <div class="bar-val" style="color:var(--blue-mid)">269</div>
+              <div class="bar bar-hand" style="height:21px"></div>
+            </div>
+          </div>
+          <div class="bar-date">5/3<br><small>오빠↑</small></div>
+        </div>
+        <!-- 5/4 -->
+        <div class="chart-col">
+          <div class="bar-group">
+            <div>
+              <div class="bar-val" style="color:var(--red-mid)">573</div>
+              <div class="bar bar-oppa" style="height:45px"></div>
+            </div>
+            <div>
+              <div class="bar-val" style="color:var(--blue-mid)">107</div>
+              <div class="bar bar-hand" style="height:8px"></div>
+            </div>
+          </div>
+          <div class="bar-date">5/4<br><small>사과문</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-strip mb-40">
+    <p>
+      손털기 논란은 4월 30일 피크 <strong>1,525건</strong>으로 빠르게 타올랐다가 수일 내 소강됐다. 오빠 논란은 5월 3일 <strong>675건</strong>, 4일 <strong>573건</strong>으로 피크값은 절반 수준이지만, 손털기 논란이 잦아든 5월 3일 이후 새롭게 불거진 두 번째 이슈라는 점에서 <strong>"악재 중첩"</strong> 효과가 발생했다. 두 이슈의 총 언급 피크는 각각 <strong>4월 30일·5월 3~4일</strong>로 서로 다른 시점에 위치해 상인 지지층의 피로 누적과 반대 진영의 집중 공격이 교차하는 구조를 보인다.
+    </p>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- 2. 긍부정 분포 비교 -->
+  <div class="section-head mb-32">
+    <span class="section-num">02</span>
+    <h2>긍부정 분포 비교 — 네이버 뉴스 댓글</h2>
+    <p>클린봇 삭제 댓글 제외 처리</p>
+  </div>
+
+  <!-- 전체 분석 현황 -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-card-label">오빠 논란 · 분석 언론사</div>
+      <div class="stat-card-value c-red">11</div>
+      <div class="stat-card-sub">JTBC·이데일리·오마이뉴스 외</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-label">오빠 논란 · 유효 댓글</div>
+      <div class="stat-card-value c-red">2,267</div>
+      <div class="stat-card-sub">클린봇 342건 제외</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-label">손털기 논란 · 분석 언론사</div>
+      <div class="stat-card-value c-blue">10</div>
+      <div class="stat-card-sub">동아·YTN·TV조선·MBC 외</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-label">손털기 논란 · 유효 댓글</div>
+      <div class="stat-card-value c-blue">2,507</div>
+      <div class="stat-card-sub">클린봇 290건 제외</div>
+    </div>
+  </div>
+
+  <div class="sentiment-compare">
+
+    <!-- 오빠 논란 -->
+    <div class="sentiment-card">
+      <div class="sc-head">
+        <div class="sc-dot" style="background:var(--red-mid)"></div>
+        <span class="sc-title">오빠 논란</span>
+        <span class="sc-period">5월 3~4일</span>
+      </div>
+      <div class="sc-body">
+        <div class="senti-bar-wrap">
+          <div class="senti-label-row">
+            <span style="color:var(--red);font-weight:800">비판 (하정우·정청래 비난) 83%</span>
+            <span style="color:var(--green);font-weight:800">옹호 11%</span>
+          </div>
+          <div class="senti-stack">
+            <div class="ss-neg" style="width:83%"></div>
+            <div class="ss-neu" style="width:6%"></div>
+            <div class="ss-pos" style="width:11%"></div>
+          </div>
+          <div class="senti-sub">
+            * 고공감 상위 댓글 기준 · 공감/비공감 가중치 반영<br>
+            중립(이슈 무관 및 판단 불가) 6% 별도 처리
+          </div>
+        </div>
+        <div style="font-size:12.5px;color:var(--text-sub);line-height:1.7">
+          <strong>비판 핵심 프레임:</strong><br>
+          · 아동 성인지 감수성 결여 / 아동 성희롱 수준 지적<br>
+          · 민주당 전 성비위 사건 연결 (안희정·박원순·오거돈)<br>
+          · "여성단체 입꾹닫" — 선택적 분노 비판<br>
+          · 손털기와 병치 ("시장 상인 손은 더럽고 초딩은 오빠")<br>
+          <br>
+          <strong>옹호·비판 반박 프레임:</strong><br>
+          · "별거 아닌 것으로 침소봉대" — 국힘 네거티브<br>
+          · "동네 아이한테 말 거는 게 뭐가 문제냐"
+        </div>
+      </div>
+      <div class="sc-notes">
+        <p>오빠 논란은 젠더 이슈와 성인지 감수성 프레임으로 전환돼 비판 강도가 높으며, 부산·전국 여성 유권자층의 이탈 가능성이 제기됐다.</p>
+      </div>
+    </div>
+
+    <!-- 손털기 논란 -->
+    <div class="sentiment-card">
+      <div class="sc-head">
+        <div class="sc-dot" style="background:var(--blue-mid)"></div>
+        <span class="sc-title">손털기 논란</span>
+        <span class="sc-period">4월 29~30일</span>
+      </div>
+      <div class="sc-body">
+        <div class="senti-bar-wrap">
+          <div class="senti-label-row">
+            <span style="color:var(--red);font-weight:800">비판 40%</span>
+            <span style="color:var(--green);font-weight:800">옹호·무관심 60%</span>
+          </div>
+          <div class="senti-stack">
+            <div class="ss-neg" style="width:40%"></div>
+            <div class="ss-neu" style="width:10%"></div>
+            <div class="ss-pos" style="width:50%"></div>
+          </div>
+          <div class="senti-sub">
+            * 고공감 상위 댓글 기준 · 공감/비공감 가중치 반영<br>
+            편집 영상 논란으로 팩트 여부에 댓글 집중
+          </div>
+        </div>
+        <div style="font-size:12.5px;color:var(--text-sub);line-height:1.7">
+          <strong>비판 핵심 프레임:</strong><br>
+          · "선민의식·오만" — 시장 상인을 하대<br>
+          · 하정우 해명("손이 저려서") 신빙성 의문<br>
+          · 에르메스 넥타이 + 손털기 병치 → 귀족 이미지<br>
+          <br>
+          <strong>옹호·반박 프레임:</strong><br>
+          · "물 묻은 고무장갑 악수 후 물기 제거" — 악마의 편집<br>
+          · "국힘이 박근혜 악수거부 때 뭐라 했냐"<br>
+          · "쌩트집·깔게 없어서 저런 거 문제 삼는다"<br>
+          · 공감 최다(209) 댓글: "쓸데없는 트집이네"
+        </div>
+      </div>
+      <div class="sc-notes">
+        <p>손털기는 "악마의 편집" 반박이 빠르게 퍼지며 옹호 여론이 우세했다. 반면 오빠 논란은 영상이 명확해 반박이 어렵고 비판 비율이 훨씬 높게 나타났다.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 언론사별 -->
+  <div class="media-table-wrap mb-32">
+    <div class="media-table-head">
+      📰 분석 언론사 목록
+    </div>
+    <div class="media-grid">
+      <div class="media-col">
+        <div class="media-col-title red">오빠 논란 (5월 3~4일)</div>
+        <div class="media-item"><span class="media-name">이데일리</span><div class="media-bar-track"><div class="media-bar-fill mf-red" style="width:90%"></div></div><span class="media-cnt">2기사</span></div>
+        <div class="media-item"><span class="media-name">JTBC</span><div class="media-bar-track"><div class="media-bar-fill mf-red" style="width:45%"></div></div><span class="media-cnt">1기사</span></div>
+        <div class="media-item"><span class="media-name">오마이뉴스</span><div class="media-bar-track"><div class="media-bar-fill mf-red" style="width:45%"></div></div><span class="media-cnt">1기사</span></div>
+        <div class="media-item"><span class="media-name">TV조선</span><div class="media-bar-track"><div class="media-bar-fill mf-red" style="width:45%"></div></div><span class="media-cnt">1기사</span></div>
+        <div class="media-item"><span class="media-name">뉴시스</span><div class="media-bar-track"><div class="media-bar-fill mf-red" style="width:45%"></div></div><span class="media-cnt">1기사</span></div>
+        <div class="media-item"><span class="media-name">뉴스1</span><div class="media-bar-track"><div class="media-bar-fill mf-red" style="width:45%"></div></div><span class="media-cnt">1기사</span></div>
+        <div class="media-item"><span class="media-name">연합뉴스</span><div class="media-bar-track"><div class="media-bar-fill mf-red" style="width:45%"></div></div><span class="media-cnt">1기사</span></div>
+        <div class="media-item"><span class="media-name">부산일보</span><div class="media-bar-track"><div class="media-bar-fill mf-red" style="width:45%"></div></div><span class="media-cnt">1기사</span></div>
+        <div class="media-item"><span class="media-name">국민일보</span><div class="media-bar-track"><div class="media-bar-fill mf-red" style="width:45%"></div></div><span class="media-cnt">1기사</span></div>
+        <div class="media-item"><span class="media-name">동아일보</span><div class="media-bar-track"><div class="media-bar-fill mf-red" style="width:45%"></div></div><span class="media-cnt">1기사</span></div>
+        <div class="media-item"><span class="media-name">조선일보</span><div class="media-bar-track"><div class="media-bar-fill mf-red" style="width:45%"></div></div><span class="media-cnt">1기사</span></div>
+      </div>
+      <div class="media-col">
+        <div class="media-col-title blue">손털기 논란 (4월 29~30일)</div>
+        <div class="media-item"><span class="media-name">동아일보</span><div class="media-bar-track"><div class="media-bar-fill mf-blue" style="width:90%"></div></div><span class="media-cnt">2기사</span></div>
+        <div class="media-item"><span class="media-name">YTN</span><div class="media-bar-track"><div class="media-bar-fill mf-blue" style="width:90%"></div></div><span class="media-cnt">2기사</span></div>
+        <div class="media-item"><span class="media-name">TV조선</span><div class="media-bar-track"><div class="media-bar-fill mf-blue" style="width:45%"></div></div><span class="media-cnt">1기사</span></div>
+        <div class="media-item"><span class="media-name">JIBS</span><div class="media-bar-track"><div class="media-bar-fill mf-blue" style="width:45%"></div></div><span class="media-cnt">1기사</span></div>
+        <div class="media-item"><span class="media-name">국민일보</span><div class="media-bar-track"><div class="media-bar-fill mf-blue" style="width:45%"></div></div><span class="media-cnt">1기사</span></div>
+        <div class="media-item"><span class="media-name">한국경제</span><div class="media-bar-track"><div class="media-bar-fill mf-blue" style="width:45%"></div></div><span class="media-cnt">1기사</span></div>
+        <div class="media-item"><span class="media-name">뉴시스</span><div class="media-bar-track"><div class="media-bar-fill mf-blue" style="width:45%"></div></div><span class="media-cnt">1기사</span></div>
+        <div class="media-item"><span class="media-name">강원일보</span><div class="media-bar-track"><div class="media-bar-fill mf-blue" style="width:45%"></div></div><span class="media-cnt">1기사</span></div>
+        <div class="media-item"><span class="media-name">MBC</span><div class="media-bar-track"><div class="media-bar-fill mf-blue" style="width:45%"></div></div><span class="media-cnt">1기사</span></div>
+        <div class="media-item"><span class="media-name">이데일리</span><div class="media-bar-track"><div class="media-bar-fill mf-blue" style="width:45%"></div></div><span class="media-cnt">1기사</span></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- 3. 주요 댓글 반응 -->
+  <div class="section-head mb-32">
+    <span class="section-num">03</span>
+    <h2>주요 댓글 반응 — 고공감 댓글 분석</h2>
+    <p>공감순 상위 댓글 선별</p>
+  </div>
+
+  <div class="comments-grid">
+    <!-- 오빠 논란 -->
+    <div>
+      <div class="comment-group-title red">오빠 논란 — 주요 댓글</div>
+
+      <div class="comment-bubble">
+        <span class="sentiment-tag st-neg">비판</span>
+        어린 여아에게 아빠보다도 훨씬 나이 많은 남자를 오빠라고 부르라는 늙은이들이 과연 제정신인가... 이건 성추행을 넘어 소아성애자들의 행태로까지 보여진다.
+        <div class="comment-meta">
+          <span class="comment-score cs-red">공감 50</span>
+          JTBC·이데일리 공통
+        </div>
+      </div>
+
+      <div class="comment-bubble">
+        <span class="sentiment-tag st-neg">비판</span>
+        만약 한동훈이 저런 말을 했다면 한방에 매장됐을 텐데 저런 정치인들은 계속 저런 짓을 해도 국민들의 지지를 받으니 나쁜 정치를 만드는 결과다.
+        <div class="comment-meta">
+          <span class="comment-score cs-red">공감 27</span>
+          이중잣대 프레임
+        </div>
+      </div>
+
+      <div class="comment-bubble">
+        <span class="sentiment-tag st-neg">비판</span>
+        박민식이나 한동훈이 저렇게 했으면 여성단체들 싹 들고 일어났겠지. 지금은 귀막고 입꾹닫 ㅋㅋㅋ
+        <div class="comment-meta">
+          <span class="comment-score cs-red">공감 25</span>
+          선택적 분노 지적
+        </div>
+      </div>
+
+      <div class="comment-bubble">
+        <span class="sentiment-tag st-neg">비판</span>
+        초1 여자아이를 잡고 50대·60대 아저씨 둘이 에워싸고 싫다는 여자아이한테 오빠라고 해보라고 몇 번을 추근덕 대던지... 진짜 불결하더라.
+        <div class="comment-meta">
+          <span class="comment-score cs-red">공감 24 · 공감 22</span>
+          복수 기사 등장
+        </div>
+      </div>
+
+      <div class="comment-bubble">
+        <span class="sentiment-tag st-pos">옹호</span>
+        이게 뭐가 문제라고 2박 3일 동안 기사가 도배가 되냐? 동네 아이한테 말 걸면 안되냐?
+        <div class="comment-meta">
+          <span class="comment-score cs-blue">공감 5 / 비공감 11</span>
+          소수 옹호 (비공감 높음)
+        </div>
+      </div>
+
+      <div class="comment-bubble">
+        <span class="sentiment-tag st-neg">비판</span>
+        부산북구 시장 주민들 손은 더럽다며 탈탈 털고, 초1 여자아이에게는 오빠라고 몇 번을 추근덕대고... 진짜 머하는 거냐.
+        <div class="comment-meta">
+          <span class="comment-score cs-red">공감 11</span>
+          두 이슈 병치 프레임
+        </div>
+      </div>
+    </div>
+
+    <!-- 손털기 논란 -->
+    <div>
+      <div class="comment-group-title blue">손털기 논란 — 주요 댓글</div>
+
+      <div class="comment-bubble">
+        <span class="sentiment-tag st-pos">옹호</span>
+        쓸때 없는 트집이네.
+        <div class="comment-meta">
+          <span class="comment-score cs-blue">공감 209 / 비공감 158</span>
+          최다 공감 — 팽팽한 구도
+        </div>
+      </div>
+
+      <div class="comment-bubble">
+        <span class="sentiment-tag st-neg">비판</span>
+        솔직해지자~ 흙묻은 야채 손질하고 바닷물 묻은 생선 만진 상인의 손 더럽다 이거잖아! 그럼 왜 기자들이랑 악수하고는 손 안 터는데!?
+        <div class="comment-meta">
+          <span class="comment-score cs-red">공감 109 / 비공감 33</span>
+          선택적 행동 지적
+        </div>
+      </div>
+
+      <div class="comment-bubble">
+        <span class="sentiment-tag st-neu">논쟁</span>
+        물기가 묻어서 털어냈다 하면 그럴 수도 있겠다 싶은데 뭐? 손이 저려서? 손 저린데 저렇게 터냐? 진짜 민주당 지지하는 사람들 지능 봐라.
+        <div class="comment-meta">
+          <span class="comment-score" style="background:var(--amber-light);color:var(--amber)">공감 133 / 비공감 45</span>
+          해명 신빙성 공격
+        </div>
+      </div>
+
+      <div class="comment-bubble">
+        <span class="sentiment-tag st-pos">반박</span>
+        하정우와 세 번째로 악수한 시민분이 물 묻은 고무장갑을 낀 채로 악수함 → 손에 물이 묻어 비빔 → 네 번째 시민과 악수 → 앞 세 명과의 악수는 편집하고 마지막만 따서 "손털기" 맹비난 중. 악마의 편집.
+        <div class="comment-meta">
+          <span class="comment-score cs-blue">공감 12</span>
+          팩트체크 반박
+        </div>
+      </div>
+
+      <div class="comment-bubble">
+        <span class="sentiment-tag st-neg">비판</span>
+        시장에 44만원짜리 에르메스 넥타이 하고 가서 상인분들 손 더럽다고 털어버리는 이런 인간은 정치를 하면 안 된다!! 하정우 아웃
+        <div class="comment-meta">
+          <span class="comment-score cs-red">공감 20</span>
+          에르메스 넥타이 병치
+        </div>
+      </div>
+
+      <div class="comment-bubble">
+        <span class="sentiment-tag st-pos">옹호</span>
+        민주당 지지자라도 쉴드 칠 걸 쳐야지. 잘못된 건 인정하자.
+        <div class="comment-meta">
+          <span class="comment-score cs-blue">공감 39 / 비공감 5</span>
+          지지자 자기비판
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- 4. 커뮤니티 반응 -->
+  <div class="section-head mb-32">
+    <span class="section-num">04</span>
+    <h2>커뮤니티 반응</h2>
+    <p>82쿡 · 클리앙 · 보배드림</p>
+  </div>
+
+  <!-- 전체 언급량 -->
+  <div class="volume-box">
+    <h4>📋 클리앙 내 하정우 관련 전체 게시물 현황 (5월 3~4일 스크랩 기준)</h4>
+    <div class="vol-row"><span class="vol-num">🔥</span><span class="vol-title vol-hot">정청래·하정우 왜 사과문 올려요??? — 사과 방식 논쟁 (댓글 23)</span><span class="vol-count">4,679회</span></div>
+    <div class="vol-row"><span class="vol-num">🔥</span><span class="vol-title vol-hot">하정우ㅠㅠ — 이슈 확산 우려 (댓글 12)</span><span class="vol-count">535회</span></div>
+    <div class="vol-row"><span class="vol-num">5</span><span class="vol-title">하정우 수석만난 이준석 ㄷㄷㄷ</span><span class="vol-count">251회</span></div>
+    <div class="vol-row"><span class="vol-num">6</span><span class="vol-title">종편에서 이재명 공소취소건이랑 하정우 구설수로 맹폭하네요</span><span class="vol-count">98회</span></div>
+    <div class="vol-row"><span class="vol-num">7</span><span class="vol-title">아이·부모에 송구…정청래·하정우, '오빠 논란'에 나란히 사과</span><span class="vol-count">1,302회</span></div>
+    <div class="vol-row"><span class="vol-num">8</span><span class="vol-title">정청래, 하정우, 사과를 이상하게 하네요? 아이가 논란의 중심?</span><span class="vol-count">1,575회</span></div>
+    <div class="vol-row"><span class="vol-num">9</span><span class="vol-title">하정우 후보 선거운동 잘 하네요 (댓글 7)</span><span class="vol-count">4,867회</span></div>
+    <div class="vol-row"><span class="vol-num">10</span><span class="vol-title">하정우 에르메스 넥타이 논란 (댓글 17)</span><span class="vol-count">2,829회</span></div>
+    <div class="vol-row"><span class="vol-num">—</span><span class="vol-title" style="color:var(--text-muted)">축구)수원더비 하정우 2골 등 동명이인 스포츠 기사 다수 혼재</span><span class="vol-count">무관</span></div>
+  </div>
+
+  <div class="community-overview">
+    <div class="co-card">
+      <h4><span class="co-dot" style="background:#dc2626"></span> 비판 반응 주요 포인트</h4>
+      <ul>
+        <li>82쿡: "어린아이한테 오빠 강요한 분들이 왜 아이가 논란의 중심이 된 것에 사과?"</li>
+        <li>82쿡: "룸싸롱에서 쓰던 버릇을 귀한 아이에게" — 민주당 성비위 이슈 연결</li>
+        <li>보배: "아동추행의 현장을 영상으로 본 건 이게 최초" — 극단적 표현 등장</li>
+        <li>클리앙: "국힘에 대해 사소한 것도 비판하면서 우리 진영엔 한없이 너그럽다" — 자기객관화 촉구</li>
+        <li>클리앙: "반대로 국힘에서 저런 발언 했어도 사과할 일 아니라고 하실 건가요?"</li>
+      </ul>
+    </div>
+    <div class="co-card">
+      <h4><span class="co-dot" style="background:#15803d"></span> 옹호·전략 논쟁 포인트</h4>
+      <ul>
+        <li>클리앙: "사과도 없이 티키타카하는 것보다 빠른 사과가 정치 저관여층에 유리"</li>
+        <li>클리앙: "언론이 사과할 때까지 기사 양산 — 사과로 빌미 차단하는 게 맞다"</li>
+        <li>클리앙: "순전히 상대 후보쪽 네거티브인데 사과하면 한가발이 기 살리는 것" (소수)</li>
+        <li>82쿡: "정치초보라 대응력 떨어진다" — 하정우는 이해, 정청래는 비판 분리</li>
+        <li>82쿡·클리앙 공통: 정청래 대표에 대한 비판이 하정우 비판보다 압도적으로 많음</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 82쿡 긍부정 분석 -->
+  <div class="media-table-wrap" style="margin-bottom:24px">
+    <div class="media-table-head" style="background:var(--gray-light)">
+      👩 82쿡 커뮤니티 댓글 긍부정 분석 <span style="font-size:11px;font-weight:400;color:var(--text-muted);margin-left:8px">여성 위주 커뮤니티 · 스크랩 댓글 기준</span>
+    </div>
+    <div class="media-grid">
+      <!-- 오빠 논란 82쿡 -->
+      <div class="media-col">
+        <div class="media-col-title red">82쿡 — 오빠 논란 (스크랩 2개 게시물)</div>
+        <div style="margin-bottom:14px">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px">
+            <span style="color:var(--red)">비판 약 85%</span>
+            <span style="color:var(--green)">옹호 0%</span>
+            <span style="color:var(--amber)">중립/복합 15%</span>
+          </div>
+          <div style="height:10px;border-radius:20px;overflow:hidden;display:flex">
+            <div style="background:var(--red-mid);width:85%"></div>
+            <div style="background:#d1d5db;width:15%"></div>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:5px">분석 댓글 약 9건 · 추천 가중치 반영 불가 (익명 구조)</div>
+        </div>
+        <div style="font-size:12.5px;color:var(--text-sub);line-height:1.7">
+          <strong>· 비판 댓글 (85%)</strong><br>
+          — "얍삽하게 넘기려는 대마왕들, 뻔뻔하다"<br>
+          — "룸싸롱에서 하던 짓을 아이에게 해놓고"<br>
+          — "욕먹어 마땅, 딸 있는 입장에서 미친놈"<br>
+          — "오빠라는 말만 한 게 아냐, 이모한테 미인이라고도"<br>
+          — "비난 받아 마땅, 이걸 편든다면 그게 더 문제"<br>
+          <br>
+          <strong>· 중립/복합 (15%)</strong><br>
+          — "정청래는 미친 거고 하정우는 정치초보라 대응력 부족" (분리 평가)<br>
+          — "그 동네들 맛간 지 오래" (클리앙·여시 비판)
+        </div>
+      </div>
+      <!-- 손털기 82쿡 -->
+      <div class="media-col">
+        <div class="media-col-title blue">82쿡 — 손털기 논란 (스크랩 2개 게시물)</div>
+        <div style="margin-bottom:14px">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px">
+            <span style="color:var(--red)">비판 약 38%</span>
+            <span style="color:var(--green)">옹호 약 45%</span>
+            <span style="color:var(--amber)">중립 17%</span>
+          </div>
+          <div style="height:10px;border-radius:20px;overflow:hidden;display:flex">
+            <div style="background:var(--red-mid);width:38%"></div>
+            <div style="background:#d1d5db;width:17%"></div>
+            <div style="background:var(--green-mid);width:45%"></div>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:5px">분석 댓글 약 55건 · 게시물 내 논쟁 형태</div>
+        </div>
+        <div style="font-size:12.5px;color:var(--text-sub);line-height:1.7">
+          <strong>· 비판 댓글 (38%)</strong><br>
+          — "기자들과는 손 안 터는데, 선택적 손털기"<br>
+          — "악수하고 면전에서 손 터는 건 매너가 아님"<br>
+          — "상인 손 더럽게 느꼈나, 기본이 안 된 사람"<br>
+          — "잘못한 건 짚어줘야 정치 질이 올라가죠"<br>
+          <br>
+          <strong>· 옹호 댓글 (45%)</strong><br>
+          — "고무장갑 낀 상인 악수 후 물기 제거, 악마의 편집"<br>
+          — "깔게 없어서 손털기에 절절 매달리는 것"<br>
+          — "억까, 트집이네요"<br>
+          — "하정우 꼭 당선되길, 인기 있으니 이런 거로 깐다"<br>
+          <br>
+          <strong>· 중립 (17%)</strong><br>
+          — "물기 때문에 터는 거 맞나보다, 중립" (사실 판단 유보)
+        </div>
+      </div>
+    </div>
+    <div style="padding:12px 20px;background:var(--amber-light);border-top:1px solid var(--border);font-size:12.5px;color:#78350f;line-height:1.65">
+      <strong>📌 시사점:</strong> 82쿡은 진보 성향 여성 커뮤니티임에도 <strong>오빠 논란에서는 비판이 압도적(85%)</strong>으로 나타났다. 손털기는 옹호가 소폭 우세(45%)하지만 비판도 38%로 혼재. 오빠 논란은 성인지 감수성 프레임이 강한 여성 이용자들에게 특히 부정적으로 수용됐음을 시사한다.
+    </div>
+  </div>
+
+  <!-- 대표 게시물 -->
+  <div class="community-posts-grid">
+
+    <!-- 82쿡 대표글 -->
+    <div class="post-card">
+      <div class="post-card-head">
+        <span class="post-site-badge badge-82">82쿡</span>
+        <span class="post-title">정청래 하정우, 사과를 이상하게 하네요? (5.4 00:30)</span>
+      </div>
+      <div class="post-card-body">
+        <div class="post-body-text">본인들이 어린아이에게 오빠라고 부르길 강요해서 욕먹은 건데, 본인들 말실수에 대해 사과하는 게 아니라, 왜 아이가 논란의 중심이 된 것에 대해 사과한다고 하죠? 아이가 무슨 논란의 중심이에요? 참나... 진짜 더 욕나오네요.</div>
+        <div class="post-comments">
+          <div class="post-comment"><span class="pc-tag pc-neg">비판</span>"얍삽하게 넘기려고 ㅉㅉ 민주당 니들은 정말 뻔뻔하다"</div>
+          <div class="post-comment"><span class="pc-tag pc-neg">비판</span>"룸싸롱에서 하던 짓을 아이에게... 미친 거지"</div>
+          <div class="post-comment"><span class="pc-tag pc-neg">비판</span>"초등생 이모한테 미인이라고 몇 번을 말하고... 민주당 저렇게 망합니다"</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 클리앙 대표글 -->
+    <div class="post-card">
+      <div class="post-card-head">
+        <span class="post-site-badge badge-clien">클리앙</span>
+        <span class="post-title">정청래, 하정우 왜 사과문 올려요??? (5.4 08:56) 댓글 23</span>
+      </div>
+      <div class="post-card-body">
+        <div class="post-body-text">사과도 상황 봐가면서 해야지. 이런 건에 대해서는 강하게 나가는 게 맞아요. 상대 후보쪽에서 꼬투리 잡아 네거티브 건데 이러면 한가발에게 지고 들어가는 거 밖에 안 됩니다.</div>
+        <div class="post-comments">
+          <div class="post-comment"><span class="pc-tag pc-pos">옹호</span>"사과하고 빨리 마무리 짓는 게 낫다. 오히려 사과 안 하면 더 안 좋아요" (공감 12)</div>
+          <div class="post-comment"><span class="pc-tag pc-neg">비판</span>"잘못하면 사과하는 걸 우리는 유치원에서 배웁니다. 걔네들처럼 할 거면 뭐하러 민주당에서 정치합니까" (공감 17)</div>
+          <div class="post-comment"><span class="pc-tag pc-neg">비판</span>"국힘에 대해 사소한 것도 가열차게 비판하시는 분들이 우리 진영엔 한없이 너그럽거나 흐린 눈을 하는 걸 볼 때마다..." (공감 6)</div>
+          <div class="post-comment"><span class="pc-tag pc-pos">논쟁</span>"이건 사과할 일이죠. 요즘 20~30 여성들의 젠더 감성을 전혀 이해 못하는 거에요" (공감 2)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 손털기 82쿡 -->
+    <div class="post-card">
+      <div class="post-card-head">
+        <span class="post-site-badge badge-82">82쿡</span>
+        <span class="post-title">젠장 하정우가 그리 무섭냐 (4.30 15:58) — 손털기 이슈</span>
+      </div>
+      <div class="post-card-body">
+        <div class="post-body-text">천하의 한동훈이 뭐가 그리 겁나서 손바닥 갖고 시비를... 쪼잔하게 굴지 말고. (하정우 방어 게시물)</div>
+        <div class="post-comments">
+          <div class="post-comment"><span class="pc-tag pc-neg">비판</span>"악수하고 손 터는 건 매너가 아니죠" (비판측)</div>
+          <div class="post-comment"><span class="pc-tag pc-pos">옹호</span>"공부도 잘했고 능력있고 찐 부산 태어나고 초중고 다 부산출신 — 능력있으니 별거 아닌 거로 까는 거죠"</div>
+          <div class="post-comment"><span class="pc-tag pc-pos">옹호</span>"상인이 물 묻은 고무장갑 끼고 악수하고 다음 악수 위해 손 비벼 털어내고 또 악수 — 이게 진실임"</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 손털기 클리앙 -->
+    <div class="post-card">
+      <div class="post-card-head">
+        <span class="post-site-badge badge-clien">클리앙</span>
+        <span class="post-title">"유권자가 벌레냐" 악수하고 손 턴 하정우에 국힘 십자포화 (4.30) 댓글 21</span>
+      </div>
+      <div class="post-card-body">
+        <div class="post-body-text">국민의힘 김재원 최고위원 "하 전 수석은 유권자를 벌레 취급하는 사람"이라고 비판. 포탈 댓글에서는 거의 대장동 급으로 화력 총집중해서 공격 중.</div>
+        <div class="post-comments">
+          <div class="post-comment"><span class="pc-tag pc-pos">반박</span>"매국당은 박근혜 악수거부 때 뭐라고 했던가요" (공감 12 — 박근혜 사진 첨부)</div>
+          <div class="post-comment"><span class="pc-tag pc-neg">비판</span>"하정우 저 행동은 실망이지만 국짐 너네가 할 말은 아니잖냐" (공감 2)</div>
+          <div class="post-comment"><span class="pc-tag pc-pos">팩트</span>"악마의 편집 — 고무장갑 낀 시민 세 명 악수 후 물기 제거 편집해 마지막만 공개" (공감 12)</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- 5. 종합 분석 -->
+  <div class="section-head mb-32">
+    <span class="section-num">05</span>
+    <h2>종합 분석 및 시사점</h2>
+  </div>
+
+  <div class="findings-grid">
+    <div class="finding-card">
+      <div class="finding-icon">📊</div>
+      <h4>이슈 강도: 손털기 > 오빠 (양적), 오빠 > 손털기 (질적)</h4>
+      <p>피크 언급량은 손털기(1,525건)가 오빠(675건)보다 2.3배 높으나, 댓글 비판 비율은 오빠(83%) 가 손털기(40%)보다 두 배 이상 높다. 손털기는 반박 여지가 있었지만 오빠 논란은 영상이 명확해 옹호 공간이 협소하다.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">⚧</div>
+      <h4>젠더 프레임 전환이 핵심 변수</h4>
+      <p>오빠 논란은 단순 실언을 넘어 '성인지 감수성'·'아동 성희롱' 프레임으로 빠르게 전환됐다. 민주당 전 성비위 사건(안희정·박원순·오거돈)과 연결되는 댓글이 고공감을 기록하며 이미지 축적 효과 발생.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">🎯</div>
+      <h4>정청래 대표 = 핵심 공격 대상, 하정우는 2차</h4>
+      <p>커뮤니티와 댓글 공통으로 정청래 대표에 대한 비판이 훨씬 많았다. 하정우는 "정치 초보"·"판단 부족"으로 일부 이해되는 반면, 정청래는 "당대표가 저러면 안 된다"는 기대 위반 프레임이 강했다.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">🔄</div>
+      <h4>연속 악재로 인한 피로 누적 우려</h4>
+      <p>손털기(4/30) → 오빠 논란(5/3) → 에르메스 넥타이(5/4)까지 단기간에 3건의 구설수가 연속으로 발생. 개별 이슈는 소강돼도 "하정우·정청래 코드"로 묶여 네거티브 캐릭터가 고착될 위험이 있다.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">🗳</div>
+      <h4>진보 지지층 내부 비판이 유의미</h4>
+      <p>클리앙·82쿡 등 진보 성향 커뮤니티에서도 자기객관화 촉구 댓글이 고공감을 받음. "국힘에 사소한 것도 비판하면서 우리 진영엔 너그럽다"는 내로남불 비판이 지지자 내부에서 제기된 점은 주목할 만하다.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">📍</div>
+      <h4>부산 북갑 선거 영향</h4>
+      <p>초대 이슈가 부산 지역 시장 상인(손털기)과 지역 유세 현장(오빠)에서 발생해 지역 유권자 이미지에 직접적 영향. 부산일보가 오빠 논란 기사 1건을 게재한 점에서 지역 언론의 관심도 확인됨.</p>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- FOOTER -->
+<footer class="page-footer">
+  <div>
+    <strong>6.3 지방선거 온라인 리포트</strong> | 발행: 팀스미스 (<a href="mailto:teamsmith0603@gmail.com">teamsmith0603@gmail.com</a>)
+  </div>
+  <div>
+    발행일: 2026년 5월 4일 | 데이터 기반 정성적 분석 | 네이버 뉴스 댓글 + 커뮤니티 반응
+  </div>
+</footer>
+
+</body>
+</html>

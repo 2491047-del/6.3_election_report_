@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>전북 민주당 경선 온라인 여론 분석 보고서</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-dark: #1a2744;
+    --blue-mid: #2d4a8a;
+    --blue-light: #4a72c4;
+    --accent-red: #e84444;
+    --accent-amber: #f5a623;
+    --accent-green: #3bb97a;
+    --accent-slate: #8899b4;
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text: #1a2744;
+    --text-muted: #5c6e8a;
+    --border: #dde4f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ─── HEADER ─── */
+  .report-header {
+    background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 60%, #3a5ca8 100%);
+    color: white;
+    padding: 40px 48px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .report-header::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .report-header::after {
+    content: '';
+    position: absolute; bottom: -80px; left: 30%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .header-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header-title {
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .header-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 24px;
+  }
+  .header-meta {
+    display: flex; gap: 24px; flex-wrap: wrap;
+  }
+  .meta-chip {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.9);
+    font-weight: 500;
+  }
+
+  /* ─── LAYOUT ─── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1; height: 1px;
+    background: var(--border);
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .mb-24 { margin-bottom: 24px; }
+  .mb-32 { margin-bottom: 32px; }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(26,39,68,0.06);
+  }
+  .card-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .card-title .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* ─── BACKGROUND BOX ─── */
+  .bg-box {
+    background: #eef2fb;
+    border-left: 4px solid var(--blue-light);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+  .bg-box-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue-light);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .bg-box p { font-size: 13px; line-height: 1.65; color: var(--text); }
+
+  /* ─── CONTROVERSY TIMELINE ─── */
+  .timeline {
+    display: flex; flex-direction: column; gap: 0;
+    position: relative;
+    padding-left: 24px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 8px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--blue-light), var(--accent-red));
+  }
+  .tl-item {
+    position: relative;
+    padding: 0 0 20px 24px;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute; left: -7px; top: 5px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--blue-light);
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px var(--blue-light);
+  }
+  .tl-item.red::before { background: var(--accent-red); box-shadow: 0 0 0 2px var(--accent-red); }
+  .tl-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; font-weight: 600;
+    color: var(--blue-light);
+    margin-bottom: 4px;
+  }
+  .tl-item.red .tl-date { color: var(--accent-red); }
+  .tl-desc { font-size: 13px; color: var(--text); line-height: 1.6; }
+
+  /* ─── STAT BOX ─── */
+  .stat-box {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 18px 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(26,39,68,0.06);
+  }
+  .stat-num {
+    font-size: 34px; font-weight: 900;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 11px; font-weight: 600;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  .stat-sub {
+    font-size: 11px; color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* ─── OPINION BAR ─── */
+  .opinion-bar-wrap { margin-bottom: 14px; }
+  .opinion-bar-label {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 5px;
+    font-size: 12px; font-weight: 600;
+  }
+  .opinion-bar-track {
+    height: 10px; border-radius: 6px;
+    background: #dde4f0;
+    overflow: hidden;
+  }
+  .opinion-bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.8s ease;
+  }
+  .bar-red { background: linear-gradient(90deg, var(--accent-red), #f07070); }
+  .bar-amber { background: linear-gradient(90deg, var(--accent-amber), #f7c76a); }
+  .bar-green { background: linear-gradient(90deg, var(--accent-green), #6fd4a8); }
+  .bar-blue { background: linear-gradient(90deg, var(--blue-light), #7ea8e0); }
+  .bar-slate { background: linear-gradient(90deg, var(--accent-slate), #b0c0d4); }
+
+  /* ─── PLATFORM CARD ─── */
+  .platform-card {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(26,39,68,0.06);
+  }
+  .platform-header {
+    padding: 14px 18px;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .platform-badge {
+    border-radius: 20px;
+    padding: 2px 10px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .platform-body { padding: 16px 18px; }
+  .platform-body p { font-size: 12px; line-height: 1.65; margin-bottom: 8px; color: var(--text); }
+  .platform-body p:last-child { margin-bottom: 0; }
+
+  /* ─── COMMENT PILL ─── */
+  .comment-block { margin-bottom: 12px; }
+  .comment-pill {
+    display: inline-block;
+    background: #f0f4ff;
+    border: 1px solid #ccd5ee;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #2d4a8a;
+    line-height: 1.5;
+    margin-bottom: 6px;
+    width: 100%;
+  }
+  .comment-pill.negative {
+    background: #fff2f2;
+    border-color: #f0c0c0;
+    color: #8b2020;
+  }
+  .comment-pill.neutral {
+    background: #f5f5f0;
+    border-color: #d8d8c8;
+    color: #555;
+  }
+  .comment-pill.positive {
+    background: #f0fff6;
+    border-color: #b0ddc4;
+    color: #1b6e3f;
+  }
+  .comment-source {
+    font-size: 10px; color: var(--text-muted);
+    font-style: italic; margin-left: 4px;
+  }
+
+  /* ─── VERDICT SECTION ─── */
+  .verdict-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .verdict-card {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .verdict-head {
+    padding: 14px 18px;
+    font-weight: 900; font-size: 14px;
+    color: white;
+  }
+  .verdict-head.issue1 { background: linear-gradient(90deg, #c0392b, #e74c3c); }
+  .verdict-head.issue2 { background: linear-gradient(90deg, #1f3c82, #2d5cc8); }
+  .verdict-body { background: white; padding: 16px 18px; }
+  .verdict-pie-row {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 10px;
+  }
+  .pie-label { font-size: 12px; font-weight: 600; min-width: 80px; }
+  .pie-pct {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 18px; font-weight: 700;
+    min-width: 44px;
+  }
+  .pie-bar-track {
+    flex: 1; height: 8px; border-radius: 4px;
+    background: #eee; overflow: hidden;
+  }
+  .pie-bar-fill {
+    height: 100%; border-radius: 4px;
+  }
+  .verdict-note { font-size: 11px; color: var(--text-muted); margin-top: 8px; line-height: 1.55; }
+
+  /* ─── NEWSPAPER GRID ─── */
+  .newspaper-row {
+    display: grid; grid-template-columns: 140px 1fr 100px;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .newspaper-row:last-child { border-bottom: none; }
+  .paper-name { font-weight: 700; font-size: 13px; }
+  .paper-lean-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; }
+  .paper-pct { text-align: right; font-size: 11px; color: var(--text-muted); }
+
+  /* ─── SUMMARY CHIPS ─── */
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11px; font-weight: 600;
+  }
+  .chip-red { background: #fdeaea; color: #c0392b; border: 1px solid #f0c0b0; }
+  .chip-blue { background: #e8eeff; color: #2d4a8a; border: 1px solid #b0c0e8; }
+  .chip-amber { background: #fff8e8; color: #a06010; border: 1px solid #e8d090; }
+  .chip-green { background: #e8f8ef; color: #1b6e3f; border: 1px solid #a0d8b8; }
+  .chip-slate { background: #f0f2f6; color: #5c6e8a; border: 1px solid #c8d0de; }
+
+  /* ─── OBSERVATION BOX ─── */
+  .obs-box {
+    background: linear-gradient(135deg, #f8faff, #eef2fb);
+    border: 1px solid #c8d6f0;
+    border-radius: 12px;
+    padding: 20px 24px;
+  }
+  .obs-title {
+    font-size: 13px; font-weight: 900;
+    color: var(--blue-dark);
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .obs-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .obs-list li {
+    display: flex; gap: 10px;
+    font-size: 12px; line-height: 1.65;
+    color: var(--text);
+  }
+  .obs-list li::before {
+    content: '▸';
+    color: var(--blue-light);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider { height: 1px; background: var(--border); margin: 32px 0; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .grid-2, .grid-3, .grid-4, .verdict-grid { grid-template-columns: 1fr; }
+    .report-header { padding: 24px; }
+    .container { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="report-header">
+  <div class="header-label">온라인 여론 모니터링 보고서</div>
+  <div class="header-title">전라북도 민주당 지사 경선<br>온라인 여론 동향 분석</div>
+  <div class="header-sub">이원택 '혐의없음' 처리 및 최종 후보 확정에 따른 반응 종합</div>
+  <div class="header-meta">
+    <span class="meta-chip">📅 모니터링 기간: 2026.04.08 ~ 04.14</span>
+    <span class="meta-chip">📡 수집 채널: 네이버 뉴스 댓글·커뮤니티 4개소</span>
+    <span class="meta-chip">🔑 핵심 키워드: 이원택·안호영·정청래·전북경선</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ① 배경 -->
+  <div class="mb-32">
+    <div class="section-title">① 사건 배경</div>
+    <div class="grid-2 mb-16">
+      <div class="bg-box">
+        <div class="bg-box-label">🔴 쟁점 1 — 이중 잣대 논란</div>
+        <p><strong>김관영</strong> (현 전북지사): 대리기사비 대납 의혹 → 당일 현장 조사 후 <strong>즉시 제명</strong><br><br>
+        <strong>이원택</strong> (친청·정청래 측근): 청년 식사비 대납 의혹 → 전화 조사 하루 만에 <strong>'혐의없음'</strong> 처리 후 경선 유지
+        </p>
+      </div>
+      <div class="bg-box">
+        <div class="bg-box-label">🔵 쟁점 2 — 경선 결과 수용 논란</div>
+        <p><strong>이원택</strong> 50.5% vs <strong>안호영</strong> 49.5% — 약 <strong>1%p 초박빙</strong>으로 이원택 확정<br><br>
+        안호영 의원은 '부실 감찰·공정성 위반'을 이유로 경선 재심·재감찰 촉구 및 <strong>국회 본청 단식 돌입</strong> (4.11~)
+        </p>
+      </div>
+    </div>
+    <div class="bg-box">
+      <div class="bg-box-label">🗝 프레이밍 이해</div>
+      <p><strong>이원택</strong> = 친청(親 정청래) 라인 &nbsp;|&nbsp; <strong>안호영</strong> = 친명(親 이재명) 라인<br>
+      댓글 속 '털래·쩔래·털묻었다' 등 → 정청래·이원택 비판 &nbsp;|&nbsp; '이언주·리박언주·뉴이재명' 비판 → 안호영 노선 비판<br>
+      안호영 낙선 이유로 이언주 등 반명 세력과의 연대 부정적 평가가 공존</p>
+    </div>
+  </div>
+
+  <!-- ② 핵심 지표 -->
+  <div class="mb-32">
+    <div class="section-title">② 핵심 여론 지표</div>
+    <div class="grid-4 mb-24">
+      <div class="stat-box">
+        <div class="stat-num" style="color:var(--accent-red)">~80%</div>
+        <div class="stat-label">'혐의없음' 처리<br>불신·불공정 여론</div>
+        <div class="stat-sub">네이버 뉴스 댓글 기반 추정</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" style="color:var(--accent-amber)">~70%</div>
+        <div class="stat-label">경선 결과 확정에<br>부정·찜찜 여론</div>
+        <div class="stat-sub">전체 채널 종합 추정</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" style="color:var(--blue-light)">1%p</div>
+        <div class="stat-label">경선 이원택 승리<br>초박빙 격차</div>
+        <div class="stat-sub">이원택 50.5 : 안호영 49.5</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" style="color:var(--accent-green)">4개</div>
+        <div class="stat-label">주요 모니터링<br>채널·커뮤니티</div>
+        <div class="stat-sub">뉴스·딴지·디시·재명이네</div>
+      </div>
+    </div>
+
+    <!-- 채널별 수집 현황 -->
+    <div class="card mb-24">
+      <div class="card-title"><span class="dot" style="background:var(--blue-light)"></span>채널별 수집 데이터 현황</div>
+      <div style="display:grid; grid-template-columns: repeat(4,1fr); gap:12px; margin-top:4px;">
+        <div style="background:#eef2fb; border-radius:10px; padding:14px 16px; border:1px solid var(--border);">
+          <div style="font-size:11px; font-weight:700; color:var(--blue-light); margin-bottom:6px;">📰 네이버 뉴스</div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <span style="font-size:12px; color:var(--text-muted);">분석 기사</span>
+            <span style="font-size:13px; font-weight:900; color:var(--text);">18건</span>
+          </div>
+          <div style="display:flex; justify-content:space-between;">
+            <span style="font-size:12px; color:var(--text-muted);">수집 댓글</span>
+            <span style="font-size:13px; font-weight:900; color:var(--accent-red);">571개</span>
+          </div>
+        </div>
+        <div style="background:#fff8f0; border-radius:10px; padding:14px 16px; border:1px solid #f5d9b0;">
+          <div style="font-size:11px; font-weight:700; color:#d4891a; margin-bottom:6px;">🧡 딴지일보 커뮤니티</div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <span style="font-size:12px; color:var(--text-muted);">수집 게시물</span>
+            <span style="font-size:13px; font-weight:900; color:var(--text);">10개</span>
+          </div>
+          <div style="display:flex; justify-content:space-between;">
+            <span style="font-size:12px; color:var(--text-muted);">수집 댓글</span>
+            <span style="font-size:13px; font-weight:900; color:var(--accent-red);">54개</span>
+          </div>
+        </div>
+        <div style="background:#f0fff6; border-radius:10px; padding:14px 16px; border:1px solid #b0ddc4;">
+          <div style="font-size:11px; font-weight:700; color:#2a8a56; margin-bottom:6px;">🟢 재명이네 카페</div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <span style="font-size:12px; color:var(--text-muted);">수집 게시물</span>
+            <span style="font-size:13px; font-weight:900; color:var(--text);">90개</span>
+          </div>
+          <div style="display:flex; justify-content:space-between;">
+            <span style="font-size:12px; color:var(--text-muted);">수집 댓글</span>
+            <span style="font-size:13px; font-weight:900; color:var(--text-muted);">제목만 수집</span>
+          </div>
+        </div>
+        <div style="background:#f0f4ff; border-radius:10px; padding:14px 16px; border:1px solid #c0cee8;">
+          <div style="font-size:11px; font-weight:700; color:var(--blue-light); margin-bottom:6px;">🔵 디시인사이드</div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <span style="font-size:12px; color:var(--text-muted);">확인 게시물</span>
+            <span style="font-size:13px; font-weight:900; color:var(--text);">200건+</span>
+          </div>
+          <div style="display:flex; justify-content:space-between;">
+            <span style="font-size:12px; color:var(--text-muted);">전수 검색 페이지</span>
+            <span style="font-size:13px; font-weight:900; color:var(--accent-red);">10p</span>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:10px; padding:8px 12px; background:#f8faff; border-radius:6px; font-size:11px; color:var(--text-muted);">
+        ※ 수집 기간: 2026.04.08~04.14 &nbsp;|&nbsp; 총 분석 기사 <strong>18건</strong>, 총 수집 댓글·반응 <strong>625개+</strong> (재명이네 카페 제목만 수집, 디시인사이드 댓글 수 제외)
+      </div>
+    </div>
+
+    <!-- 주요 이슈별 여론 비율 -->
+    <div class="verdict-grid mb-24">
+      <div class="verdict-card">
+        <div class="verdict-head issue1">🔴 이슈 1 — 이원택 '혐의없음' 처리</div>
+        <div class="verdict-body">
+          <div class="verdict-pie-row">
+            <div class="pie-label">불신·불공정</div>
+            <div class="pie-pct" style="color:var(--accent-red)">80%</div>
+            <div class="pie-bar-track"><div class="pie-bar-fill bar-red" style="width:80%"></div></div>
+          </div>
+          <div class="verdict-pie-row">
+            <div class="pie-label">중립·관망</div>
+            <div class="pie-pct" style="color:var(--accent-slate)">13%</div>
+            <div class="pie-bar-track"><div class="pie-bar-fill bar-slate" style="width:13%"></div></div>
+          </div>
+          <div class="verdict-pie-row">
+            <div class="pie-label">수용·지지</div>
+            <div class="pie-pct" style="color:var(--accent-green)">7%</div>
+            <div class="pie-bar-track"><div class="pie-bar-fill bar-green" style="width:7%"></div></div>
+          </div>
+          <div class="verdict-note">
+            김관영 즉시 제명과의 이중 잣대 비교가 핵심 비판 논거. "전화 조사 하루 만에 무혐의" 처리 방식 자체에 대한 불신이 압도적. 재명이네 카페·디시인사이드 모두 재감찰 요구 기류 강함.
+          </div>
+        </div>
+      </div>
+      <div class="verdict-card">
+        <div class="verdict-head issue2">🔵 이슈 2 — 이원택 최종 후보 확정</div>
+        <div class="verdict-body">
+          <div class="verdict-pie-row">
+            <div class="pie-label">부정·반발</div>
+            <div class="pie-pct" style="color:var(--accent-red)">55%</div>
+            <div class="pie-bar-track"><div class="pie-bar-fill bar-red" style="width:55%"></div></div>
+          </div>
+          <div class="verdict-pie-row">
+            <div class="pie-label">찜찜·냉소</div>
+            <div class="pie-pct" style="color:var(--accent-amber)">30%</div>
+            <div class="pie-bar-track"><div class="pie-bar-fill bar-amber" style="width:30%"></div></div>
+          </div>
+          <div class="verdict-pie-row">
+            <div class="pie-label">수용·지지</div>
+            <div class="pie-pct" style="color:var(--accent-green)">15%</div>
+            <div class="pie-bar-track"><div class="pie-bar-fill bar-green" style="width:15%"></div></div>
+          </div>
+          <div class="verdict-note">
+            이원택 본인을 적극 지지하는 목소리는 극소수. "어쩔 수 없다·두고 보자"식 냉소가 대세. 딴지일보 커뮤니티는 안호영 정치 노선(이언주 연대) 비판을 이유로 이원택 수용 성향.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ 채널별 반응 -->
+  <div class="mb-32">
+    <div class="section-title">③ 채널별 반응 분석</div>
+
+    <!-- 네이버 뉴스 댓글 -->
+    <div class="card mb-16">
+      <div class="card-title"><span class="dot" style="background:#03c75a"></span>네이버 뉴스 댓글 — 언론사별 반응 차이</div>
+
+      <div style="margin-bottom:16px">
+        <div class="newspaper-row" style="font-weight:700; font-size:11px; color:var(--text-muted); border-bottom:2px solid var(--border);">
+          <span>언론사</span><span>댓글 기조</span><span>비판강도</span>
+        </div>
+        <div class="newspaper-row">
+          <div><div class="paper-name">뉴시스</div><div style="font-size:10px;color:var(--text-muted)">식사비 대납 의혹·추가 고발</div></div>
+          <div>
+            <div class="opinion-bar-wrap" style="margin-bottom:4px">
+              <div class="opinion-bar-track"><div class="opinion-bar-fill bar-red" style="width:85%"></div></div>
+            </div>
+            <div style="font-size:10px;color:var(--text-muted)">"쩔래 최측근 이원택 수사하라" / "정청래때문에 민주당 망가져"</div>
+          </div>
+          <div class="paper-pct" style="color:var(--accent-red);font-weight:700">매우 강</div>
+        </div>
+        <div class="newspaper-row">
+          <div><div class="paper-name">중앙일보</div><div style="font-size:10px;color:var(--text-muted)">혐의없음 최고위 갈등·단식</div></div>
+          <div>
+            <div class="opinion-bar-wrap" style="margin-bottom:4px">
+              <div class="opinion-bar-track"><div class="opinion-bar-fill bar-red" style="width:75%"></div></div>
+            </div>
+            <div style="font-size:10px;color:var(--text-muted)">"정청래 최측근 봐주기" / "민주당 이중잣대" 비판 다수</div>
+          </div>
+          <div class="paper-pct" style="color:var(--accent-red);font-weight:700">강</div>
+        </div>
+        <div class="newspaper-row">
+          <div><div class="paper-name">SBS</div><div style="font-size:10px;color:var(--text-muted)">단식·재감찰 요구</div></div>
+          <div>
+            <div class="opinion-bar-wrap" style="margin-bottom:4px">
+              <div class="opinion-bar-track"><div class="opinion-bar-fill bar-amber" style="width:60%"></div></div>
+            </div>
+            <div style="font-size:10px;color:var(--text-muted)">비판+단식 실효성 회의 혼재 / 안호영 단식 냉소 일부</div>
+          </div>
+          <div class="paper-pct" style="color:var(--accent-amber);font-weight:700">중간</div>
+        </div>
+        <div class="newspaper-row">
+          <div><div class="paper-name">조선일보</div><div style="font-size:10px;color:var(--text-muted)">단식투쟁 보도</div></div>
+          <div>
+            <div class="opinion-bar-wrap" style="margin-bottom:4px">
+              <div class="opinion-bar-track"><div class="opinion-bar-fill bar-amber" style="width:50%"></div></div>
+            </div>
+            <div style="font-size:10px;color:var(--text-muted)">안호영 단식 회의론 강함 / 정청래 비판은 공통</div>
+          </div>
+          <div class="paper-pct" style="color:var(--accent-amber);font-weight:700">중간</div>
+        </div>
+        <div class="newspaper-row">
+          <div><div class="paper-name">경향신문</div><div style="font-size:10px;color:var(--text-muted)">이원택 후보 확정 속보</div></div>
+          <div>
+            <div class="opinion-bar-wrap" style="margin-bottom:4px">
+              <div class="opinion-bar-track"><div class="opinion-bar-fill bar-red" style="width:70%"></div></div>
+            </div>
+            <div style="font-size:10px;color:var(--text-muted)">"정청래 작품" / "전북도민 무시" / 정청래 퇴진 요구</div>
+          </div>
+          <div class="paper-pct" style="color:var(--accent-red);font-weight:700">강</div>
+        </div>
+        <div class="newspaper-row">
+          <div><div class="paper-name">연합뉴스</div><div style="font-size:10px;color:var(--text-muted)">재감찰·경선 무효화 요구</div></div>
+          <div>
+            <div class="opinion-bar-wrap" style="margin-bottom:4px">
+              <div class="opinion-bar-track"><div class="opinion-bar-fill bar-red" style="width:80%"></div></div>
+            </div>
+            <div style="font-size:10px;color:var(--text-muted)">"진짜 수박은 이원택·정청래" / "정청래 사퇴" 요구 다수</div>
+          </div>
+          <div class="paper-pct" style="color:var(--accent-red);font-weight:700">매우 강</div>
+        </div>
+        <div class="newspaper-row">
+          <div><div class="paper-name">더팩트</div><div style="font-size:10px;color:var(--text-muted)">무혐의·도덕성 잣대 논란</div></div>
+          <div>
+            <div class="opinion-bar-wrap" style="margin-bottom:4px">
+              <div class="opinion-bar-track"><div class="opinion-bar-fill bar-red" style="width:78%"></div></div>
+            </div>
+            <div style="font-size:10px;color:var(--text-muted)">"내편 유죄 니편 무죄" / 이원택·정청래 비판 주류</div>
+          </div>
+          <div class="paper-pct" style="color:var(--accent-red);font-weight:700">강</div>
+        </div>
+      </div>
+
+      <div class="obs-box">
+        <div class="obs-title">📌 네이버 댓글 종합 인사이트</div>
+        <ul class="obs-list">
+          <li>공통적으로 <strong>'정청래 계파 봐주기'</strong>가 핵심 비판 프레임으로 자리잡음 — 언론사 성향 불문 등장</li>
+          <li>보수 언론(조선)은 안호영 단식 자체에 대한 회의론이 상대적으로 강함. 진보 언론(경향·연합)은 이원택 비판 더 집중됨</li>
+          <li>"김관영 제명 vs 이원택 혐의없음" 이중 잣대 비교가 전 언론사 댓글에서 반복 등장 — 핵심 공분 포인트</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 커뮤니티 3개 -->
+    <div class="grid-3 mb-16">
+
+      <!-- 딴지일보 -->
+      <div class="platform-card">
+        <div class="platform-header" style="background:#fff8f0; border-bottom:2px solid #f5a623;">
+          <span>🧡 딴지일보 커뮤니티</span>
+        </div>
+        <div class="platform-body">
+          <div class="opinion-bar-wrap">
+            <div class="opinion-bar-label"><span>이원택 수용 경향</span><span style="color:var(--accent-amber)">60%</span></div>
+            <div class="opinion-bar-track"><div class="opinion-bar-fill bar-amber" style="width:60%"></div></div>
+          </div>
+          <div class="opinion-bar-wrap">
+            <div class="opinion-bar-label"><span>비판·우려 경향</span><span style="color:var(--accent-red)">40%</span></div>
+            <div class="opinion-bar-track"><div class="opinion-bar-fill bar-red" style="width:40%"></div></div>
+          </div>
+          <p><strong>수용 이유:</strong> 안호영의 이언주 등 반명 세력 연대를 문제 삼아 낙선이 당연하다는 논리. 이원택 당선을 "집단지성의 선택"으로 긍정 해석하는 글 다수</p>
+          <p><strong>비판 포인트:</strong> 이원택 식사비 의혹 자체는 비판. 의혹 있는 후보 공천에 대한 우려 공존</p>
+          <div class="chip-row" style="margin-top:8px">
+            <span class="chip chip-amber">이언주 연대 비판</span>
+            <span class="chip chip-slate">안호영 노선 문제제기</span>
+            <span class="chip chip-green">집단지성 프레임</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 디시인사이드 -->
+      <div class="platform-card">
+        <div class="platform-header" style="background:#f0f4ff; border-bottom:2px solid var(--blue-light);">
+          <span>🔵 디시인사이드</span>
+        </div>
+        <div class="platform-body">
+          <div class="opinion-bar-wrap">
+            <div class="opinion-bar-label"><span>'혐의없음' 불신</span><span style="color:var(--accent-red)">80%↑</span></div>
+            <div class="opinion-bar-track"><div class="opinion-bar-fill bar-red" style="width:82%"></div></div>
+          </div>
+          <div class="opinion-bar-wrap">
+            <div class="opinion-bar-label"><span>경선 결과 냉소</span><span style="color:var(--accent-amber)">65%</span></div>
+            <div class="opinion-bar-track"><div class="opinion-bar-fill bar-amber" style="width:65%"></div></div>
+          </div>
+          <p><strong>핵심 기조:</strong> '혐의없음' 처리 압도적 불신. 경찰 참석자 진술이 명백한데 무혐의 이해 불가라는 반응 지배적</p>
+          <p><strong>구도 관심:</strong> 이원택 개인보다 <strong>친명 vs 친청 갈등 구도</strong> 자체에 더 집중. 정청래가 이원택 보호한다는 인식 강함</p>
+          <p><strong>우려:</strong> "당선 후 유죄 나오면 보궐선거" 반복 등장</p>
+          <div class="chip-row" style="margin-top:8px">
+            <span class="chip chip-red">참석자 진술 무시 비판</span>
+            <span class="chip chip-blue">친명-친청 갈등 주목</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 재명이네 카페 -->
+      <div class="platform-card">
+        <div class="platform-header" style="background:#f0fff6; border-bottom:2px solid var(--accent-green);">
+          <span>🟢 재명이네 카페</span>
+        </div>
+        <div class="platform-body">
+          <div class="opinion-bar-wrap">
+            <div class="opinion-bar-label"><span>정청래 비판 기류</span><span style="color:var(--accent-red)">높음</span></div>
+            <div class="opinion-bar-track"><div class="opinion-bar-fill bar-red" style="width:75%"></div></div>
+          </div>
+          <div class="opinion-bar-wrap">
+            <div class="opinion-bar-label"><span>재감찰 요구 지지</span><span style="color:var(--accent-green)">높음</span></div>
+            <div class="opinion-bar-track"><div class="opinion-bar-fill bar-green" style="width:70%"></div></div>
+          </div>
+          <p><strong>게시물 제목 흐름:</strong> "이원택 또 터졌음", "쩔래야 니가 전북에 무슨 짓을 했는지", "털청래 속보인다", "이원택 제명시켜라" 등 <strong>이원택·정청래 비판</strong> 글 집중</p>
+          <p><strong>해석:</strong> 친명 커뮤니티는 정청래(친청) 비판이 곧 이원택 비판. 재감찰·경선 무효 지지가 주류</p>
+          <p><strong>참고:</strong> 게시물 제목만 수집, 댓글 반응 직접 확인 불가</p>
+          <div class="chip-row" style="margin-top:8px">
+            <span class="chip chip-red">정청래 이원택 비판</span>
+            <span class="chip chip-green">재감찰 지지</span>
+            <span class="chip chip-blue">친명 vs 친청 갈등</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 채널별 종합 코멘트 -->
+    <div style="background:linear-gradient(135deg,#1a2744 0%,#2d4a8a 100%); border-radius:12px; padding:20px 24px; margin-top:4px;">
+      <div style="font-size:11px; font-weight:700; letter-spacing:1.5px; color:rgba(255,255,255,0.5); margin-bottom:12px;">CHANNEL SUMMARY</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px;">
+        <div style="border-left:3px solid #f5a623; padding-left:14px;">
+          <div style="font-size:11px; font-weight:700; color:#f5a623; margin-bottom:6px;">뉴스 댓글 (보수 매체 중심)</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.85); line-height:1.65;">다수 매체 보도 중이나 반응이 활발한 것은 보수 성향 매체 위주. 민주당 지도부 및 정청래에 대한 조롱·비판이 주조를 이루며, 이원택 개인보다 당 운영 전반에 대한 불신이 표출되는 양상.</div>
+        </div>
+        <div style="border-left:3px solid #4a72c4; padding-left:14px;">
+          <div style="font-size:11px; font-weight:700; color:#7ea8e0; margin-bottom:6px;">진보 커뮤니티 (딴지)</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.85); line-height:1.65;">전반적인 언급량은 많지 않으며, 이원택 결과를 수용하거나 안호영 단식에 냉소적인 글이 혼재. 경선 자체의 정당성을 인정하는 목소리도 존재해 타 채널 대비 상대적 옹호 경향이 관찰됨.</div>
+        </div>
+        <div style="border-left:3px solid #3bb97a; padding-left:14px;">
+          <div style="font-size:11px; font-weight:700; color:#6fd4a8; margin-bottom:6px;">친명 커뮤니티 (재명이네)</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.85); line-height:1.65;">이원택·정청래에 대한 비판 강도가 가장 높음. 재감찰·경선 무효 요구가 주류이며, 친청 라인 봐주기에 대한 반발이 친명 지지층 내 분열로 이어지는 구도.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ④ 주요 댓글 샘플 -->
+  <div class="mb-32">
+    <div class="section-title">④ 대표 댓글 샘플</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:var(--accent-red)"></span>'혐의없음' 처리 관련 — 비판 여론</div>
+        <div class="comment-pill negative">"김관영 지사는 초스피드 제명, 이원택은 초스피드 혐의없음. 잣대는 누구에게도 공정하게 적용해야 한다" <span class="comment-source">— 경향신문 댓글</span></div>
+        <div class="comment-pill negative">"전화로 감찰을 해?? 에라이~~ 감찰 다시해라!! 공정하게!!" <span class="comment-source">— 안호영 단식 기사 댓글</span></div>
+        <div class="comment-pill negative">"경찰에서 참석자들 진술서가 빼박인데 왜 무혐의인지 이해 안 간다" <span class="comment-source">— 디시인사이드</span></div>
+        <div class="comment-pill negative">"친청은 살려주고, 친명은 단칼에 컷오프. 친청은 위반해도 괜찮다는 거냐" <span class="comment-source">— SBS 댓글</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:var(--blue-light)"></span>경선 결과 관련 — 부정·냉소 여론</div>
+        <div class="comment-pill negative">"식사비 대납 의혹 있는데도 정청래 라인이라 후보 됐다. 나중에 날아가면 도민들 피해는 뭐냐" <span class="comment-source">— 연합뉴스 댓글</span></div>
+        <div class="comment-pill neutral">"이원택이 도지사 당선되고 나서 유죄 뜨면 또 보궐이나" <span class="comment-source">— 디시인사이드</span></div>
+        <div class="comment-pill negative">"지지율 15%짜리가 후보라니? 전북도민을 무시하는 것" <span class="comment-source">— 경향신문 댓글</span></div>
+        <div class="comment-pill neutral">"전북경선이 뒤숭숭하지만 이 이상 큰일은 없지 않을까 — 이미 기울어졌다는 관망" <span class="comment-source">— 디시인사이드</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:var(--accent-amber)"></span>정청래 직접 비판 여론</div>
+        <div class="comment-pill negative">"정청래 당대표 된 이후 민주당이 너무 시끄럽다. 정말 다음 당대표 잘 뽑아야 할 듯" <span class="comment-source">— 중앙일보 댓글</span></div>
+        <div class="comment-pill negative">"이 지경인데 정청래는 모르쇠. 당지출내역 101억 어디다 썼는지 밝혀야" <span class="comment-source">— 뉴시스 댓글</span></div>
+        <div class="comment-pill negative">"이원택 식사 대납은 왜 그냥 넘어가니 청래야? 이원택 니 계파라서 봐주냐?" <span class="comment-source">— 중앙일보 댓글</span></div>
+        <div class="comment-pill negative">"정청래 최측근에게는 한없이 관대, 일 잘하는 친명은 단칼에 컷오프" <span class="comment-source">— 중앙일보 댓글</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:var(--accent-green)"></span>안호영·수용 측 여론 (소수)</div>
+        <div class="comment-pill positive">"안호영이 억울할 만하다. 이원택 빨리 재감찰해라" <span class="comment-source">— 디시인사이드 이재명합니다갤</span></div>
+        <div class="comment-pill neutral">"이원택 문제 있다 쳐도 경선 자체는 유효하지 않나 — 경선 절차 정당성 인정" <span class="comment-source">— 디시인사이드</span></div>
+        <div class="comment-pill neutral">"안호영이 되는 미래가 최악임 — 단식 불복에 부정적" <span class="comment-source">— 딴지일보 커뮤니티</span></div>
+        <div class="comment-pill positive">"이원택 진심·당심이 김심·흑심 제압 — 이원택 지지 소수 여론" <span class="comment-source">— 재명이네 카페</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑤ 타임라인 -->
+  <div class="mb-32">
+    <div class="section-title">⑤ 온라인 이슈 타임라인</div>
+    <div class="card">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">4월 8~9일</div>
+          <div class="tl-desc">이원택 식사비 대납 의혹 최초 부각 → 당 윤리감찰단 긴급 감찰 착수. <strong>'전화조사 하루만에 혐의없음'</strong> 결론에 온라인 술렁이기 시작. 재명이네 카페에 "이원택 또 터졌음" 등 게시물 급증</div>
+        </div>
+        <div class="tl-item red">
+          <div class="tl-date">4월 10일 — 최고 버즈량</div>
+          <div class="tl-desc">이원택 <strong>50.5 : 안호영 49.5</strong>로 경선 확정. 당일 수십 건 커뮤니티 게시물. "1%p 차이 쩔래감찰 이원택 승", "와 미치겠네요 이원택이라니" 등 충격 반응. 디시 하루 최대 게시물 집중</div>
+        </div>
+        <div class="tl-item red">
+          <div class="tl-date">4월 11일 — 단식 돌입</div>
+          <div class="tl-desc">안호영 의원 국회 본청 앞 단식 돌입 + 기자회견. 네이버 전 언론사 댓글 폭주. "정청래 사퇴하라" "이원택 재감찰하라" 댓글 최대치. 재명이네 카페 "지금 국회 앞" "안호영 이틀째 단식" 등 현황 공유글 다수</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">4월 12일</div>
+          <div class="tl-desc">KBS·전북참여연대 "이원택 재감찰·경선 무효화" 요구 보도. 추가 증거(단체 사진·쪼개기 결제) 등장. 안호영 지지자 삭발식. 문정복 최고위원 "조폭식 정치" 논란으로 갤러리 게시물 1,809 조회 기록</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">4월 13일</div>
+          <div class="tl-desc">이원택 추가 고발. 경선 재심 가능성 거의 없다는 분위기 우세. "이원택은 사실상 번복 가능성 없다"는 자체 진단 다수. 재명이네 카페 "친청 이원택 의혹 덮고 공천한 정청래 뻔뻔함" 등 게시물 계속</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">4월 14일 (현재)</div>
+          <div class="tl-desc">"전북경선이 뒤숭숭하지만 이 이상 큰일은 없을 것" — 관망 분위기 전환. 경선 결과 뒤집기 어렵다는 인식 확산. 수사 진행 여부에 대한 관심 유지</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑥ 종합 분석 -->
+  <div class="mb-32">
+    <div class="section-title">⑥ 종합 분석</div>
+    <div class="grid-2 mb-16">
+      <div class="obs-box">
+        <div class="obs-title">🔴 '혐의없음' 처리 여론 요약</div>
+        <ul class="obs-list">
+          <li>전 채널에서 <strong>압도적 불신·불공정 여론 (추정 80% 이상)</strong>. 재감찰 수용 여론은 극소수</li>
+          <li>핵심 논거: 김관영 당일 제명 vs 이원택 전화조사 하루 무혐의 — 절차적 이중 잣대</li>
+          <li>경찰 참석자 진술 존재에도 불구한 무혐의 결론에 대한 납득 불가 기류 지배적</li>
+          <li>정청래 특보(김슬지)가 대납 주체로 지목된 보도가 의혹 증폭에 핵심 역할</li>
+        </ul>
+      </div>
+      <div class="obs-box">
+        <div class="obs-title">🔵 경선 결과 확정 여론 요약</div>
+        <ul class="obs-list">
+          <li>이원택 적극 지지 여론 극소. <strong>찜찜함·냉소·관망이 약 85%</strong> 차지</li>
+          <li>딴지일보만 이원택 수용 성향 (안호영 노선 문제 이유) — 채널 성향 차이 뚜렷</li>
+          <li>"당선 후 유죄 → 보궐선거" 우려 반복 — 미래 리스크에 대한 냉정한 시각</li>
+          <li>1%p 초박빙 자체가 '정상이면 이원택이 지고도 남는다'는 인식 형성에 기여</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot" style="background:var(--accent-amber)"></span>기타 주목 포인트</div>
+      <div class="chip-row">
+        <span class="chip chip-red">이중잣대가 핵심 공분</span>
+        <span class="chip chip-blue">친명 vs 친청 갈등 가시화</span>
+        <span class="chip chip-amber">전북 도민 자존심 상처 감정</span>
+        <span class="chip chip-slate">안호영 단식 실효성 회의론도 존재</span>
+        <span class="chip chip-red">정청래 직접 사퇴 요구 확산</span>
+        <span class="chip chip-green">재감찰·경선 재심 요구 다수</span>
+        <span class="chip chip-slate">이원택 낮은 전국 인지도 확인</span>
+        <span class="chip chip-blue">수사 진행 여부 지속 관심</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; color:var(--text-muted); font-size:11px; padding-bottom:16px;">
+    본 보고서는 2026.04.08~04.14 수집 자료 기반 분석이며, 정량 수치는 댓글 스코어링 기반 추정치임
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>팀스미스의 6.3 지방선거 온라인 리포트 | 2026.05.05</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f5f7fb;
+  --white: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-sub: #475569;
+  --text-muted: #94a3b8;
+  --blue: #1d4ed8;
+  --blue-light: #eff6ff;
+  --blue-mid: #3b82f6;
+  --red: #dc2626;
+  --red-light: #fef2f2;
+  --red-mid: #f87171;
+  --green: #15803d;
+  --green-light: #f0fdf4;
+  --green-mid: #4ade80;
+  --amber: #b45309;
+  --amber-light: #fffbeb;
+  --amber-mid: #fbbf24;
+  --indigo: #4338ca;
+  --indigo-light: #eef2ff;
+  --gray-light: #f1f5f9;
+  --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.04);
+}
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ── HEADER ── */
+.site-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+}
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 66px;
+}
+.logo {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.logo em { color: var(--text); font-style: normal; }
+.header-meta { font-size: 11px; color: var(--text-muted); text-align: right; line-height: 1.5; }
+.header-meta a { color: var(--blue); text-decoration: none; }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, #0c1445 0%, #1e3a8a 55%, #1d4ed8 100%);
+  padding: 48px 40px 40px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  left: -80px; bottom: -80px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.03);
+  pointer-events: none;
+}
+.hero-inner { max-width: 1080px; margin: 0 auto; position: relative; z-index: 1; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 14px;
+}
+.hero-eyebrow::before {
+  content: ''; display: inline-block;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--amber-mid);
+}
+.hero h1 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 26px; font-weight: 700; line-height: 1.4;
+  margin-bottom: 10px; color: #fff;
+}
+.hero-sub {
+  font-size: 13px; color: rgba(255,255,255,.5);
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.hero-tag {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.18);
+  padding: 2px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 600;
+}
+
+/* ── 배경 이슈 박스 ── */
+.context-bar {
+  background: #1e3a8a;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  padding: 12px 40px;
+  font-size: 12.5px;
+  color: rgba(255,255,255,.7);
+}
+.context-bar-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.context-bar strong { color: rgba(255,255,255,.95); }
+
+/* ── CONTAINER ── */
+.container { max-width: 1080px; margin: 0 auto; padding: 40px 40px 80px; }
+
+/* ── SECTION HEAD ── */
+.section-head { margin-bottom: 22px; padding-bottom: 12px; border-bottom: 2px solid var(--border); display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.section-num { font-size: 11px; font-weight: 900; color: var(--blue); background: var(--blue-light); padding: 2px 9px; border-radius: 20px; letter-spacing: 1px; flex-shrink: 0; }
+.section-head h2 { font-family: 'Noto Serif KR', serif; font-size: 19px; font-weight: 700; }
+.section-head .note { font-size: 11px; color: var(--text-muted); margin-left: auto; }
+.mb-40 { margin-bottom: 40px; }
+.mb-28 { margin-bottom: 28px; }
+hr.divider { border: none; border-top: 1px dashed var(--border); margin: 40px 0; }
+
+/* ── STAT CARDS ── */
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+.stat-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); }
+.stat-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 7px; }
+.stat-value { font-size: 26px; font-weight: 900; line-height: 1; margin-bottom: 4px; }
+.stat-sub { font-size: 11px; color: var(--text-muted); }
+.c-blue { color: var(--blue); } .c-red { color: var(--red); } .c-amber { color: var(--amber); } .c-green { color: var(--green); } .c-indigo { color: var(--indigo); }
+
+/* ── 정보량 추이 차트 ── */
+.trend-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 24px; box-shadow: var(--shadow); margin-bottom: 28px; }
+.trend-title { font-size: 13px; font-weight: 700; color: var(--text-sub); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+.trend-title span { font-size: 11px; font-weight: 400; color: var(--text-muted); }
+.chart-wrap { overflow-x: auto; }
+.chart-cols { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; min-width: 420px; }
+.chart-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.bar-wrap { display: flex; align-items: flex-end; height: 140px; }
+.bar {
+  width: 40px; border-radius: 6px 6px 0 0; min-height: 3px;
+  display: flex; align-items: flex-start; justify-content: center;
+  padding-top: 5px; font-size: 11px; font-weight: 700; color: #fff;
+  background: var(--blue-mid);
+  transition: opacity .2s;
+}
+.bar:hover { opacity: .85; }
+.bar.peak { background: var(--red-mid); }
+.bar.today { background: #94a3b8; }
+.bar-date { font-size: 11px; color: var(--text-muted); text-align: center; line-height: 1.4; }
+.trend-note { font-size: 12px; color: var(--text-sub); background: var(--indigo-light); border-radius: 8px; padding: 10px 14px; margin-top: 16px; line-height: 1.65; }
+
+/* ── 프레이밍 분석 ── */
+.framing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 28px; }
+.frame-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+.frame-head { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
+.frame-icon { font-size: 16px; }
+.frame-title { font-size: 13px; font-weight: 800; }
+.frame-cnt { margin-left: auto; font-size: 11px; color: var(--text-muted); background: var(--gray-light); padding: 2px 8px; border-radius: 20px; }
+.frame-body { padding: 12px 16px; }
+.frame-body p { font-size: 12.5px; line-height: 1.7; color: var(--text-sub); margin-bottom: 8px; }
+.frame-body p:last-child { margin-bottom: 0; }
+.frame-examples { border-top: 1px solid var(--border); background: var(--gray-light); padding: 10px 16px; font-size: 11.5px; color: var(--text-muted); line-height: 1.65; }
+.frame-example-tag { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 8px; margin-right: 4px; }
+.tag-neutral { background: var(--indigo-light); color: var(--indigo); }
+.tag-progress { background: var(--green-light); color: var(--green); }
+.tag-critical { background: var(--red-light); color: var(--red); }
+.tag-concern { background: var(--amber-light); color: var(--amber); }
+
+/* ── 긍부정 분포 ── */
+.sentiment-box { background: var(--white); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 28px; }
+.sent-head { padding: 16px 22px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sent-title { font-size: 14px; font-weight: 800; }
+.sent-chips { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+.sent-chip { font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 20px; }
+.chip-media { background: var(--blue-light); color: var(--blue); }
+.chip-comment { background: var(--indigo-light); color: var(--indigo); }
+.chip-valid { background: var(--green-light); color: var(--green); }
+.sent-body { padding: 20px 22px; }
+.senti-label-row { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 7px; }
+.senti-stack { height: 14px; border-radius: 20px; overflow: hidden; display: flex; margin-bottom: 6px; }
+.ss-neg { background: var(--red-mid); }
+.ss-pos { background: var(--green-mid); }
+.ss-neu { background: #cbd5e1; }
+.senti-sub { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+.sent-note { background: var(--gray-light); border-top: 1px solid var(--border); padding: 12px 22px; font-size: 12.5px; color: var(--text-sub); line-height: 1.65; }
+
+/* ── 댓글 섹션 ── */
+.comments-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+.comment-col-title { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+.comment-col-title::before { content: ''; width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.ccol-neg::before { background: var(--red-mid); }
+.ccol-pos::before { background: var(--green-mid); }
+.comment-bubble { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; box-shadow: var(--shadow); font-size: 13px; line-height: 1.65; color: var(--text-sub); }
+.comment-bubble:last-child { margin-bottom: 0; }
+.comment-meta { display: flex; align-items: center; gap: 6px; margin-top: 7px; font-size: 11px; color: var(--text-muted); flex-wrap: wrap; }
+.comment-score { border-radius: 20px; padding: 1px 8px; font-weight: 700; font-size: 10px; }
+.cs-red { color: var(--red); background: var(--red-light); }
+.cs-blue { color: var(--blue); background: var(--blue-light); }
+.sent-tag { font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 10px; }
+.st-neg { background: var(--red-light); color: var(--red); }
+.st-pos { background: var(--green-light); color: var(--green); }
+.st-neu { background: var(--amber-light); color: var(--amber); }
+
+/* ── 커뮤니티 ── */
+.community-summary { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 20px 24px; box-shadow: var(--shadow); margin-bottom: 20px; }
+.community-summary h4 { font-size: 13px; font-weight: 700; color: var(--text-sub); margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.vol-row { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+.vol-row:last-child { border-bottom: none; }
+.vol-num { font-size: 11px; font-weight: 800; color: var(--text-muted); width: 18px; flex-shrink: 0; margin-top: 1px; }
+.vol-site { font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 10px; flex-shrink: 0; margin-top: 2px; }
+.vs-ddanji { background: #dbeafe; color: #1d4ed8; }
+.vs-slr { background: #f3e8ff; color: #7c3aed; }
+.vs-bobae { background: #fef9c3; color: #b45309; }
+.vs-82 { background: #fee2e2; color: #b91c1c; }
+.vol-title { flex: 1; color: var(--text-sub); line-height: 1.5; }
+.vol-hot { color: var(--red); font-weight: 700; }
+
+.community-contrast { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+.contrast-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; box-shadow: var(--shadow); }
+.contrast-card h4 { font-size: 13px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+.contrast-card ul { list-style: none; font-size: 12.5px; color: var(--text-sub); line-height: 1.7; }
+.contrast-card ul li::before { content: '·'; margin-right: 5px; font-weight: 700; }
+.contrast-card ul li { padding: 3px 0; border-bottom: 1px solid var(--border); }
+.contrast-card ul li:last-child { border-bottom: none; }
+
+/* ── 비교 분석 ── */
+.compare-table { background: var(--white); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 28px; }
+.compare-thead { display: grid; grid-template-columns: 180px 1fr 1fr; background: var(--gray-light); border-bottom: 1px solid var(--border); }
+.compare-th { padding: 10px 16px; font-size: 11px; font-weight: 800; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+.compare-row { display: grid; grid-template-columns: 180px 1fr 1fr; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+.compare-row:last-child { border-bottom: none; }
+.compare-row:nth-child(even) { background: var(--gray-light); }
+.compare-cell { padding: 10px 16px; color: var(--text-sub); line-height: 1.6; }
+.compare-cell.label { font-weight: 700; color: var(--text); }
+
+/* ── 종합 분석 ── */
+.findings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 28px; }
+.finding-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; box-shadow: var(--shadow); }
+.finding-icon { font-size: 20px; margin-bottom: 8px; }
+.finding-card h4 { font-size: 13px; font-weight: 800; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+.finding-card p { font-size: 12.5px; line-height: 1.65; color: var(--text-sub); }
+
+/* ── FOOTER ── */
+.page-footer { background: var(--white); border-top: 1px solid var(--border); padding: 20px 40px; font-size: 11px; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.page-footer a { color: var(--blue); text-decoration: none; }
+
+/* ── MOBILE ── */
+@media (max-width: 640px) {
+  .site-header { padding: 0 16px; }
+  .hero { padding: 28px 16px; }
+  .hero h1 { font-size: 20px; }
+  .context-bar { padding: 10px 16px; }
+  .container { padding: 24px 16px 60px; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .framing-grid { grid-template-columns: 1fr; }
+  .comments-2col { grid-template-columns: 1fr; }
+  .community-contrast { grid-template-columns: 1fr; }
+  .compare-thead, .compare-row { grid-template-columns: 1fr; }
+  .compare-th:first-child, .compare-cell.label { background: var(--indigo-light); }
+  .findings-grid { grid-template-columns: 1fr; }
+  .page-footer { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">팀스미스의 <em>6.3 지방선거 온라인 리포트</em></div>
+    <div class="header-meta">
+      발행: 팀스미스<br>
+      <a href="mailto:teamsmith0603@gmail.com">teamsmith0603@gmail.com</a> &nbsp;|&nbsp; 2026년 5월 5일 (화)
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">이슈 분석 · 2026.05.04~05</div>
+    <h1>이재명 대통령 '조작기소 특검 숙의' 발언<br>온라인 반응 종합 분석</h1>
+    <div class="hero-sub">
+      <span class="hero-tag">정보량 추이</span>
+      <span class="hero-tag">언론 프레이밍</span>
+      <span class="hero-tag">네이버 뉴스 댓글</span>
+      <span class="hero-tag">커뮤니티 반응</span>
+      <span>6.3 지방선거 한 달 전 민감 이슈</span>
+    </div>
+  </div>
+</div>
+
+<!-- 배경 설명 -->
+<div class="context-bar">
+  <div class="context-bar-inner">
+    <span>📌</span>
+    <span><strong>배경:</strong> 이재명 대통령은 5월 4일 홍익표 정무수석을 통해 더불어민주당이 추진 중인 '윤석열 정권 조작기소 특검법'에 대해 "특검을 통한 진실 규명은 반드시 해야 할 일"이라면서도 <strong>"구체적 시기·절차는 국민 의견 수렴과 숙의 과정을 거쳐 여당이 판단해 달라"</strong>고 밝혔다. 공소취소 권한을 특검에 부여하는 법안 내용이 야권의 '셀프 죄 지우기' 비판과 맞물리며 지방선거 한 달 전 정국의 최대 쟁점으로 부상했다.</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 01 정보량 추이 -->
+  <div class="section-head mb-28">
+    <span class="section-num">01</span>
+    <h2>정보량 추이 — 이슈 집중도 분석</h2>
+    <span class="note">검색어: 이재명 + 조작기소 | 기간: 5/1~5/5</span>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">5일간 총 언급량</div>
+      <div class="stat-value c-blue">6,218</div>
+      <div class="stat-sub">5/1~5/5 누적 정보량</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">피크일 언급량</div>
+      <div class="stat-value c-red">2,770</div>
+      <div class="stat-sub">5/4 — 발언 당일 급등</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">발언 전 평균</div>
+      <div class="stat-value c-amber">938</div>
+      <div class="stat-sub">5/1~5/3 일평균 (기저치)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">발언 당일 증폭배율</div>
+      <div class="stat-value c-indigo">2.95×</div>
+      <div class="stat-sub">기저치 대비 5/4 증가</div>
+    </div>
+  </div>
+
+  <div class="trend-card mb-40">
+    <div class="trend-title">
+      일별 정보량 추이
+      <span>수집일자 기준 · 이재명 + 조작기소 검색</span>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-cols">
+        <!-- 5/1 -->
+        <div class="chart-col">
+          <div class="bar-wrap">
+            <div class="bar" style="height:51px">983</div>
+          </div>
+          <div class="bar-date">5/1<br><small style="color:#94a3b8">기저</small></div>
+        </div>
+        <!-- 5/2 -->
+        <div class="chart-col">
+          <div class="bar-wrap">
+            <div class="bar" style="height:37px">718</div>
+          </div>
+          <div class="bar-date">5/2<br><small style="color:#94a3b8">기저</small></div>
+        </div>
+        <!-- 5/3 -->
+        <div class="chart-col">
+          <div class="bar-wrap">
+            <div class="bar" style="height:58px">1,114</div>
+          </div>
+          <div class="bar-date">5/3<br><small style="color:#94a3b8">기저</small></div>
+        </div>
+        <!-- 5/4 피크 -->
+        <div class="chart-col">
+          <div class="bar-wrap">
+            <div class="bar peak" style="height:140px">2,770</div>
+          </div>
+          <div class="bar-date">5/4<br><small style="color:#f87171;font-weight:700">발언일 ↑</small></div>
+        </div>
+        <!-- 5/5 -->
+        <div class="chart-col">
+          <div class="bar-wrap">
+            <div class="bar today" style="height:33px">633</div>
+          </div>
+          <div class="bar-date">5/5<br><small style="color:#94a3b8">수집중</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="trend-note">
+      📊 <strong>분석:</strong> 5월 4일 홍익표 정무수석의 춘추관 브리핑 직후 정보량이 2,770건으로 급등하며 5일간 최고치를 기록했다. 발언 전 3일 평균(938건) 대비 <strong>약 2.95배</strong> 증폭됐다. 5월 5일은 어린이날 공휴일 수집 중 데이터로 낮게 나타나고 있다. 이슈가 선거 1달 전 집중 분출됐다는 점에서 단기 소강 후 재점화 가능성도 있다.
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 02 언론 프레이밍 분석 -->
+  <div class="section-head mb-28">
+    <span class="section-num">02</span>
+    <h2>언론 프레이밍 분석</h2>
+    <span class="note">분석 기사: 약 35건+ | 주요 언론사 30개 이상</span>
+  </div>
+
+  <div class="framing-grid mb-40">
+
+    <div class="frame-card">
+      <div class="frame-head">
+        <span class="frame-icon">🛡️</span>
+        <span class="frame-title" style="color:var(--indigo)">① 속도조절·신중론 프레임</span>
+        <span class="frame-cnt">중립·진보 언론 다수 · 약 10건</span>
+      </div>
+      <div class="frame-body">
+        <p>이 대통령의 발언을 "지방선거를 앞두고 보수 결집 우려를 의식한 속도 조절 주문"으로 해석. 특검 자체의 필요성은 인정하되 시기를 조율하는 합리적 행보로 묘사. '스스로 견제' '완급 조절' 등 긍정적 표현 사용.</p>
+        <p>민주당이 이미 지선 후 처리 쪽으로 무게를 싣고 있다는 후속 보도로 연결.</p>
+      </div>
+      <div class="frame-examples">
+        <span class="frame-example-tag tag-neutral">사례</span>머니투데이 "스스로 견제하는 李대통령" · MBC "신중 처리 주문" · 서울경제 "속도조절 기류"
+      </div>
+    </div>
+
+    <div class="frame-card">
+      <div class="frame-head">
+        <span class="frame-icon">⚖️</span>
+        <span class="frame-title" style="color:var(--red)">② 셀프 죄 지우기·공소취소 프레임</span>
+        <span class="frame-cnt">보수 언론·야권 중심 · 약 12건</span>
+      </div>
+      <div class="frame-body">
+        <p>특검법 내 '공소취소 권한'을 핵심으로 부각. 이 대통령의 대장동 등 본인 관련 사건이 포함돼 있음을 강조하며 "자신의 죄를 스스로 지우려는 위헌적 시도"로 규정. 국힘 송언석 '조삼모사 사기극', '사법쿠데타' 등 강경 수사 사용.</p>
+        <p>조응천(개혁신당) 등 범야권이 특검 저지 공동전선 구축 과정을 부각.</p>
+      </div>
+      <div class="frame-examples">
+        <span class="frame-example-tag tag-critical">사례</span>뉴데일리 "공소취소 특검 공식화" · 조선일보 "공소취소 특검 메시지" · KBS "'탄핵 사유' vs '시대적 소명'"
+      </div>
+    </div>
+
+    <div class="frame-card">
+      <div class="frame-head">
+        <span class="frame-icon">🗳️</span>
+        <span class="frame-title" style="color:var(--amber)">③ 지방선거 악재·보수 결집 프레임</span>
+        <span class="frame-cnt">중도·분석 기사 중심 · 약 8건</span>
+      </div>
+      <div class="frame-body">
+        <p>조작기소 특검 이슈가 지방선거를 한 달 앞두고 보수 결집의 마중물이 될 수 있다는 분석 프레임. 이재명·여당 지지율의 동반 하락(2주 연속)과 연결지어 "중도층 피로감"을 핵심 원인으로 지목.</p>
+        <p>이 대통령의 숙의 주문도 지선을 앞둔 전략적 계산으로 해석.</p>
+      </div>
+      <div class="frame-examples">
+        <span class="frame-example-tag tag-concern">사례</span>뉴스1 "보수 결집 마중물?" · 디지털타임스 "지지율 동반 하락, 피로감" · 서울신문 "지방선거 망할라"
+      </div>
+    </div>
+
+    <div class="frame-card">
+      <div class="frame-head">
+        <span class="frame-icon">📜</span>
+        <span class="frame-title" style="color:var(--green)">④ 사법 정의·내란 청산 프레임</span>
+        <span class="frame-cnt">진보 언론·여권 중심 · 약 7건</span>
+      </div>
+      <div class="frame-body">
+        <p>조작기소 특검을 "윤석열 정권 검찰의 불법 수사를 바로잡는 시대적 과제"로 규정. 특검의 필요성을 전면에 내세우고, 이 대통령의 숙의 주문은 민주적 절차를 존중하는 신중한 행보로 묘사.</p>
+        <p>민주당 원내 입장("지극히 일반적이고 상식적인 말씀")을 주로 인용.</p>
+      </div>
+      <div class="frame-examples">
+        <span class="frame-example-tag tag-progress">사례</span>경향신문 "누구도 자신의 사건에서 재판관이 될 수 없다" 칼럼 · 한겨레 "절차 신중한 검토 주문" · 전라일보 "속도조절 기류"
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- 03 네이버 뉴스 댓글 -->
+  <div class="section-head mb-28">
+    <span class="section-num">03</span>
+    <h2>네이버 뉴스 댓글 긍부정 분포</h2>
+    <span class="note">클린봇 삭제 댓글 제외 처리</span>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">분석 언론사</div>
+      <div class="stat-value c-blue">21개사</div>
+      <div class="stat-sub">MBC·KBS·JTBC·조선·경향·동아 외</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">총 유효 댓글</div>
+      <div class="stat-value c-indigo">2,534건</div>
+      <div class="stat-sub">클린봇 300건 제외 (전체 2,834건)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">최고 공감 댓글</div>
+      <div class="stat-value c-blue">공감 576</div>
+      <div class="stat-sub">"조작수사 못하도록 특검 엄벌"</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">비판 최고 공감</div>
+      <div class="stat-value c-red">공감 137</div>
+      <div class="stat-sub">"판결 받았으면 감옥 가야지"</div>
+    </div>
+  </div>
+
+  <!-- 전체 긍부정 -->
+  <div class="sentiment-box mb-28">
+    <div class="sent-head">
+      <span class="sent-title">전체 댓글 긍부정 분포 — 공감수 가중치 반영</span>
+      <div class="sent-chips">
+        <span class="sent-chip chip-media">21개 언론사</span>
+        <span class="sent-chip chip-comment">총 2,834건</span>
+        <span class="sent-chip chip-valid">유효 2,534건</span>
+      </div>
+    </div>
+    <div class="sent-body">
+      <div class="senti-label-row">
+        <span style="color:var(--red);font-weight:800">반대·비판 (셀프면죄·재판 회피) 약 57%</span>
+        <span style="color:var(--amber);font-weight:700">중립 6%</span>
+        <span style="color:var(--green);font-weight:800">지지·공감 (특검 엄벌 촉구) 약 37%</span>
+      </div>
+      <div class="senti-stack">
+        <div class="ss-neg" style="width:57%"></div>
+        <div class="ss-neu" style="width:6%"></div>
+        <div class="ss-pos" style="width:37%"></div>
+      </div>
+      <div class="senti-sub" style="margin-top:6px">* 21개 언론사 전체 댓글 공감수 합산 가중치 적용 · 클린봇 삭제 제외<br>
+      * 분석 언론사: MBC·KBS·JTBC·부산일보·한국경제·중앙일보·한국일보·채널A·헤럴드경제·아이뉴스24·경향신문·한겨레·한경비즈니스·조선일보·매일신문·디지털타임스·경기일보·MBN·SBS·동아일보 외</div>
+    </div>
+    <div class="sent-note">
+      📌 <strong>주의:</strong> 전체 합산 기준으로는 비판이 우세하나, 진보 성향 채널(MBC·KBS·JTBC 등)에서는 지지 댓글이 최고 공감을 받고, 보수·중도 채널(조선·매일·MBN 등)에서는 비판 댓글이 상위를 점령해 <strong>채널별 여론이 완전히 역전</strong>된다. 단일 수치보다 채널 편향을 감안한 해석이 필요하다.
+    </div>
+  </div>
+
+  <!-- 주요 댓글 -->
+  <div class="comments-2col mb-40">
+    <div>
+      <div class="comment-col-title ccol-pos">지지·공감 주요 댓글</div>
+      <div class="comment-bubble">
+        <span class="sent-tag st-pos">지지</span> 다시는 조작수사 못하도록 특검으로 엄벌에 처해야 된다.
+        <div class="comment-meta"><span class="comment-score cs-blue">공감 576 / 비공감 175</span></div>
+      </div>
+      <div class="comment-bubble">
+        <span class="sent-tag st-pos">지지</span> 국민의 뜻은 조작수사 한 검사들을 모조리 처벌하고 다시는 이런 일이 일어나지 않도록 하는 것 입니다.
+        <div class="comment-meta"><span class="comment-score cs-blue">공감 318 / 비공감 100</span></div>
+      </div>
+      <div class="comment-bubble">
+        <span class="sent-tag st-pos">지지</span> 무조건 해야할 중요한 특검 수사이다. 윤석열, 개검, 국짐당이 얽혀있는 국기 문란사건이다.
+        <div class="comment-meta"><span class="comment-score cs-blue">공감 109 / 비공감 56</span></div>
+      </div>
+      <div class="comment-bubble">
+        <span class="sent-tag st-pos">지지</span> 조작수사는 살인 못지 않은 중범죄. 증거를 조작한 검사들을 중형에 처해야 정의가 선다.
+        <div class="comment-meta"><span class="comment-score cs-blue">공감 85 / 비공감 34</span></div>
+      </div>
+      <div class="comment-bubble">
+        <span class="sent-tag st-pos">지지</span> 정치적 고려하지마. 아닌건 아닌 거야. 나쁜 놈들에게 자비란 재범하라는 격려야.
+        <div class="comment-meta"><span class="comment-score cs-blue">공감 60 / 비공감 20</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="comment-col-title ccol-neg">반대·비판 주요 댓글</div>
+      <div class="comment-bubble">
+        <span class="sent-tag st-neg">비판</span> 저 뻔뻔한 언행봐라. 판결 받았으면 감옥 가야지. 다수 개들 힘을 빌어 기소 중지 시키려고. 국민이 용서 못 한다.
+        <div class="comment-meta"><span class="comment-score cs-red">공감 137 / 비공감 93</span></div>
+      </div>
+      <div class="comment-bubble">
+        <span class="sent-tag st-neg">비판</span> 조작기소는 무슨? 이재명은 떳떳하면 재판 받아라~
+        <div class="comment-meta"><span class="comment-score cs-red">공감 123 / 비공감 62</span></div>
+      </div>
+      <div class="comment-bubble">
+        <span class="sent-tag st-neg">비판</span> 아니 국민적 의견 수렴 이딴 거룩한 말 하지 말고 걍 재판이나 한 번 받아봐라. 재판받기 무서워서 법 뜯어고치며 회피하는 게 무슨 말이 많아.
+        <div class="comment-meta"><span class="comment-score cs-red">공감 112 / 비공감 65</span></div>
+      </div>
+      <div class="comment-bubble">
+        <span class="sent-tag st-neg">비판</span> 뒤로 시켜놓고 앞에서 연기하지 말고! 니 재판 기소취소할 특검을 니가 임명하는 게 말이 되니?
+        <div class="comment-meta"><span class="comment-score cs-red">공감 26 / 비공감 0</span></div>
+      </div>
+      <div class="comment-bubble">
+        <span class="sent-tag st-neg">비판</span> 국민들이 아니고 사법부에 가서 재판 받아라. 엄연히 그런 문제를 전담하는 사법부가 있는데 무슨 국민 여론을 수렴하나?
+        <div class="comment-meta"><span class="comment-score cs-red">공감 14 / 비공감 1</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 채널 편향 인사이트 -->
+  <div style="background:var(--indigo-light);border:1.5px solid #c7d2fe;border-radius:14px;padding:20px 24px;margin-bottom:40px">
+    <div style="font-size:13px;font-weight:800;color:var(--indigo);margin-bottom:12px;display:flex;align-items:center;gap:8px">
+      📡 채널 편향에 따른 댓글 여론 역전
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px">
+      <div style="background:#fff;border-radius:10px;padding:14px 16px;border:1px solid #c7d2fe">
+        <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:8px">진보·중립 채널 (MBC·KBS·JTBC 등)</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+          <div style="height:8px;border-radius:20px;overflow:hidden;display:flex;flex:1">
+            <div style="background:var(--green-mid);width:55%"></div>
+            <div style="background:#d1d5db;width:7%"></div>
+            <div style="background:var(--red-mid);width:38%"></div>
+          </div>
+        </div>
+        <div style="font-size:12px;font-weight:700"><span style="color:var(--green)">지지 55%</span> &nbsp;·&nbsp; <span style="color:var(--red)">비판 38%</span></div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px">"조작수사 엄벌" 댓글이 최고 공감</div>
+      </div>
+      <div style="background:#fff;border-radius:10px;padding:14px 16px;border:1px solid #c7d2fe">
+        <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:8px">보수·중도 채널 (조선·매일·MBN 등)</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+          <div style="height:8px;border-radius:20px;overflow:hidden;display:flex;flex:1">
+            <div style="background:var(--red-mid);width:72%"></div>
+            <div style="background:#d1d5db;width:6%"></div>
+            <div style="background:var(--green-mid);width:22%"></div>
+          </div>
+        </div>
+        <div style="font-size:12px;font-weight:700"><span style="color:var(--red)">비판 72%</span> &nbsp;·&nbsp; <span style="color:var(--green)">지지 22%</span></div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px">"재판이나 받아라" 댓글이 최고 공감</div>
+      </div>
+    </div>
+    <div style="font-size:12.5px;color:#3730a3;line-height:1.65">
+      동일한 이슈임에도 어느 언론사 댓글창이냐에 따라 긍부정이 완전히 역전된다. 전체 합산 수치(비판 57%)만으로 여론을 단정하기보다, <strong>독자층 구성에 따른 채널 편향을 감안한 해석이 필요하다.</strong>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <div class="section-head mb-28">
+    <span class="section-num">04</span>
+    <h2>커뮤니티 반응 분석</h2>
+    <span class="note">딴지·SLR클럽·보배드림·82쿡 · 총 게시물 약 11건</span>
+  </div>
+
+  <div class="community-summary mb-28">
+    <h4>📋 전체 게시물 목록 — '조작기소' 키워드 수집 (5/4~5/5)</h4>
+    <div class="vol-row"><span class="vol-num">1</span><span class="vol-site vs-ddanji">딴지</span><span class="vol-title vol-hot">[속보] 이 대통령 "조작기소 특검 필요하나 구체적 시기·절차 국민적 의견 수렴 거쳐야" <small style="font-weight:400;color:var(--text-muted)">(댓글 10, 조회 1,241)</small></span></div>
+    <div class="vol-row"><span class="vol-num">2</span><span class="vol-site vs-slr">SLR</span><span class="vol-title">이재명. 조작기소 특검 자체를 반대했어야.. <small style="font-weight:400;color:var(--text-muted)">(댓글 8, 조회 214, 추천 1)</small></span></div>
+    <div class="vol-row"><span class="vol-num">3</span><span class="vol-site vs-bobae">보배</span><span class="vol-title vol-hot">이번 지선은 조작기소 특검 논란으로 민주당 클났다 <small style="font-weight:400;color:var(--text-muted)">(댓글 4, 조회 300, 추천 2)</small></span></div>
+    <div class="vol-row"><span class="vol-num">4</span><span class="vol-site vs-bobae">보배</span><span class="vol-title">(종합) 한병도 "여론수렴 탄탄히"…與, 조작기소 특검법 지선후 처리할듯 <small style="font-weight:400;color:var(--text-muted)">(댓글 1, 조회 229)</small></span></div>
+    <div class="vol-row"><span class="vol-num">5</span><span class="vol-site vs-bobae">보배</span><span class="vol-title">[홍사훈쑈] 이, 조작기소 특검법 "국민의견 수렴해야" (조회 270)</span></div>
+    <div class="vol-row"><span class="vol-num">6</span><span class="vol-site vs-bobae">보배</span><span class="vol-title">이재명대통령 조작기소 특검 숙의 (조회 173)</span></div>
+    <div class="vol-row"><span class="vol-num">7</span><span class="vol-site vs-bobae">보배</span><span class="vol-title">이재명 대통령 "조작기소 특검 필요…시기·절차는 당 판단" (댓글 2, 조회 428)</span></div>
+    <div class="vol-row"><span class="vol-num">8</span><span class="vol-site vs-slr">SLR</span><span class="vol-title">이재명. 조작기소 특검 자체를 반대했어야..(8) (조회 196)</span></div>
+    <div class="vol-row"><span class="vol-num">9</span><span class="vol-site vs-bobae">보배</span><span class="vol-title">이 대통령 "조작기소 특검 필요하나 구체적 시기·절차 국민적 의견 수렴 거쳐야"(10) (조회 120)</span></div>
+    <div class="vol-row"><span class="vol-num">10</span><span class="vol-site vs-82">82쿡</span><span class="vol-title">김용남 "조작기소 특검은 숙고 필요" (댓글 10, 조회 623)</span></div>
+    <div class="vol-row"><span class="vol-num">11</span><span class="vol-site vs-ddanji">딴지</span><span class="vol-title">조작기소건 전체 다 특검 가자!! (단발성 댓글)</span></div>
+  </div>
+
+  <div class="community-contrast mb-40">
+    <div class="contrast-card">
+      <h4><span style="background:var(--green-light);color:var(--green);padding:1px 8px;border-radius:20px;font-size:11px">지지·공감</span> 커뮤니티 지지 반응</h4>
+      <ul>
+        <li><strong>딴지</strong> — "반드시 해야죠. 대놓고 불법적으로 정치검찰이 대통령을 갈아치웠다" (동의 0·이의 0, 지지 다수)</li>
+        <li><strong>딴지</strong> — "그렇지요. 검찰이 저지른 죄를 하나라도 제대로 처벌하는 사례를 만들어야" </li>
+        <li><strong>82쿡</strong> — 김용남 숙의 발언에 "검찰주의자의 민낯" 비판 — 특검 찬성 입장</li>
+        <li><strong>82쿡</strong> — "뉴이재명 김용남 절대안됨, 조국 응원합니다" — 특검 강행 지지</li>
+        <li><strong>SLR</strong> — "왜? 옳은 일이라면 선거랑 상관없이 해야죠" (특검 찬성)</li>
+        <li><strong>SLR</strong> — "조작이 사실이면 당장 바로 잡아야지 뭔 퇴임후까지 기다리나"</li>
+      </ul>
+    </div>
+    <div class="contrast-card">
+      <h4><span style="background:var(--red-light);color:var(--red);padding:1px 8px;border-radius:20px;font-size:11px">비판·우려</span> 커뮤니티 비판·우려 반응</h4>
+      <ul>
+        <li><strong>보배</strong> — "선거 1달 전에 추진하는 게 말이 되냐? 공소취소까지 집어넣는 게 역풍 될 것" (추천 7)</li>
+        <li><strong>보배</strong> — "조작기소인지 아닌지 누가 판단하나? 정청래가 하나? 그래서 법원이 필요한 거야"</li>
+        <li><strong>딴지</strong> — "선거 끝나고 하지. 지금 하면 격전지에 불리하지 않나?" (전략적 우려)</li>
+        <li><strong>딴지</strong> — "미루라는 거다. 저도 선거 1달 앞두고 '굳이' 느낌 — 서울·부산에서 반드시 이겨야 하기 때문"</li>
+        <li><strong>SLR</strong> — "입법으로 해결해야지 아직도 특검을 찾나? 그렇게 구한 특검은 뭘 보고 믿지?"</li>
+        <li><strong>SLR</strong> — "퇴임 후로 하든지" (선거 영향 최소화 우선 주장)</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 05 반응 비교 -->
+  <div class="section-head mb-28">
+    <span class="section-num">05</span>
+    <h2>네이버 댓글 vs 커뮤니티 반응 비교</h2>
+  </div>
+
+  <!-- 볼륨 대비 시각화 -->
+  <div class="trend-card" style="margin-bottom:20px">
+    <div class="trend-title">반응 규모 비교 — 네이버 댓글 대비 커뮤니티 언급량</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end">
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:8px">네이버 뉴스 댓글</div>
+        <div style="display:flex;align-items:flex-end;gap:8px;margin-bottom:8px">
+          <div style="width:100%;background:var(--blue-mid);border-radius:6px 6px 0 0;height:100px;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-size:13px;font-weight:900;color:#fff">2,534건</div>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);line-height:1.5">유효 댓글 2,534건<br>21개 언론사 · 활발한 반응</div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:8px">커뮤니티 전체 (딴지·SLR·보배·82쿡)</div>
+        <div style="display:flex;align-items:flex-end;gap:8px;margin-bottom:8px">
+          <div style="width:100%;background:#cbd5e1;border-radius:6px 6px 0 0;height:4px"></div>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);line-height:1.5">게시물 약 11건 · 댓글 합산 약 35건<br>뉴스 댓글 대비 <strong style="color:var(--red)">약 1/70 수준</strong></div>
+      </div>
+    </div>
+    <div class="trend-note" style="margin-top:12px">
+      ⚡ <strong>핵심 포인트:</strong> 진보 성향 커뮤니티(딴지·82쿡)를 포함해 커뮤니티 전체 반응이 극도로 저조하다. 게시물 자체가 약 11건에 불과하고, 조회수도 대부분 200~1,200건대에 그쳐 <strong>이슈가 커뮤니티 자발적 토론으로 이어지지 않고 뉴스 소비에 그쳤음</strong>을 시사한다. 하정우 오빠 논란(클리앙 단일 게시물 조회 4,867건)과 비교하면 커뮤니티 관여도의 차이가 뚜렷하다.
+    </div>
+  </div>
+
+  <div class="compare-table mb-40">
+    <div class="compare-thead">
+      <div class="compare-th">비교 항목</div>
+      <div class="compare-th">🗞 네이버 뉴스 댓글 (2,534건)</div>
+      <div class="compare-th">💬 커뮤니티 (게시물 11건 · 댓글 ~35건)</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell label">반응 규모</div>
+      <div class="compare-cell">유효 2,534건 · 이슈 집중도 매우 높음</div>
+      <div class="compare-cell" style="color:var(--red);font-weight:600">뉴스 댓글의 약 1/70 수준 · 자발적 토론 거의 없음</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell label">주 반응 정서</div>
+      <div class="compare-cell">비판 57% 우세 (채널별 역전 존재)</div>
+      <div class="compare-cell">지지와 전략적 우려 혼재 · 타이밍 논쟁 중심</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell label">지지 논거</div>
+      <div class="compare-cell">"조작수사 엄벌" "검찰 중형" — 감정적 분노 중심</div>
+      <div class="compare-cell">"옳은 일이면 선거랑 상관없이 해야" — 원칙론</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell label">비판 논거</div>
+      <div class="compare-cell">"떳떳하면 재판받아라" "셀프 면죄" — 이재명 직접 공격</div>
+      <div class="compare-cell">"선거 불리" "역풍 우려" "타이밍이 문제" — 전략적 비판</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell label">공소취소 쟁점</div>
+      <div class="compare-cell">비판 댓글의 핵심 논거 · "자기 죄 본인이 지우는 것" 고공감</div>
+      <div class="compare-cell">보배에서 "왜 공소취소 권한까지 넣나" 핵심 비판 등장</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell label">여권 내부 이견</div>
+      <div class="compare-cell">진보 채널 댓글에서 거의 없음</div>
+      <div class="compare-cell">딴지·SLR에서 "선거 후 처리" "굳이 지금?" 이견 명확히 존재</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell label">종합 특징</div>
+      <div class="compare-cell">채널 편향에 따른 분극화 · 언론사별 여론 역전</div>
+      <div class="compare-cell" style="color:var(--amber);font-weight:600">커뮤니티 무반응 자체가 신호 — 진보 지지층조차 이슈를 적극 소비하지 않음</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 06 종합 분석 -->
+  <div class="section-head mb-28">
+    <span class="section-num">06</span>
+    <h2>종합 분석 및 시사점</h2>
+  </div>
+
+  <div class="findings-grid">
+    <div class="finding-card">
+      <div class="finding-icon">📊</div>
+      <h4>정보량 급등 — 단기 폭발형 이슈</h4>
+      <p>5/4 하루 만에 2,770건으로 급등하며 이슈가 집중됐다. 선거 1달 전 '공소취소 특검'이라는 민감 쟁점이 결합되며 폭발력을 키웠다. 단, 5/5부터 빠르게 소강 국면에 진입. 지속성보다는 단기 결집 이슈에 가깝다.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">📰</div>
+      <h4>언론 4개 프레임의 분극화</h4>
+      <p>속도조절·셀프면죄·지선악재·내란청산 등 4가지 프레임이 병존. 보수 언론은 '공소취소' 프레임을, 진보 언론은 '사법 정의 복원' 프레임을 전면화해 독자에 따른 이슈 인식이 완전히 갈린다.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">🗳️</div>
+      <h4>채널 편향에 따른 댓글 여론 역전</h4>
+      <p>동일 이슈에서 MBC·JTBC 댓글은 지지(55%) 우세, 조선·매일·MBN 댓글은 비판(72%) 우세. 네이버 뉴스 댓글이 '해당 언론사 독자층의 여론'을 반영하며 분극화. 전체 여론을 단일 수치로 판단하기 어렵다.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">⚠️</div>
+      <h4>'공소취소' 항목이 최대 리스크</h4>
+      <p>이 대통령의 숙의 주문 자체보다 법안 내 '공소취소 권한'이 비판의 핵심이다. 뉴스 댓글과 커뮤니티 모두 이 항목을 집중 공격. 법안에서 해당 조항 분리 여부가 향후 이슈 관리의 핵심 변수가 될 것이다.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">🤝</div>
+      <h4>커뮤니티: 규모 작지만 '타이밍 논쟁' 집약</h4>
+      <p>커뮤니티 게시물은 약 11건으로 뉴스 댓글 대비 극소량이지만, 질적으로는 더 입체적이다. 단순 찬반보다 "지금이냐 선거 후냐"는 전략적 판단 논쟁이 핵심. 여권 지지층 내 타이밍 이견이 드러난 것이 주목 포인트.</p>
+    </div>
+    <div class="finding-card">
+      <div class="finding-icon">🔮</div>
+      <h4>지방선거까지 30일 — 이슈 재점화 가능성</h4>
+      <p>이 대통령의 숙의 주문으로 단기 소강됐지만, 민주당의 법안 처리 시점·공소취소 조항 존치 여부·야권의 저지 공동전선 가시화에 따라 재점화 가능성이 높다. 서울·부산 광역단체장 선거에 직접 영향을 미칠 수 있는 변수다.</p>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- FOOTER -->
+<footer class="page-footer">
+  <div>
+    <strong>팀스미스의 6.3 지방선거 온라인 리포트</strong> |
+    발행: 팀스미스 (<a href="mailto:teamsmith0603@gmail.com">teamsmith0603@gmail.com</a>)
+  </div>
+  <div>발행일: 2026년 5월 5일 | 데이터 기반 정성·정량 분석 | 네이버 뉴스 댓글 + 커뮤니티 반응</div>
+</footer>
+
+</body>
+</html>

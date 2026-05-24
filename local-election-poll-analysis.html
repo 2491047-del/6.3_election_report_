@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>정원오 vs 오세훈 | KSOI · 꽃 통합 비교분석</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+:root {
+  --blue: #1A6FD4;
+  --blue-light: #EAF2FF;
+  --red: #D42020;
+  --red-light: #FFF0EF;
+  --ksoi: #7B4FD4;
+  --ksoi-light: #F0EAFF;
+  --kkot-ars: #1A6FD4;
+  --kkot-ars-light: #EAF2FF;
+  --kkot-cati: #1A9468;
+  --kkot-cati-light: #E6F7F1;
+  --gold: #C47D00;
+  --gold-light: #FFF8E6;
+  --bg: #F3F5F8;
+  --card: #FFFFFF;
+  --border: #E2E6ED;
+  --ink: #18191C;
+  --ink-mid: #50556A;
+  --ink-light: #9098A8;
+  --shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.65;
+  padding-bottom: 60px;
+}
+
+/* ── 히어로 ── */
+.hero {
+  background: linear-gradient(150deg, #0D1B3E 0%, #1A3A7A 55%, #1A6FD4 100%);
+  color: #fff;
+  padding: 26px 18px 28px;
+}
+.hero-eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 10px;
+}
+.hero h1 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+.hero-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.75;
+  margin-bottom: 18px;
+}
+.hero-vs {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.hero-cand {
+  flex: 1;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.hero-cand.blue-cand { border-left: 3px solid #5DA0FF; }
+.hero-cand.red-cand  { border-left: 3px solid #FF7070; }
+.hero-cand .party { font-size: 9px; opacity: .6; margin-bottom: 1px; }
+.hero-cand .name  { font-size: 16px; font-weight: 700; }
+.vs-lbl { font-size: 12px; font-weight: 700; opacity: .4; flex-shrink: 0; }
+
+/* ── 탭 (CSS only, radio 방식) ── */
+.tab-radio { display: none; }
+
+.tab-bar {
+  display: flex;
+  background: #fff;
+  border-bottom: 2px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  overflow-x: auto;
+}
+.tab-lbl {
+  flex: 1;
+  min-width: 72px;
+  padding: 11px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-light);
+  background: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  transition: color .2s, border-color .2s;
+  user-select: none;
+}
+
+/* ── 탭 패널 ── */
+.tab-panel { display: none; }
+
+/* 각 radio 체크 시 label 활성화 + 패널 표시 */
+#t0:checked ~ .tab-bar .tab-lbl[for="t0"],
+#t1:checked ~ .tab-bar .tab-lbl[for="t1"],
+#t2:checked ~ .tab-bar .tab-lbl[for="t2"],
+#t3:checked ~ .tab-bar .tab-lbl[for="t3"],
+#t4:checked ~ .tab-bar .tab-lbl[for="t4"] {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+}
+
+#t0:checked ~ #panel-0,
+#t1:checked ~ #panel-1,
+#t2:checked ~ #panel-2,
+#t3:checked ~ #panel-3,
+#t4:checked ~ #panel-4 { display: block; }
+
+/* ── 섹션 ── */
+.section { padding: 16px 15px 0; }
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid var(--border);
+  margin-bottom: 12px;
+}
+
+/* ── 카드 ── */
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 11px;
+  color: var(--ink-light);
+  margin-bottom: 10px;
+}
+
+/* ── 기관 배지 ── */
+.org-badge {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 3px;
+  letter-spacing: .3px;
+}
+.ob-ksoi { background: var(--ksoi-light); color: var(--ksoi); }
+.ob-ars  { background: var(--kkot-ars-light); color: var(--kkot-ars); }
+.ob-cati { background: var(--kkot-cati-light); color: var(--kkot-cati); }
+
+/* ── 격차 비교 대형 카드 ── */
+.gap-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.gcg-cell {
+  background: var(--card);
+  padding: 10px 8px;
+  text-align: center;
+}
+.gcg-cell .month { font-size: 9px; color: var(--ink-light); margin-bottom: 5px; font-weight: 600; }
+.gcg-cell .gap-num {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.gcg-cell .gap-label { font-size: 8px; color: var(--ink-light); margin-top: 2px; }
+.c-ksoi  { color: var(--ksoi); }
+.c-ars   { color: var(--kkot-ars); }
+.c-cati  { color: var(--kkot-cati); }
+.c-blue  { color: var(--blue); }
+.c-red   { color: var(--red); }
+.c-gold  { color: var(--gold); }
+.c-ink   { color: var(--ink); }
+
+/* ── 인사이트 박스 ── */
+.insight {
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border-left: 4px solid;
+  font-size: 12px;
+  line-height: 1.75;
+}
+.ins-red    { background: var(--red-light);  border-color: var(--red);  }
+.ins-blue   { background: var(--blue-light); border-color: var(--blue); }
+.ins-purple { background: var(--ksoi-light); border-color: var(--ksoi); }
+.ins-gold   { background: var(--gold-light); border-color: var(--gold); }
+.ins-green  { background: var(--kkot-cati-light); border-color: var(--kkot-cati); }
+.ins-title  { font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+.ins-red    .ins-title { color: var(--red); }
+.ins-blue   .ins-title { color: var(--blue); }
+.ins-purple .ins-title { color: var(--ksoi); }
+.ins-gold   .ins-title { color: var(--gold); }
+.ins-green  .ins-title { color: var(--kkot-cati); }
+
+/* ── 차트 ── */
+.chart-wrap { position: relative; width: 100%; height: 200px; margin-bottom: 8px; }
+.chart-wrap.tall { height: 230px; }
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 6px;
+}
+.legend-item { display: flex; align-items: center; gap: 5px; font-size: 10px; color: var(--ink-mid); }
+.ldot { width: 12px; height: 3px; border-radius: 2px; flex-shrink: 0; }
+
+/* ── 데이터 테이블 ── */
+.dtable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+.dtable th {
+  background: #F5F7FA;
+  padding: 7px 6px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 10px;
+  color: var(--ink-mid);
+  border-bottom: 1.5px solid var(--border);
+}
+.dtable th:first-child { text-align: left; padding-left: 8px; }
+.dtable td {
+  padding: 7px 6px;
+  text-align: center;
+  border-bottom: 1px solid #F0F2F5;
+  font-size: 11px;
+  font-weight: 600;
+}
+.dtable td:first-child { text-align: left; font-weight: 500; padding-left: 8px; font-size: 11px; color: var(--ink); }
+.dtable tbody tr:nth-child(even) { background: #FAFBFC; }
+
+/* ── 월별 카드 그리드 ── */
+.month-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.mc {
+  border-radius: 10px;
+  padding: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+}
+.mc .mc-month { font-size: 10px; color: var(--ink-light); font-weight: 600; margin-bottom: 7px; }
+.mc-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; }
+.mc-name { font-size: 11px; font-weight: 500; }
+.mc-val  { font-size: 14px; font-weight: 700; }
+.mc-gap  {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* ── 연령별 바 ── */
+.age-block { margin-bottom: 8px; }
+.age-top { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.age-name { font-size: 11px; font-weight: 600; }
+.age-note { font-size: 10px; }
+.bar-pair { display: flex; flex-direction: column; gap: 3px; }
+.bar-line { display: flex; align-items: center; gap: 5px; }
+.bar-lbl { width: 52px; font-size: 9px; color: var(--ink-light); text-align: right; flex-shrink: 0; }
+.bar-track { flex: 1; height: 6px; background: #EEF0F4; border-radius: 3px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 3px; }
+.bar-num  { width: 34px; font-size: 9px; font-weight: 700; flex-shrink: 0; }
+
+/* ── 핵심 포인트 강조 박스 ── */
+.key-box {
+  background: linear-gradient(135deg, #0D1B3E 0%, #1A3A7A 100%);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  color: white;
+}
+.key-box h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.key-row { display: flex; gap: 8px; margin-bottom: 6px; align-items: flex-start; }
+.key-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+.key-text { font-size: 12px; line-height: 1.65; color: rgba(255,255,255,0.85); }
+.key-text strong { color: #FFDD80; }
+
+/* ── 표집 테이블 ── */
+.samp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.samp-cell {
+  background: #F5F7FA;
+  border-radius: 8px;
+  padding: 8px 6px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+.samp-cell .s-lbl { font-size: 9px; color: var(--ink-light); margin-bottom: 3px; }
+.samp-cell .s-val { font-size: 14px; font-weight: 700; }
+.samp-cell .s-note{ font-size: 9px; color: var(--ink-light); margin-top: 1px; }
+.s-val.hi  { color: var(--red); }
+.s-val.med { color: var(--gold); }
+.s-val.ok  { color: var(--kkot-cati); }
+
+/* ── 두 기관 격차 비교 강조 ── */
+.split-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.sc-box {
+  border-radius: 10px;
+  padding: 12px;
+  border: 2px solid;
+  text-align: center;
+}
+.sc-box.ksoi-box { border-color: var(--ksoi); background: var(--ksoi-light); }
+.sc-box.kkot-box { border-color: var(--kkot-ars); background: var(--kkot-ars-light); }
+.sc-box .sb-label { font-size: 10px; font-weight: 700; margin-bottom: 5px; }
+.sc-box.ksoi-box .sb-label { color: var(--ksoi); }
+.sc-box.kkot-box .sb-label { color: var(--kkot-ars); }
+.sc-box .sb-num { font-size: 24px; font-weight: 700; line-height: 1.1; }
+.sc-box .sb-sub { font-size: 10px; color: var(--ink-light); margin-top: 3px; }
+
+.footer {
+  padding: 20px 16px 0;
+  font-size: 10px;
+  color: var(--ink-light);
+  text-align: center;
+  line-height: 2;
+}
+</style>
+</head>
+<body>
+
+<!-- radio inputs: body 최상단에 위치해야 ~ 선택자 작동 -->
+<input type="radio" class="tab-radio" name="tabs" id="t0" checked>
+<input type="radio" class="tab-radio" name="tabs" id="t1">
+<input type="radio" class="tab-radio" name="tabs" id="t2">
+<input type="radio" class="tab-radio" name="tabs" id="t3">
+<input type="radio" class="tab-radio" name="tabs" id="t4">
+
+<!-- 히어로 -->
+<div class="hero">
+  <div class="hero-eyebrow">KSOI · 여론조사꽃 · 통합 비교분석</div>
+  <h1>정원오 vs 오세훈<br>두 기관이 보여준<br>다른 그림</h1>
+  <div class="hero-sub">
+    2026년 2월~5월 · KSOI(±3.1%p, n≈1,000)<br>
+    여론조사꽃 ARS·CATI(±2.2%p, n≈2,000)
+  </div>
+  <div class="hero-vs">
+    <div class="hero-cand blue-cand">
+      <div class="party">더불어민주당</div>
+      <div class="name">정원오</div>
+    </div>
+    <div class="vs-lbl">VS</div>
+    <div class="hero-cand red-cand">
+      <div class="party">국민의힘</div>
+      <div class="name">오세훈</div>
+    </div>
+  </div>
+</div>
+
+<!-- 탭 바 -->
+<div class="tab-bar">
+  <label class="tab-lbl" for="t0">핵심 비교</label>
+  <label class="tab-lbl" for="t1">격차 추이</label>
+  <label class="tab-lbl" for="t2">KSOI 상세</label>
+  <label class="tab-lbl" for="t3">꽃 ARS·CATI</label>
+  <label class="tab-lbl" for="t4">표집 주의</label>
+</div>
+
+<!-- ════════ TAB 0: 핵심 비교 ════════ -->
+<div class="tab-panel" id="panel-0">
+
+  <div class="section" style="padding-top:18px;">
+    <div class="section-title">가장 중요한 포인트</div>
+
+    <div class="key-box">
+      <h3>📌 5월, 같은 추세 다른 결론</h3>
+      <div class="key-row">
+        <div class="key-icon">🔵</div>
+        <div class="key-text">
+          KSOI는 5월 격차 <strong>+5.1%p</strong> — 표본오차 ±3.1%p를 감안하면 <strong>사실상 오차 범위 내 경합</strong>.
+        </div>
+      </div>
+      <div class="key-row">
+        <div class="key-icon">🌸</div>
+        <div class="key-text">
+          꽃은 5월 ARS <strong>+17.0%p</strong> / CATI <strong>+20.5%p</strong> — 표본오차 ±2.2%p를 훨씬 넘는 <strong>명확한 정원오 우세</strong>.
+        </div>
+      </div>
+      <div class="key-row">
+        <div class="key-icon">⚡</div>
+        <div class="key-text">
+          두 기관 모두 <strong>4월 최대 → 5월 격차 축소</strong> 방향은 일치. 그러나 결론의 무게감이 전혀 다름.
+        </div>
+      </div>
+    </div>
+
+    <!-- 5월 격차 직접 비교 -->
+    <div class="section-title">5월 격차 직접 비교</div>
+    <div class="split-compare">
+      <div class="sc-box ksoi-box">
+        <div class="sb-label">🔵 KSOI (5월)</div>
+        <div class="sb-num c-ksoi">+5.1%p</div>
+        <div class="sb-sub">정원오 44.9%<br>오세훈 39.8%</div>
+        <div style="margin-top:8px; background:rgba(123,79,212,0.15); border-radius:6px; padding:5px 8px; font-size:10px; color:var(--ksoi); font-weight:600;">⚠ 오차범위 ±3.1%p<br>통계적 경합 접근</div>
+      </div>
+      <div class="sc-box kkot-box">
+        <div class="sb-label">🌸 꽃 ARS (5월)</div>
+        <div class="sb-num c-blue">+17.0%p</div>
+        <div class="sb-sub">정원오 54.1%<br>오세훈 37.1%</div>
+        <div style="margin-top:8px; background:rgba(26,111,212,0.12); border-radius:6px; padding:5px 8px; font-size:10px; color:var(--blue); font-weight:600;">✓ 오차범위 ±2.2%p<br>명확한 정원오 우세</div>
+      </div>
+    </div>
+
+    <div class="insight ins-red">
+      <div class="ins-title">🔴 두 기관 격차 차이: 5월 기준 11.9%p</div>
+      KSOI +5.1%p vs 꽃 ARS +17.0%p. 같은 시기, 같은 서울 유권자를 대상으로 한 조사에서 격차가 <strong>12%p 가까이 벌어졌습니다.</strong> 이는 단순 표본오차 수준을 넘어 설계 차이에서 비롯된 구조적 간극입니다.
+    </div>
+
+    <!-- 전 기간 요약 -->
+    <div class="section-title">전 기간 격차 요약</div>
+    <div class="card">
+      <div class="card-title">정원오 리드 (%p) — 기관·방법별</div>
+      <table class="dtable">
+        <thead>
+          <tr>
+            <th>시점</th>
+            <th><span class="ob-ksoi">KSOI</span></th>
+            <th><span class="ob-ars">꽃 ARS</span></th>
+            <th><span class="ob-cati">꽃 CATI</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2월</td>
+            <td class="c-ksoi">+10.9</td>
+            <td class="c-ars">+18.7</td>
+            <td class="c-cati">+19.8</td>
+          </tr>
+          <tr>
+            <td>3월·4월초</td>
+            <td class="c-ksoi">+10.2</td>
+            <td class="c-ars">+21.5</td>
+            <td class="c-cati">+18.7</td>
+          </tr>
+          <tr>
+            <td>4월</td>
+            <td style="color:var(--ink-light); font-size:10px;">—</td>
+            <td class="c-ars" style="font-weight:800;">+27.9 ↑</td>
+            <td class="c-cati" style="font-weight:800;">+26.0 ↑</td>
+          </tr>
+          <tr>
+            <td>5월</td>
+            <td class="c-ksoi" style="font-weight:800;">+5.1 ↓</td>
+            <td class="c-ars">+17.0</td>
+            <td class="c-cati">+20.5</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="insight ins-purple">
+      <div class="ins-title">📊 꽃이 KSOI보다 격차를 8~16%p 더 크게 잡음</div>
+      전 기간에 걸쳐 꽃(ARS/CATI)은 KSOI 대비 정원오 리드를 일관되게 더 크게 포착합니다. 이는 <strong>우연의 일치가 아닌 구조적 설계 차이</strong>에서 비롯됩니다. 아래 탭에서 그 이유를 항목별로 분석합니다.
+    </div>
+
+    <!-- 꽃 3→4→5월 격차 흐름 -->
+    <div class="section-title">꽃 — 3월·4월 급등 후 5월 하락</div>
+    <div class="card">
+      <div class="card-title">꽃 ARS·CATI 월별 격차 흐름 (3월→4월→5월)</div>
+
+      <!-- ARS 흐름 -->
+      <div style="margin-bottom:12px;">
+        <div style="font-size:10px; font-weight:700; color:var(--kkot-ars); margin-bottom:6px;">🌸 ARS</div>
+        <div style="display:flex; align-items:center; gap:4px; flex-wrap:nowrap;">
+          <div style="flex:1; background:var(--kkot-ars-light); border-radius:8px; padding:8px 6px; text-align:center; border:1.5px solid var(--kkot-ars);">
+            <div style="font-size:9px; color:var(--ink-light); margin-bottom:2px;">3월·4월초</div>
+            <div style="font-size:17px; font-weight:700; color:var(--kkot-ars);">+21.5</div>
+            <div style="font-size:9px; color:var(--ink-light);">%p</div>
+          </div>
+          <div style="font-size:13px; color:var(--red); font-weight:700; flex-shrink:0;">▲6.4</div>
+          <div style="flex:1; background:#FFF3F3; border-radius:8px; padding:8px 6px; text-align:center; border:2px solid var(--red);">
+            <div style="font-size:9px; color:var(--ink-light); margin-bottom:2px;">4월 최대</div>
+            <div style="font-size:17px; font-weight:700; color:var(--red);">+27.9</div>
+            <div style="font-size:9px; color:var(--ink-light);">%p</div>
+          </div>
+          <div style="font-size:13px; color:var(--kkot-cati); font-weight:700; flex-shrink:0;">▼10.9</div>
+          <div style="flex:1; background:var(--kkot-ars-light); border-radius:8px; padding:8px 6px; text-align:center; border:1.5px solid var(--kkot-ars);">
+            <div style="font-size:9px; color:var(--ink-light); margin-bottom:2px;">5월</div>
+            <div style="font-size:17px; font-weight:700; color:var(--kkot-ars);">+17.0</div>
+            <div style="font-size:9px; color:var(--ink-light);">%p</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATI 흐름 -->
+      <div style="margin-bottom:12px;">
+        <div style="font-size:10px; font-weight:700; color:var(--kkot-cati); margin-bottom:6px;">📞 CATI</div>
+        <div style="display:flex; align-items:center; gap:4px; flex-wrap:nowrap;">
+          <div style="flex:1; background:var(--kkot-cati-light); border-radius:8px; padding:8px 6px; text-align:center; border:1.5px solid var(--kkot-cati);">
+            <div style="font-size:9px; color:var(--ink-light); margin-bottom:2px;">3월</div>
+            <div style="font-size:17px; font-weight:700; color:var(--kkot-cati);">+18.7</div>
+            <div style="font-size:9px; color:var(--ink-light);">%p</div>
+          </div>
+          <div style="font-size:13px; color:var(--red); font-weight:700; flex-shrink:0;">▲7.3</div>
+          <div style="flex:1; background:#FFF3F3; border-radius:8px; padding:8px 6px; text-align:center; border:2px solid var(--red);">
+            <div style="font-size:9px; color:var(--ink-light); margin-bottom:2px;">4월 최대</div>
+            <div style="font-size:17px; font-weight:700; color:var(--red);">+26.0</div>
+            <div style="font-size:9px; color:var(--ink-light);">%p</div>
+          </div>
+          <div style="font-size:13px; color:var(--kkot-cati); font-weight:700; flex-shrink:0;">▼5.5</div>
+          <div style="flex:1; background:var(--kkot-cati-light); border-radius:8px; padding:8px 6px; text-align:center; border:1.5px solid var(--kkot-cati);">
+            <div style="font-size:9px; color:var(--ink-light); margin-bottom:2px;">5월</div>
+            <div style="font-size:17px; font-weight:700; color:var(--kkot-cati);">+20.5</div>
+            <div style="font-size:9px; color:var(--ink-light);">%p</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight ins-gold" style="margin-bottom:0;">
+        <div class="ins-title">⚡ 5월 급락은 4월 급등의 보합일 수 있다</div>
+        3월 수치(ARS +21.5%p / CATI +18.7%p)와 5월 수치(ARS +17.0%p / CATI +20.5%p)를 비교하면, 5월은 3월 수준으로 <strong>거의 회귀</strong>한 것입니다. 4월 급등(ARS +6.4%p↑ / CATI +7.3%p↑)만큼 5월에 되돌아온 셈으로, <strong>"5월 하락"보다 "4월 급등의 보합"으로 읽는 것이 더 정확</strong>할 수 있습니다. ARS 낙폭(-10.9%p)이 CATI(-5.5%p)의 2배인 것도 같은 맥락입니다.
+      </div>
+    </div>
+
+    <!-- 해석 A/B -->
+    <div class="card" style="border:2px solid #DDD8D0; background:#FAFAF8;">
+      <div style="font-size:13px; font-weight:700; margin-bottom:10px;">🤔 꽃 4월 급등을 어떻게 볼 것인가</div>
+      <div style="font-size:11px; color:var(--ink-mid); margin-bottom:10px; line-height:1.7;">
+        꽃은 3월 +18~19%p대 → 4월 +26~28%p로 급등 → 5월 +17~20%p로 되돌아왔습니다. 5월은 3월과 거의 같은 수준으로, 4월이 튀었다고 볼 수도 있습니다. 이 흐름을 두 가지로 읽을 수 있습니다.
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="border-radius:10px; background:var(--blue-light); border-left:4px solid var(--blue); padding:12px;">
+          <div style="font-size:11px; font-weight:700; color:var(--blue); margin-bottom:5px;">해석 A — 4월 실제 급등, 5월 정상화</div>
+          <div style="font-size:11px; color:var(--ink-mid); line-height:1.7;">
+            4월에 정원오 지지율이 실제로 급등했고, 5월 하락은 그 반동(되돌림)이다. 5월 격차 축소는 진짜 추세지만, <strong>5월 수치(+17~20%p)가 기저선</strong>으로 봐야 한다. KSOI의 5월 +5.1%p와의 큰 차이는 여전히 설계 구조 차이로 설명해야 한다.
+          </div>
+        </div>
+        <div style="border-radius:10px; background:var(--red-light); border-left:4px solid var(--red); padding:12px;">
+          <div style="font-size:11px; font-weight:700; color:var(--red); margin-bottom:5px;">해석 B — 4월 꽃 조사 자체가 이상치</div>
+          <div style="font-size:11px; color:var(--ink-mid); line-height:1.7;">
+            4월 급등이 실제 민심이 아닌 표집·설계 요인에서 비롯된 것이다. 그렇다면 5월 수치는 <strong>"격차 축소"가 아니라 원래 수준으로 복귀</strong>한 것. 꽃의 실질 기저 격차는 +17~20%p대이며, 4월이 튄 것으로 해석할 수 있다.
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:10px; background:#F5F7FA; border-radius:8px; padding:10px 12px; font-size:11px; color:var(--ink-mid); line-height:1.7; border:1px solid var(--border);">
+        <strong style="color:var(--ink);">📌 판단 기준</strong> — 4월 조사 시점(4.13~15) 전후 특정 정치 이벤트 유무, 꽃 4월 표집의 가중 배율 이상 여부를 확인하면 구분 가능합니다. 현재로선 두 해석 모두 열려 있습니다.
+      </div>
+    </div>
+
+    <!-- 5월 주요 괴리 포인트 -->
+    <div class="section-title">5월 주요 괴리 포인트</div>
+
+    <!-- 30대 역전 -->
+    <div class="card">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+        <span style="font-size:18px;">🔄</span>
+        <span style="font-size:13px; font-weight:700;">30대 역전 — KSOI·꽃 공통 확인</span>
+      </div>
+      <table class="dtable">
+        <thead>
+          <tr><th>기관</th><th>4월 격차</th><th>5월 격차</th><th>변화</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="ob-ksoi">KSOI</span> 30대</td>
+            <td class="c-blue">+7.8%p</td>
+            <td class="c-red">−13.8%p</td>
+            <td style="color:var(--red); font-weight:700;">▼21.6%p 🔴</td>
+          </tr>
+          <tr>
+            <td><span class="ob-ars">꽃 ARS</span> 30대</td>
+            <td class="c-blue">+17.7%p</td>
+            <td class="c-red">−8.1%p</td>
+            <td style="color:var(--red); font-weight:700;">▼25.8%p 🔴</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="insight ins-red" style="margin-top:10px; margin-bottom:0;">
+        <div class="ins-title">두 기관 모두 30대에서 정원오 → 오세훈 역전</div>
+        기관·방법이 달라도 30대 역전은 공통 신호입니다. 꽃 ARS 기준 정원오 40.3% vs 오세훈 48.4%로 8.1%p 뒤집힘. KSOI 기준으로는 격차가 더 커 오세훈 44.5% vs 정원오 30.7%입니다. <strong>30대는 가장 신뢰도 높은 변화 신호</strong>입니다.
+      </div>
+    </div>
+
+    <!-- 70대 ARS·CATI 괴리 -->
+    <div class="card">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+        <span style="font-size:18px;">⚖️</span>
+        <span style="font-size:13px; font-weight:700;">70세이상 — ARS vs CATI 결과가 뒤집힘</span>
+      </div>
+      <table class="dtable">
+        <thead>
+          <tr><th>방법</th><th style="color:var(--blue)">정원오</th><th style="color:var(--red)">오세훈</th><th>격차</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="ob-ars">꽃 ARS</span></td>
+            <td class="c-blue">47.8%</td>
+            <td class="c-red">43.7%</td>
+            <td class="c-blue">+4.1%p</td>
+          </tr>
+          <tr>
+            <td><span class="ob-cati">꽃 CATI</span></td>
+            <td class="c-blue">42.4%</td>
+            <td class="c-red" style="font-weight:800;">47.5%</td>
+            <td class="c-red">−5.1%p</td>
+          </tr>
+          <tr>
+            <td><span class="ob-ksoi">KSOI</span></td>
+            <td class="c-blue">39.8%</td>
+            <td class="c-red" style="font-weight:800;">50.2%</td>
+            <td class="c-red">−10.4%p</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="insight ins-gold" style="margin-top:10px; margin-bottom:0;">
+        <div class="ins-title">⚠ 방법론이 결과를 뒤집는 구간</div>
+        꽃 ARS에서만 70세이상 정원오 우세. CATI와 KSOI에서는 오세훈이 앞섭니다. ARS의 익명성이 70대의 정원오 지지 표출을 더 끌어내거나, CATI 고령층 참여 패턴이 다를 수 있습니다. 70대 결과는 방법론에 따라 해석이 달라지므로 <strong>단일 조사만으로 판단 금물</strong>입니다.
+      </div>
+    </div>
+
+    <!-- 오세훈 5월 ARS·CATI 괴리 -->
+    <div class="card">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+        <span style="font-size:18px;">📊</span>
+        <span style="font-size:13px; font-weight:700;">오세훈 5월 지지율 — ARS·CATI 3.2%p 차이</span>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-bottom:10px;">
+        <div style="background:#F5F7FA; border-radius:8px; padding:10px; text-align:center; border:1px solid var(--border);">
+          <div style="font-size:9px; color:var(--ink-light); margin-bottom:3px;">KSOI</div>
+          <div style="font-size:20px; font-weight:700; color:var(--red);">39.8%</div>
+          <div style="font-size:9px; color:var(--ink-light);">오세훈</div>
+        </div>
+        <div style="background:var(--kkot-ars-light); border-radius:8px; padding:10px; text-align:center; border:1.5px solid var(--kkot-ars);">
+          <div style="font-size:9px; color:var(--kkot-ars); font-weight:600; margin-bottom:3px;">꽃 ARS</div>
+          <div style="font-size:20px; font-weight:700; color:var(--red);">37.1%</div>
+          <div style="font-size:9px; color:var(--ink-light);">오세훈</div>
+        </div>
+        <div style="background:var(--kkot-cati-light); border-radius:8px; padding:10px; text-align:center; border:1.5px solid var(--kkot-cati);">
+          <div style="font-size:9px; color:var(--kkot-cati); font-weight:600; margin-bottom:3px;">꽃 CATI</div>
+          <div style="font-size:20px; font-weight:700; color:var(--red);">33.9%</div>
+          <div style="font-size:9px; color:var(--ink-light);">오세훈</div>
+        </div>
+      </div>
+      <div class="insight ins-blue" style="margin-bottom:0;">
+        <div class="ins-title">ARS 익명성 vs CATI 면접원 효과</div>
+        오세훈 지지율이 KSOI(39.8%) > 꽃 ARS(37.1%) > 꽃 CATI(33.9%) 순으로 나타납니다. ARS는 익명성이 높아 야당·보수 성향 응답자의 솔직한 응답이 쉽고, CATI는 면접원이 있어 사회적 바람직성 편향이 작용할 수 있습니다. 이 차이가 격차를 <strong>ARS보다 CATI에서 더 크게</strong> 만드는 역설적 요인이기도 합니다.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ TAB 1: 격차 추이 ════════ -->
+<div class="tab-panel" id="panel-1">
+  <div class="section" style="padding-top:18px;">
+    <div class="section-title">격차 추이 비교</div>
+
+    <div class="card">
+      <div class="card-title">정원오 리드(%p) 월별 추이 — 기관별</div>
+      <div class="chart-wrap tall">
+        <canvas id="gapTrendChart"></canvas>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><div class="ldot" style="background:var(--ksoi)"></div>KSOI</div>
+        <div class="legend-item"><div class="ldot" style="background:var(--kkot-ars)"></div>꽃 ARS</div>
+        <div class="legend-item"><div class="ldot" style="background:var(--kkot-cati)"></div>꽃 CATI</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">두 후보 지지율 추이 — KSOI</div>
+      <div class="chart-wrap">
+        <canvas id="ksoiTrendChart"></canvas>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><div class="ldot" style="background:var(--blue)"></div>정원오</div>
+        <div class="legend-item"><div class="ldot" style="background:var(--red)"></div>오세훈</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">두 후보 지지율 추이 — 꽃 (ARS·CATI)</div>
+      <div class="chart-wrap tall">
+        <canvas id="kkotTrendChart"></canvas>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><div class="ldot" style="background:var(--blue)"></div>정원오 ARS</div>
+        <div class="legend-item"><div class="ldot" style="background:#6090D4"></div>정원오 CATI</div>
+        <div class="legend-item"><div class="ldot" style="background:var(--red)"></div>오세훈 ARS</div>
+        <div class="legend-item"><div class="ldot" style="background:#D47060"></div>오세훈 CATI</div>
+      </div>
+    </div>
+
+    <div class="insight ins-gold">
+      <div class="ins-title">⚡ 공통 패턴: 4월 최대 → 5월 축소</div>
+      KSOI: +10.9 → +10.2 → <strong>(4월 미측정)</strong> → +5.1%p<br>
+      꽃 ARS: +18.7 → +21.5 → <strong>+27.9</strong> → +17.0%p<br>
+      꽃 CATI: +19.8 → +18.7 → <strong>+26.0</strong> → +20.5%p<br>
+      방향성은 세 조사 모두 일치. 5월 꽃의 격차 축소폭(-10.9%p ARS)이 KSOI(-5.1%p)보다 절대값 기준 더 크지만, 여전히 정원오 우세가 명확합니다.
+    </div>
+  </div>
+</div>
+
+<!-- ════════ TAB 2: KSOI 상세 ════════ -->
+<div class="tab-panel" id="panel-2">
+  <div class="section" style="padding-top:18px;">
+    <div class="section-title">KSOI 조사 상세</div>
+
+    <div class="insight ins-purple">
+      <div class="ins-title">📋 조사 개요</div>
+      기관: CBS-KSOI(한국사회여론연구소) · 방법: ARS · 표본 약 1,000명 · ±3.1%p · 4개 권역 구분
+    </div>
+
+    <!-- 월별 -->
+    <div class="section-title">월별 결과</div>
+    <div class="month-row">
+      <div class="mc">
+        <div class="mc-month">2월 (2.9~10)</div>
+        <div class="mc-row"><span class="mc-name c-blue">정원오</span><span class="mc-val c-blue">41.1%</span></div>
+        <div class="mc-row"><span class="mc-name c-red">오세훈</span><span class="mc-val c-red">30.2%</span></div>
+        <div class="mc-gap c-ksoi">KSOI +10.9%p</div>
+      </div>
+      <div class="mc">
+        <div class="mc-month">4월 (4.22~23)</div>
+        <div class="mc-row"><span class="mc-name c-blue">정원오</span><span class="mc-val c-blue">45.6%</span></div>
+        <div class="mc-row"><span class="mc-name c-red">오세훈</span><span class="mc-val c-red">35.4%</span></div>
+        <div class="mc-gap c-ksoi">KSOI +10.2%p</div>
+      </div>
+      <div class="mc" style="border-color: var(--ksoi);">
+        <div class="mc-month">5월 (5.12~13)</div>
+        <div class="mc-row"><span class="mc-name c-blue">정원오</span><span class="mc-val c-blue">44.9%</span></div>
+        <div class="mc-row"><span class="mc-name c-red">오세훈</span><span class="mc-val c-red">39.8%</span></div>
+        <div class="mc-gap c-red">KSOI +5.1%p ⚠ 경합</div>
+      </div>
+      <div class="mc">
+        <div class="mc-month">오차범위</div>
+        <div style="font-size:22px; font-weight:700; color:var(--ksoi); margin:6px 0;">±3.1</div>
+        <div style="font-size:10px; color:var(--ink-light);">%p (95%)</div>
+        <div class="mc-gap" style="color:var(--red); font-size:10px;">5월 격차 5.1%p<br>오차범위 초과 1.7%p</div>
+      </div>
+    </div>
+
+    <div class="insight ins-red">
+      <div class="ins-title">🔴 5월 KSOI: 오차범위 내 경합 수준</div>
+      5월 격차 +5.1%p에서 표본오차 ±3.1%p를 적용하면 실제 격차는 +2.0~+8.2%p 범위. 정원오 우세이지만 <strong>통계적으로 경합 구도</strong>입니다. 반면 KSOI 2월·4월은 격차가 +10%p 이상으로 뚜렷했습니다.
+    </div>
+
+    <!-- 5월 세부 격차 축소 항목 -->
+    <div class="section-title">5월 격차 축소 — KSOI 세부 (4월→5월)</div>
+    <div class="card">
+      <div class="card-title">항목별 격차 변화 (정원오 리드 기준)</div>
+      <table class="dtable">
+        <thead>
+          <tr><th>항목</th><th>4월</th><th>5월</th><th>변화</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>전체</td><td class="c-blue">+10.2</td><td class="c-blue">+5.1</td><td class="c-red">▼5.1</td></tr>
+          <tr><td>여성층</td><td class="c-blue">+13.3</td><td class="c-blue">+4.9</td><td class="c-red">▼8.4🔴</td></tr>
+          <tr><td>1권역(도심·마포)</td><td class="c-blue">+11.0</td><td class="c-blue">+2.6</td><td class="c-red">▼8.4🔴</td></tr>
+          <tr><td>중도층</td><td class="c-blue">+15.9</td><td class="c-blue">+10.1</td><td class="c-red">▼5.8</td></tr>
+          <tr><td>30대</td><td class="c-blue">+7.8</td><td class="c-red">−13.8</td><td class="c-red">▼21.6🔴</td></tr>
+          <tr><td>4권역(강남권)</td><td class="c-blue">+3.2</td><td class="c-red">−0.8</td><td class="c-red">▼4.0 역전</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:8px; font-size:10px; color:var(--ink-light);">* 격차 = 정원오 % - 오세훈 %, 음수면 오세훈 우세</div>
+    </div>
+
+    <!-- 연령별 -->
+    <div class="section-title">연령별 지지율 (KSOI 5월)</div>
+    <div class="card" id="ksoiAgeCard"></div>
+  </div>
+</div>
+
+<!-- ════════ TAB 3: 꽃 ARS·CATI ════════ -->
+<div class="tab-panel" id="panel-3">
+  <div class="section" style="padding-top:18px;">
+    <div class="section-title">꽃 조사 개요</div>
+
+    <div class="insight ins-blue">
+      <div class="ins-title">📋 조사 개요</div>
+      기관: ㈜여론조사꽃 · ARS(무선 자동응답)·CATI(전화면접) 병행 · 표본 각 약 2,000명 · ±2.2%p · 6개 권역 구분
+    </div>
+
+    <!-- ARS·CATI 비교 -->
+    <div class="section-title">ARS vs CATI 전체 격차</div>
+    <div class="card">
+      <div class="card-title">꽃 ARS·CATI 월별 격차 (정원오 리드)</div>
+      <div class="chart-wrap">
+        <canvas id="kkotGapChart"></canvas>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><div class="ldot" style="background:var(--kkot-ars)"></div>꽃 ARS</div>
+        <div class="legend-item"><div class="ldot" style="background:var(--kkot-cati)"></div>꽃 CATI</div>
+      </div>
+    </div>
+
+    <!-- 월별 결과 -->
+    <div class="section-title">월별 상세 결과</div>
+    <div class="month-row">
+      <div class="mc">
+        <div class="mc-month">2월 ARS</div>
+        <div class="mc-row"><span class="mc-name c-blue">정원오</span><span class="mc-val c-blue">50.8%</span></div>
+        <div class="mc-row"><span class="mc-name c-red">오세훈</span><span class="mc-val c-red">32.1%</span></div>
+        <div class="mc-gap c-ars">+18.7%p</div>
+      </div>
+      <div class="mc">
+        <div class="mc-month">2월 CATI</div>
+        <div class="mc-row"><span class="mc-name c-blue">정원오</span><span class="mc-val c-blue">49.4%</span></div>
+        <div class="mc-row"><span class="mc-name c-red">오세훈</span><span class="mc-val c-red">29.6%</span></div>
+        <div class="mc-gap c-cati">+19.8%p</div>
+      </div>
+      <div class="mc">
+        <div class="mc-month">4월 ARS</div>
+        <div class="mc-row"><span class="mc-name c-blue">정원오</span><span class="mc-val c-blue">58.6%</span></div>
+        <div class="mc-row"><span class="mc-name c-red">오세훈</span><span class="mc-val c-red">30.7%</span></div>
+        <div class="mc-gap" style="color:var(--red); font-weight:800;">+27.9%p ↑최대</div>
+      </div>
+      <div class="mc">
+        <div class="mc-month">4월 CATI</div>
+        <div class="mc-row"><span class="mc-name c-blue">정원오</span><span class="mc-val c-blue">55.2%</span></div>
+        <div class="mc-row"><span class="mc-name c-red">오세훈</span><span class="mc-val c-red">29.2%</span></div>
+        <div class="mc-gap" style="color:var(--red); font-weight:800;">+26.0%p ↑최대</div>
+      </div>
+      <div class="mc" style="border-color:var(--kkot-ars);">
+        <div class="mc-month">5월 ARS</div>
+        <div class="mc-row"><span class="mc-name c-blue">정원오</span><span class="mc-val c-blue">54.1%</span></div>
+        <div class="mc-row"><span class="mc-name c-red">오세훈</span><span class="mc-val c-red">37.1%</span></div>
+        <div class="mc-gap c-ars">+17.0%p</div>
+      </div>
+      <div class="mc" style="border-color:var(--kkot-cati);">
+        <div class="mc-month">5월 CATI</div>
+        <div class="mc-row"><span class="mc-name c-blue">정원오</span><span class="mc-val c-blue">54.4%</span></div>
+        <div class="mc-row"><span class="mc-name c-red">오세훈</span><span class="mc-val c-red">33.9%</span></div>
+        <div class="mc-gap c-cati">+20.5%p</div>
+      </div>
+    </div>
+
+    <!-- 연령별 5월 ARS -->
+    <div class="section-title">연령별 지지율 (꽃 5월 ARS)</div>
+    <div class="card" id="kkotAgeCard"></div>
+
+    <div class="insight ins-gold">
+      <div class="ins-title">⚠ 꽃 5월: 30대 오세훈 역전, 70대이상 ARS·CATI 괴리</div>
+      <strong>30대</strong>: ARS 정원오 40.3% vs 오세훈 48.4% → 오세훈 우세로 역전.<br>
+      <strong>70세이상</strong>: ARS 정원오 47.8% vs 오세훈 43.7% (정원오 우세) ↔ CATI 오세훈 47.5% vs 정원오 42.4% (오세훈 우세). 방법론이 결과를 뒤집는 구간입니다.
+    </div>
+
+    <!-- 동남권(강남) -->
+    <div class="insight ins-red">
+      <div class="ins-title">🔴 동남권(강남권) 꽃 5월: ARS +2.3%p, 오차범위 내</div>
+      서초·강남·송파·강동 권역에서 정원오 47.8% vs 오세훈 45.5%로 격차 2.3%p. 권역별 오차범위 ±4.7%p를 감안하면 통계적 경합입니다.
+    </div>
+  </div>
+</div>
+
+<!-- ════════ TAB 4: 표집 주의 · 기관 차이 원인 ════════ -->
+<div class="tab-panel" id="panel-4">
+  <div class="section" style="padding-top:18px;">
+    <div class="section-title">두 기관 격차가 다른 이유</div>
+
+    <!-- 이유 1: 표본 크기 -->
+    <div class="card">
+      <div class="ins-title" style="font-size:13px; font-weight:700; margin-bottom:8px;">① 표본 크기 — 꽃 2배, 오차 작음</div>
+      <table class="dtable">
+        <thead><tr><th>기관</th><th>표본</th><th>오차범위</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td><span class="ob-ksoi">KSOI</span></td><td>~1,000명</td><td class="c-red">±3.1%p</td><td style="font-size:10px;">5월 격차 5.1%p<br>오차 내 경합 접근</td></tr>
+          <tr><td><span class="ob-ars">꽃 ARS</span></td><td>~2,000명</td><td class="c-cati">±2.2%p</td><td style="font-size:10px;">5월 격차 17.0%p<br>명확한 우세</td></tr>
+          <tr><td><span class="ob-cati">꽃 CATI</span></td><td>~2,000명</td><td class="c-cati">±2.2%p</td><td style="font-size:10px;">5월 격차 20.5%p<br>명확한 우세</td></tr>
+        </tbody>
+      </table>
+      <div class="insight ins-blue" style="margin-top:10px; margin-bottom:0;">
+        <div class="ins-title">포인트</div>
+        KSOI의 오차범위(±3.1%p)가 꽃(±2.2%p)보다 넓어, 같은 격차라도 KSOI 결과는 통계적 불확실성이 더 큽니다. 5월 KSOI +5.1%p는 오차범위의 1.6배에 불과해 경합 해석이 가능합니다.
+      </div>
+    </div>
+
+    <!-- 이유 2: 선택지 구조 -->
+    <div class="card">
+      <div class="ins-title" style="font-size:13px; font-weight:700; margin-bottom:8px;">② 선택지 구조 — 꽃은 양자 압박이 강함</div>
+      <table class="dtable">
+        <thead><tr><th>기관</th><th>5월 "그 외"</th><th>"없음"</th><th>"잘모름"</th></tr></thead>
+        <tbody>
+          <tr><td><span class="ob-ksoi">KSOI</span></td><td class="c-blue">5.7%</td><td class="c-blue">5.0%</td><td class="c-blue">4.5%</td></tr>
+          <tr><td><span class="ob-ars">꽃 ARS</span></td><td class="c-red">3.0%</td><td class="c-red">4.0%</td><td class="c-red">1.8%</td></tr>
+          <tr><td><span class="ob-cati">꽃 CATI</span></td><td>0.0%</td><td>10.5%</td><td>1.2%</td></tr>
+        </tbody>
+      </table>
+      <div class="insight ins-gold" style="margin-top:10px; margin-bottom:0;">
+        <div class="ins-title">포인트</div>
+        KSOI에서는 "그 외 인물" 선택이 5.7%로 꽃보다 높습니다. 꽃은 사실상 양자택일 구조에 가까워, 부동층이 두 후보 중 하나를 택하도록 유도됩니다. 이 과정에서 현직·지명도 있는 오세훈보다 정원오(민주당)를 선택하는 비율이 높게 나올 수 있습니다.
+      </div>
+    </div>
+
+    <!-- 이유 3: 권역 구분 -->
+    <div class="card">
+      <div class="ins-title" style="font-size:13px; font-weight:700; margin-bottom:8px;">③ 권역 구분 — KSOI 4개 vs 꽃 6개</div>
+      <table class="dtable">
+        <thead><tr><th>기관</th><th>권역 수</th><th>강남권 구성</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="ob-ksoi">KSOI</span></td>
+            <td>4개</td>
+            <td style="font-size:10px;">4권역: 서초·강남·송파·강동</td>
+          </tr>
+          <tr>
+            <td><span class="ob-ars">꽃</span></td>
+            <td>6개</td>
+            <td style="font-size:10px;">동남권: 서초·강남·송파·강동<br>동부중앙권 별도 분리</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="insight ins-blue" style="margin-top:10px; margin-bottom:0;">
+        <div class="ins-title">포인트</div>
+        꽃의 6권역 구분은 권역 내 이질성을 줄여 가중치 정확도를 높이지만, 각 셀 표본이 줄어 오차가 커집니다. KSOI의 4권역은 넓은 권역으로 묶여 일부 지역 특성이 희석될 수 있습니다.
+      </div>
+    </div>
+
+    <!-- 이유 4: 18~29세 가중 -->
+    <div class="card">
+      <div class="ins-title" style="font-size:13px; font-weight:700; margin-bottom:8px;">④ 18~29세 가중 배율 — 5월 꽃 ARS 최고치</div>
+      <div class="samp-grid">
+        <div class="samp-cell">
+          <div class="s-lbl">KSOI 5월</div>
+          <div class="s-val hi">1.45</div>
+          <div class="s-note">117명 완료<br>목표 170명</div>
+        </div>
+        <div class="samp-cell">
+          <div class="s-lbl">꽃 ARS 5월</div>
+          <div class="s-val hi">1.23</div>
+          <div class="s-note">274명 완료<br>목표 337명</div>
+        </div>
+        <div class="samp-cell">
+          <div class="s-lbl">꽃 CATI 5월</div>
+          <div class="s-val med">1.01</div>
+          <div class="s-note">335명 완료<br>목표 339명</div>
+        </div>
+        <div class="samp-cell">
+          <div class="s-lbl">꽃 ARS 4월</div>
+          <div class="s-val hi">1.19</div>
+          <div class="s-note">285명 완료<br>목표 338명</div>
+        </div>
+      </div>
+      <div class="insight ins-red" style="margin-bottom:0;">
+        <div class="ins-title">포인트</div>
+        KSOI 5월 18~29세 배율이 <strong>1.45</strong>로 세 조사 중 가장 높습니다. 꽃 CATI는 1.01로 거의 배율 조정이 없습니다. 18~29세에서는 오세훈이 우세하거나 경합하는 구간이므로, KSOI의 높은 가중 배율이 오세훈 지지율을 상대적으로 끌어올렸을 가능성이 있습니다.
+      </div>
+    </div>
+
+    <!-- 이유 5: 응답률 -->
+    <div class="card">
+      <div class="ins-title" style="font-size:13px; font-weight:700; margin-bottom:8px;">⑤ 응답률 — KSOI ARS vs 꽃 CATI</div>
+      <table class="dtable">
+        <thead><tr><th>기관·방법</th><th>5월 응답률</th><th>해석</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="ob-ksoi">KSOI ARS</span></td>
+            <td class="c-red">5.3%</td>
+            <td style="font-size:10px;">낮은 응답률 → 정치적 관심층 과대표 가능</td>
+          </tr>
+          <tr>
+            <td><span class="ob-ars">꽃 ARS</span></td>
+            <td class="c-red">6.0%</td>
+            <td style="font-size:10px;">유사한 수준</td>
+          </tr>
+          <tr>
+            <td><span class="ob-cati">꽃 CATI</span></td>
+            <td class="c-cati">10.9%</td>
+            <td style="font-size:10px;">높은 응답률 → 상대적으로 대표성↑</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="insight ins-green" style="margin-top:10px; margin-bottom:0;">
+        <div class="ins-title">포인트</div>
+        꽃 CATI의 응답률(10.9%)이 ARS(6.0%)의 1.8배입니다. CATI에서 오세훈 5월 지지율이 ARS(37.1%)보다 낮은 33.9%로 나온 것은 면접원 효과(사회적 바람직성 편향)와도 관련이 있을 수 있습니다. 일반적으로 ARS가 익명성이 높아 야당 지지 표출이 더 자유롭다는 연구가 있습니다.
+      </div>
+    </div>
+
+    <!-- 종합 -->
+    <div class="section-title">종합 해석</div>
+    <div class="key-box">
+      <h3>두 기관 격차 차이 원인 요약</h3>
+      <div class="key-row"><div class="key-icon">①</div><div class="key-text"><strong>표본 크기</strong>: 꽃 2,000명(±2.2%p) vs KSOI 1,000명(±3.1%p). KSOI 5월 격차 5.1%p는 오차범위 안쪽에 가까움.</div></div>
+      <div class="key-row"><div class="key-icon">②</div><div class="key-text"><strong>선택지 구조</strong>: 꽃은 사실상 양자 압박. 부동층이 정원오(민주당)로 쏠리는 경향.</div></div>
+      <div class="key-row"><div class="key-icon">③</div><div class="key-text"><strong>18~29세 가중</strong>: KSOI 5월 배율 1.45 — 가장 높음. 오세훈 우세 구간인 청년층 가중치 부담.</div></div>
+      <div class="key-row"><div class="key-icon">④</div><div class="key-text"><strong>권역 구분</strong>: 6권역(꽃) vs 4권역(KSOI). 세분화 수준 차이가 가중치 정확도에 영향.</div></div>
+      <div class="key-row"><div class="key-icon">⑤</div><div class="key-text"><strong>방향성 일치</strong>: 설계가 달라도 <strong>4월 최대 → 5월 축소</strong> 추세는 세 조사 모두 동일. 트렌드 신뢰도는 높음.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  출처: CBS-KSOI(2월 2.9~10 / 4월 4.22~23 / 5월 5.12~13) ·<br>
+  ㈜여론조사꽃 ARS·CATI(2월 2.23~25 / 3~4월초 / 4월 4.13~15 / 5월 5.11~13)<br>
+  모든 조사 서울특별시 만 18세 이상 · 중앙선거여론조사심의위원회 등록
+</div>
+
+<script>
+Chart.defaults.font.family = "'Noto Sans KR', sans-serif";
+Chart.defaults.font.size = 10;
+Chart.defaults.color = '#9098A8';
+
+// ── 격차 추이 비교 ──
+const gapLabels = ['2월','3/4월초','4월','5월'];
+new Chart(document.getElementById('gapTrendChart'), {
+  type: 'line',
+  data: {
+    labels: gapLabels,
+    datasets: [
+      {
+        label: 'KSOI',
+        data: [10.9, 10.2, null, 5.1],
+        borderColor: '#7B4FD4',
+        backgroundColor: 'rgba(123,79,212,0.08)',
+        pointBackgroundColor: ['#7B4FD4','#7B4FD4','transparent','#7B4FD4'],
+        pointRadius: [5, 5, 0, 5],
+        borderWidth: 2.5, tension: 0.35, fill: false,
+        spanGaps: true,
+        segment: {
+          borderDash: ctx => {
+            const x0 = ctx.p0DataIndex, x1 = ctx.p1DataIndex;
+            return (x0 === 1 && x1 === 2) || (x0 === 2 && x1 === 3) ? [6, 4] : [];
+          }
+        }
+      },
+      {
+        label: '꽃 ARS',
+        data: [18.7, 21.5, 27.9, 17.0],
+        borderColor: '#1A6FD4',
+        backgroundColor: 'rgba(26,111,212,0.07)',
+        pointBackgroundColor: '#1A6FD4',
+        pointRadius: 5, borderWidth: 2, tension: 0.35, fill: false
+      },
+      {
+        label: '꽃 CATI',
+        data: [19.8, 18.7, 26.0, 20.5],
+        borderColor: '#1A9468',
+        backgroundColor: 'rgba(26,148,104,0.07)',
+        pointBackgroundColor: '#1A9468',
+        pointRadius: 5, borderWidth: 2, borderDash: [5,3], tension: 0.35, fill: false
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' } } },
+      y: {
+        min: 0, max: 32,
+        grid: { color: 'rgba(0,0,0,0.04)' },
+        ticks: { callback: v => v + '%p', stepSize: 5 }
+      }
+    }
+  }
+});
+
+// ── KSOI 지지율 추이 ──
+new Chart(document.getElementById('ksoiTrendChart'), {
+  type: 'line',
+  data: {
+    labels: ['2월','4월','5월'],
+    datasets: [
+      { label:'정원오', data:[41.1,45.6,44.9], borderColor:'#1A6FD4', pointBackgroundColor:'#1A6FD4', pointRadius:5, borderWidth:2.5, tension:0.35, fill:false },
+      { label:'오세훈', data:[30.2,35.4,39.8], borderColor:'#D42020', pointBackgroundColor:'#D42020', pointRadius:5, borderWidth:2.5, tension:0.35, fill:false }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+      y: { min: 22, max: 52, ticks: { callback: v => v+'%', stepSize: 5 }, grid: { color: 'rgba(0,0,0,0.04)' } }
+    }
+  }
+});
+
+// ── 꽃 지지율 추이 ──
+new Chart(document.getElementById('kkotTrendChart'), {
+  type: 'line',
+  data: {
+    labels: gapLabels,
+    datasets: [
+      { label:'정원오 ARS',  data:[50.8,51.5,58.6,54.1], borderColor:'#1A6FD4', pointBackgroundColor:'#1A6FD4', pointRadius:4, borderWidth:2, tension:0.35, fill:false },
+      { label:'정원오 CATI', data:[49.4,49.1,55.2,54.4], borderColor:'#6090D4', pointBackgroundColor:'#6090D4', pointRadius:4, borderWidth:2, borderDash:[4,3], tension:0.35, fill:false },
+      { label:'오세훈 ARS',  data:[32.1,30.0,30.7,37.1], borderColor:'#D42020', pointBackgroundColor:'#D42020', pointRadius:4, borderWidth:2, tension:0.35, fill:false },
+      { label:'오세훈 CATI', data:[29.6,30.4,29.2,33.9], borderColor:'#D47060', pointBackgroundColor:'#D47060', pointRadius:4, borderWidth:2, borderDash:[4,3], tension:0.35, fill:false }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+      y: { min: 22, max: 66, ticks: { callback: v => v+'%', stepSize: 10 }, grid: { color: 'rgba(0,0,0,0.04)' } }
+    }
+  }
+});
+
+// ── 꽃 ARS/CATI 격차 차트 ──
+new Chart(document.getElementById('kkotGapChart'), {
+  type: 'bar',
+  data: {
+    labels: gapLabels,
+    datasets: [
+      { label:'꽃 ARS', data:[18.7,21.5,27.9,17.0], backgroundColor:'rgba(26,111,212,0.7)', borderColor:'#1A6FD4', borderWidth:1, borderRadius:5 },
+      { label:'꽃 CATI', data:[19.8,18.7,26.0,20.5], backgroundColor:'rgba(26,148,104,0.65)', borderColor:'#1A9468', borderWidth:1, borderRadius:5 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { display: false } },
+      y: { min: 0, max: 33, ticks: { callback: v => v+'%p' }, grid: { color: 'rgba(0,0,0,0.04)' } }
+    }
+  }
+});
+
+// ── 연령별 데이터 렌더 ──
+function renderAge(containerId, rows) {
+  const c = document.getElementById(containerId);
+  c.innerHTML = '<div class="card-title">5월 연령대별 지지율</div>';
+  rows.forEach(d => {
+    const gapVal = (d.jw - d.os).toFixed(1);
+    const gapColor = parseFloat(gapVal) >= 0 ? '#1A6FD4' : '#D42020';
+    const jwPct = Math.min(d.jw, 100);
+    const osPct = Math.min(d.os, 100);
+    c.innerHTML += `
+    <div class="age-block">
+      <div class="age-top">
+        <span class="age-name">${d.lbl}</span>
+        <span class="age-note" style="color:${gapColor}; font-weight:700;">${parseFloat(gapVal)>=0?'+':''}${gapVal}%p</span>
+      </div>
+      <div class="bar-pair">
+        <div class="bar-line">
+          <div class="bar-lbl">정원오</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${jwPct}%; background:#1A6FD4;"></div></div>
+          <div class="bar-num" style="color:#1A6FD4;">${d.jw}%</div>
+        </div>
+        <div class="bar-line">
+          <div class="bar-lbl">오세훈</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${osPct}%; background:#D42020;"></div></div>
+          <div class="bar-num" style="color:#D42020;">${d.os}%</div>
+        </div>
+      </div>
+    </div>`;
+  });
+}
+
+renderAge('ksoiAgeCard', [
+  { lbl:'18~29세', jw:31.9, os:41.0 },
+  { lbl:'30대',    jw:30.7, os:44.5 },
+  { lbl:'40대',    jw:53.8, os:31.9 },
+  { lbl:'50대',    jw:57.2, os:33.9 },
+  { lbl:'60대',    jw:56.4, os:38.1 },
+  { lbl:'70세이상', jw:39.8, os:50.2 },
+]);
+
+renderAge('kkotAgeCard', [
+  { lbl:'18~29세', jw:40.9, os:43.6 },
+  { lbl:'30대',    jw:40.3, os:48.4 },
+  { lbl:'40대',    jw:68.2, os:26.3 },
+  { lbl:'50대',    jw:66.5, os:26.4 },
+  { lbl:'60대',    jw:61.0, os:34.1 },
+  { lbl:'70세이상', jw:47.8, os:43.7 },
+]);
+</script>
+</body>
+</html>
